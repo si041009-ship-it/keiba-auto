@@ -15,6 +15,8 @@ HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
 }
 
+VENUES = ["札幌", "函館", "福島", "新潟", "東京", "中山", "中京", "京都", "阪神", "小倉"]
+
 os.makedirs("data", exist_ok=True)
 
 def save_json(filename, payload):
@@ -63,7 +65,110 @@ def collect_race_urls_from_menu(menu_url, target_date):
                     race_urls.append(r_url)
     return race_urls
 
+def parse_race_header(soup):
+    """レースの共通メタ情報（競馬場・R・レース名・クラス・芝ダート・距離・発走時刻・天候・馬場）を抽出"""
+    full_text = soup.get_text(" ", strip=True)
+    title_el = soup.select_one("h1, .race_title, .cell_title")
+    race_name = title_el.get_text(" ", strip=True) if title_el else ""
+
+    venue = next((v for v in VENUES if v in full_text[:600]), "")
+    r_match = re.search(r"([1-9]|1[0-2])R", full_text[:600])
+    race_num = int(r_match.group(1)) if r_match else None
+
+    dist_match = re.search(r"(芝|ダート|障害)[^\d]{0,6}(\d{3,4})m", full_text[:1000])
+    surface = dist_match.group(1) if dist_match else ""
+    distance = int(dist_match.group(2)) if dist_match else None
+
+    time_match = re.search(r"発走時刻[^\d]*(\d{1,2}:\d{2})", full_text[:1000])
+    post_time = time_match.group(1) if time_match else ""
+
+    weather_match = re.search(r"天候[^\w晴曇雨雪小]*(晴|曇|雨|小雨|雪|小雪)", full_text[:1000])
+    weather = weather_match.group(1) if weather_match else ""
+
+    baba_match = re.search(r"(?:芝|ダート|馬場)[^\w良稍重不]*(良|稍重|重|不良)", full_text[:1000])
+    baba_cond = baba_match.group(1) if baba_match else ""
+
+    cond_match = re.search(r"(新馬|未勝利|1勝クラス|2勝クラス|3勝クラス|オープン|G[1-3]|J・G[1-3])", full_text[:1000])
+    race_class = cond_match.group(1) if cond_match else ""
+
+    return {
+        "venue": venue,
+        "race_number": race_num,
+        "race_name": race_name,
+        "race_class": race_class,
+        "surface": surface,
+        "distance": distance,
+        "post_time": post_time,
+        "weather": weather,
+        "baba_condition": baba_cond
+    }
+
+def fetch_baba_info(target_date):
+    """馬場情報（競馬場・芝ダ状態・クッション値＆測定日時・含水率＆測定日時・馬場コメント）を取得"""
+    date_str = target_date.strftime("%Y%m%d")
+    baba_url = f"{BASE_URL}/keiba/baba/"
+    try:
+        soup = get_soup(baba_url)
+        venues_data = []
+
+        for section in soup.select("div, section, table"):
+            txt = section.get_text(" ", strip=True)
+            if ("クッション値" in txt or "含水率" in txt) and len(txt) < 2500:
+                venue_name = next((v for v in VENUES if v in txt), "")
+                if venue_name and not any(d["venue"] == venue_name for d in venues_data):
+                    turf_cond = re.search(r"芝[^\w良稍重不]*(良|稍重|重|不良)", txt)
+                    dirt_cond = re.search(r"ダート[^\w良稍重不]*(良|稍重|重|不良)", txt)
+
+                    # クッション値とその測定日時を分離抽出
+                    cushion_val = re.search(r"クッション値[^\d]*(\d+\.\d+)", txt)
+                    cushion_dt = re.search(r"クッション値[^（(]*[（(]([^）)]+)[）)]", txt)
+
+                    # 含水率（芝ゴール前/4角、ダートゴール前/4角）とその測定日時を分離抽出
+                    moisture_dt = re.search(r"含水率[^（(]*[（(]([^）)]+)[）)]", txt)
+                    turf_goal = re.search(r"芝[^\d]*ゴール前[^\d]*(\d+\.\d+%?)", txt)
+                    turf_4c = re.search(r"芝[^\d]*4コーナー[^\d]*(\d+\.\d+%?)", txt)
+                    dirt_goal = re.search(r"ダート[^\d]*ゴール前[^\d]*(\d+\.\d+%?)", txt)
+                    dirt_4c = re.search(r"ダート[^\d]*4コーナー[^\d]*(\d+\.\d+%?)", txt)
+
+                    # 馬場コメント抽出
+                    comments = []
+                    for line in [s.get_text(" ", strip=True) for s in section.find_all(["p", "li", "dd", "td"])]:
+                        if len(line) > 20 and ("状態" in line or "コース" in line or "芝" in line or "ダート" in line):
+                            if line not in comments:
+                                comments.append(line)
+
+                    venues_data.append({
+                        "date": date_str,
+                        "venue": venue_name,
+                        "turf_condition": turf_cond.group(1) if turf_cond else "",
+                        "dirt_condition": dirt_cond.group(1) if dirt_cond else "",
+                        "cushion": {
+                            "value": cushion_val.group(1) if cushion_val else "",
+                            "measured_at": cushion_dt.group(1) if cushion_dt else ""
+                        },
+                        "moisture": {
+                            "measured_at": moisture_dt.group(1) if moisture_dt else "",
+                            "turf_goal": turf_goal.group(1) if turf_goal else "",
+                            "turf_4c": turf_4c.group(1) if turf_4c else "",
+                            "dirt_goal": dirt_goal.group(1) if dirt_goal else "",
+                            "dirt_4c": dirt_4c.group(1) if dirt_4c else ""
+                        },
+                        "baba_comment": " / ".join(comments) if comments else txt[:500]
+                    })
+
+        if venues_data:
+            save_json("baba.json", {
+                "updated_at": NOW.strftime("%Y-%m-%d %H:%M:%S"),
+                "target_date": date_str,
+                "venues": venues_data
+            })
+        else:
+            print(f"{date_str}: 馬場情報の更新はまだありません。")
+    except Exception as e:
+        print(f"Error fetching baba info: {e}")
+
 def fetch_shutuba(target_date):
+    """確定出馬表（レース条件・枠馬番・馬名・性齢・騎手・斤量・調教師・父/母/母父・取消除外）を取得"""
     date_str = target_date.strftime("%Y%m%d")
     menu_url = find_jra_menu_links("出馬表")
     race_urls = collect_race_urls_from_menu(menu_url, target_date)
@@ -76,22 +181,50 @@ def fetch_shutuba(target_date):
     for r_url in race_urls:
         try:
             soup = get_soup(r_url)
-            title_el = soup.select_one("h1, .race_title, .cell_title")
-            title = title_el.get_text(" ", strip=True) if title_el else r_url
+            meta = parse_race_header(soup)
             entries = []
+
             for tr in soup.select("table tr"):
+                row_txt = tr.get_text(" ", strip=True)
                 tds = [td.get_text(" ", strip=True) for td in tr.find_all(["td", "th"])]
                 if len(tds) >= 5 and tds[0].isdigit() and tds[1].isdigit():
+                    is_scratched = any(k in row_txt for k in ["取消", "除外", "競走除外", "出走取消"])
+                    
+                    # 血統（父・母・母父）の抽出
+                    sire, dam, damsire = "", "", ""
+                    ped_lines = [p.get_text(strip=True) for p in tr.select("p, span, li, div") if p.get_text(strip=True)]
+                    for idx, val in enumerate(ped_lines):
+                        if "母父" in val or "（" in val or "(" in val:
+                            m_ds = re.search(r"[（(]([^）)]+)[）)]", val)
+                            if m_ds:
+                                damsire = m_ds.group(1)
+                        if val.startswith("父") and len(val) > 1:
+                            sire = val.replace("父", "").strip("：: ")
+                        elif val.startswith("母") and not val.startswith("母父") and len(val) > 1:
+                            dam = val.replace("母", "").strip("：: ")
+
+                    # 斤量・調教師の抽出
+                    weight_match = re.search(r"(\d{2}\.\d)", row_txt)
+                    kinryo = weight_match.group(1) if weight_match else ""
+                    trainer = tds[5] if len(tds) > 5 else ""
+
                     entries.append({
                         "waku": int(tds[0]),
                         "umaban": int(tds[1]),
                         "horse": tds[2],
-                        "sex_age_weight": tds[3],
-                        "jockey": tds[4]
+                        "sex_age": tds[3],
+                        "jockey": tds[4],
+                        "weight": kinryo,
+                        "trainer": trainer,
+                        "sire": sire,
+                        "dam": dam,
+                        "damsire": damsire,
+                        "is_scratched": is_scratched
                     })
+
             all_races.append({
-                "race_name": title,
                 "date": date_str,
+                **meta,
                 "entries": entries
             })
         except Exception as e:
@@ -117,8 +250,7 @@ def fetch_odds(target_date):
     for r_url in race_urls:
         try:
             soup = get_soup(r_url)
-            title_el = soup.select_one("h1, .race_title, .cell_title")
-            title = title_el.get_text(" ", strip=True) if title_el else r_url
+            meta = parse_race_header(soup)
             odds_list = []
             for tr in soup.select("table tr"):
                 tds = [td.get_text(" ", strip=True) for td in tr.find_all("td")]
@@ -131,7 +263,9 @@ def fetch_odds(target_date):
                         "place_odds": tds[4] if len(tds) > 4 else ""
                     })
             all_odds.append({
-                "race_name": title,
+                "venue": meta["venue"],
+                "race_number": meta["race_number"],
+                "race_name": meta["race_name"],
                 "odds": odds_list
             })
         except Exception as e:
@@ -145,6 +279,7 @@ def fetch_odds(target_date):
     })
 
 def fetch_results(target_date):
+    """レース結果（着順・タイム・着差・通過順・個別上がり3F・馬体重増減・装具・取消除外・ラップ・払戻・天候馬場）"""
     date_str = target_date.strftime("%Y%m%d")
     menu_url = find_jra_menu_links("レース結果")
     race_urls = collect_race_urls_from_menu(menu_url, target_date)
@@ -157,21 +292,38 @@ def fetch_results(target_date):
     for r_url in race_urls:
         try:
             soup = get_soup(r_url)
-            title_el = soup.select_one("h1, .race_title, .cell_title")
-            title = title_el.get_text(" ", strip=True) if title_el else r_url
-
+            meta = parse_race_header(soup)
             results_list = []
+
             for tr in soup.select("table tr"):
+                row_txt = tr.get_text(" ", strip=True)
                 tds = [td.get_text(" ", strip=True) for td in tr.find_all("td")]
-                if len(tds) >= 9 and tds[0].isdigit() and tds[2].isdigit():
+                if len(tds) >= 8 and (tds[0].isdigit() or any(k in tds[0] for k in ["取消", "除外", "中止"])):
+                    is_scratched = any(k in row_txt for k in ["取消", "除外", "中止"])
+                    rank = int(tds[0]) if tds[0].isdigit() else None
+
+                    # 馬体重と増減（例: 482(+4)）
+                    bw_match = re.search(r"(\d{3})\(([+-]?\d+|前計不)\)", row_txt)
+                    body_weight = int(bw_match.group(1)) if bw_match else None
+                    weight_diff = bw_match.group(2) if bw_match else ""
+
+                    # ブリンカー等の装具
+                    gear_match = re.search(r"(ブリンカー|チークピーシーズ|シャドーロール|メンコ)", row_txt)
+                    gear = gear_match.group(1) if gear_match else ""
+
                     results_list.append({
-                        "rank": int(tds[0]),
-                        "waku": tds[1],
-                        "umaban": int(tds[2]),
-                        "horse": tds[3],
-                        "time": tds[6],
+                        "rank": rank,
+                        "waku": tds[1] if len(tds) > 1 else "",
+                        "umaban": int(tds[2]) if len(tds) > 2 and tds[2].isdigit() else None,
+                        "horse": tds[3] if len(tds) > 3 else "",
+                        "time": tds[6] if len(tds) > 6 else "",
+                        "margin": tds[7] if len(tds) > 7 else "",
                         "passing": tds[8] if len(tds) > 8 else "",
-                        "last_3f": tds[9] if len(tds) > 9 else ""
+                        "last_3f": tds[9] if len(tds) > 9 else "",
+                        "body_weight": body_weight,
+                        "weight_diff": weight_diff,
+                        "gear": gear,
+                        "is_scratched": is_scratched
                     })
 
             laps = ""
@@ -191,7 +343,8 @@ def fetch_results(target_date):
                             payouts[cells[0]] = {"combo": cells[1], "payout": cells[2]}
 
             all_results.append({
-                "race_name": title,
+                "date": date_str,
+                **meta,
                 "lap_times": laps,
                 "results": results_list,
                 "payouts": payouts
@@ -212,12 +365,16 @@ if __name__ == "__main__":
 
     if manual == "shutuba":
         fetch_shutuba(NOW + timedelta(days=1))
+    elif manual == "baba":
+        fetch_baba_info(NOW)
     elif manual == "odds":
         fetch_odds(NOW)
     elif manual == "results":
         fetch_results(NOW)
     elif schedule == "0 8 * * 5,6,0":
         fetch_shutuba(NOW + timedelta(days=1))
+    elif schedule == "30 23 * * 5,6":
+        fetch_baba_info(NOW)
     elif schedule == "0 8 * * 6,0,1":
         fetch_results(NOW)
     else:
