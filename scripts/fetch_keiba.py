@@ -65,13 +65,31 @@ def collect_race_urls_from_menu(menu_url, target_date):
                     race_urls.append(r_url)
     return race_urls
 
+def extract_kaisai_info(text, target_venue=""):
+    """テキストから『5回中山4日』のような開催回・開催日を抽出"""
+    venue_pattern = target_venue if target_venue else "|".join(VENUES)
+    m = re.search(rf"(\d+)回({venue_pattern})(\d+)日", text)
+    if m:
+        return {
+            "kaisai_kai": int(m.group(1)),
+            "kaisai_day": int(m.group(3)),
+            "kaisai_label": f"{m.group(1)}回{m.group(2)}{m.group(3)}日"
+        }
+    return {
+        "kaisai_kai": None,
+        "kaisai_day": None,
+        "kaisai_label": ""
+    }
+
 def parse_race_header(soup):
-    """レースの共通メタ情報（競馬場・R・レース名・クラス・芝ダート・距離・発走時刻・天候・馬場）を抽出"""
+    """レースの共通メタ情報（競馬場・開催回/日・R・レース名・クラス・芝ダート・距離・発走時刻・天候・馬場）を抽出"""
     full_text = soup.get_text(" ", strip=True)
     title_el = soup.select_one("h1, .race_title, .cell_title")
     race_name = title_el.get_text(" ", strip=True) if title_el else ""
 
     venue = next((v for v in VENUES if v in full_text[:600]), "")
+    kaisai = extract_kaisai_info(full_text[:800], venue)
+
     r_match = re.search(r"([1-9]|1[0-2])R", full_text[:600])
     race_num = int(r_match.group(1)) if r_match else None
 
@@ -93,6 +111,7 @@ def parse_race_header(soup):
 
     return {
         "venue": venue,
+        **kaisai,
         "race_number": race_num,
         "race_name": race_name,
         "race_class": race_class,
@@ -104,11 +123,12 @@ def parse_race_header(soup):
     }
 
 def fetch_baba_info(target_date):
-    """馬場情報（競馬場・芝ダ状態・クッション値＆測定日時・含水率＆測定日時・馬場コメント）を取得"""
+    """馬場情報（競馬場・開催回/日・芝ダ状態・クッション値＆測定日時・含水率＆測定日時・馬場コメント）を取得"""
     date_str = target_date.strftime("%Y%m%d")
     baba_url = f"{BASE_URL}/keiba/baba/"
     try:
         soup = get_soup(baba_url)
+        page_text = soup.get_text(" ", strip=True)
         venues_data = []
 
         for section in soup.select("div, section, table"):
@@ -116,6 +136,11 @@ def fetch_baba_info(target_date):
             if ("クッション値" in txt or "含水率" in txt) and len(txt) < 2500:
                 venue_name = next((v for v in VENUES if v in txt), "")
                 if venue_name and not any(d["venue"] == venue_name for d in venues_data):
+                    # セクション内またはページ全体から該当競馬場の「〇回〇〇〇日」を取得
+                    kaisai = extract_kaisai_info(txt, venue_name)
+                    if not kaisai["kaisai_label"]:
+                        kaisai = extract_kaisai_info(page_text, venue_name)
+
                     turf_cond = re.search(r"芝[^\w良稍重不]*(良|稍重|重|不良)", txt)
                     dirt_cond = re.search(r"ダート[^\w良稍重不]*(良|稍重|重|不良)", txt)
 
@@ -137,6 +162,7 @@ def fetch_baba_info(target_date):
                     venues_data.append({
                         "date": date_str,
                         "venue": venue_name,
+                        **kaisai,
                         "turf_condition": turf_cond.group(1) if turf_cond else "",
                         "dirt_condition": dirt_cond.group(1) if dirt_cond else "",
                         "cushion": {
@@ -295,6 +321,7 @@ def fetch_odds(target_date):
                     })
             all_odds.append({
                 "venue": meta["venue"],
+                "kaisai_label": meta["kaisai_label"],
                 "race_number": meta["race_number"],
                 "race_name": meta["race_name"],
                 "odds": odds_list
@@ -389,12 +416,10 @@ def fetch_results(target_date):
     })
 
 def run_evening_tasks():
-    """17:00の統合実行：1回のジョブ内で『本日の結果取得 → 翌日の出馬表取得』を順番に直列実行（push競合を完全防止）"""
-    # 1. 土・日・月なら本日のレース結果を取得（金曜は開催がないので自動でスキップ）
+    """17:00の統合実行：1回のジョブ内で『本日の結果取得 → 翌日の出馬表取得』を順番に直列実行"""
     if NOW.weekday() in [5, 6, 0]:
         fetch_results(NOW)
 
-    # 2. 金・土・日なら翌日以降の出馬表を取得（月曜は翌日に開催がないので自動でスキップ）
     if NOW.weekday() in [4, 5, 6]:
         days_ahead = 3 if NOW.weekday() == 4 else (2 if NOW.weekday() == 5 else 1)
         fetch_shutuba([NOW + timedelta(days=i) for i in range(1, days_ahead + 1)])
