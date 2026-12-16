@@ -4,12 +4,13 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: '実行モード (shutuba / odds / results)'
+        description: '実行モード (shutuba / baba / odds / results)'
         required: true
         default: 'odds'
 
   schedule:
     - cron: '0 8 * * 5,6,0'
+    - cron: '30 23 * * 5,6,0'
     - cron: '*/15 0-7 * * 6,0,1'
     - cron: '0 8 * * 6,0,1'
 
