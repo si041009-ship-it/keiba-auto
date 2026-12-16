@@ -177,18 +177,15 @@ def parse_shutuba_page(r_url, date_str):
         if len(tds) < 4:
             continue
 
-        # パターンA: 枠番・馬番が確定している行（例: tds[0]=枠, tds[1]=馬番, tds[2]=馬名）
         if tds[0].isdigit() and tds[1].isdigit():
             has_post_position = True
             waku = int(tds[0])
             umaban = int(tds[1])
             horse_idx = 2
-        # パターンB: 金曜時点の日曜・月曜平場など、枠番・馬番が空欄またはハイフンで出走馬のみ確定している行
         elif (tds[0] in ["", "-", "－"] or tds[1] in ["", "-", "－"]) and len(tds) >= 5 and re.search(r"[牡牝セ]\d", row_txt):
             waku = None
             umaban = None
             horse_idx = 2 if tds[1] in ["", "-", "－"] else 1
-        # パターンC: 枠順列自体がまだ無く、先頭列が馬名の出走馬確定テーブル
         elif len(tds) >= 4 and re.search(r"^[ァ-ヶー一-龠A-Za-z0-9]{2,15}$", tds[0]) and re.search(r"[牡牝セ]\d", tds[1]):
             waku = None
             umaban = None
@@ -391,12 +388,22 @@ def fetch_results(target_date):
         "races": all_results
     })
 
+def run_evening_tasks():
+    """17:00の統合実行：1回のジョブ内で『本日の結果取得 → 翌日の出馬表取得』を順番に直列実行（push競合を完全防止）"""
+    # 1. 土・日・月なら本日のレース結果を取得（金曜は開催がないので自動でスキップ）
+    if NOW.weekday() in [5, 6, 0]:
+        fetch_results(NOW)
+
+    # 2. 金・土・日なら翌日以降の出馬表を取得（月曜は翌日に開催がないので自動でスキップ）
+    if NOW.weekday() in [4, 5, 6]:
+        days_ahead = 3 if NOW.weekday() == 4 else (2 if NOW.weekday() == 5 else 1)
+        fetch_shutuba([NOW + timedelta(days=i) for i in range(1, days_ahead + 1)])
+
 if __name__ == "__main__":
     schedule = os.getenv("EVENT_SCHEDULE", "")
     manual = os.getenv("MANUAL_MODE", "")
 
     if manual == "shutuba":
-        # 金曜なら土・日・月の最大3日分、土曜なら日・月の2日分、日曜なら月曜分をまとめて取得
         days_ahead = 3 if NOW.weekday() == 4 else (2 if NOW.weekday() == 5 else 1)
         fetch_shutuba([NOW + timedelta(days=i) for i in range(1, days_ahead + 1)])
     elif manual == "baba":
@@ -405,12 +412,9 @@ if __name__ == "__main__":
         fetch_odds(NOW)
     elif manual == "results":
         fetch_results(NOW)
-    elif schedule == "0 8 * * 5,6,0":
-        days_ahead = 3 if NOW.weekday() == 4 else (2 if NOW.weekday() == 5 else 1)
-        fetch_shutuba([NOW + timedelta(days=i) for i in range(1, days_ahead + 1)])
+    elif manual == "evening" or schedule == "0 8 * * 5,6,0,1":
+        run_evening_tasks()
     elif schedule == "30 23 * * 5,6,0":
         fetch_baba_info(NOW)
-    elif schedule == "0 8 * * 6,0,1":
-        fetch_results(NOW)
     else:
         fetch_odds(NOW)
