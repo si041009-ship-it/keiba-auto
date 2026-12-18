@@ -257,7 +257,6 @@ def _clean_measured_at(raw: str | None) -> str | None:
     if not raw:
         return None
     s = raw.strip()
-    # 「（金曜）)」のような余分な半角閉じカッコを除去
     s = re.sub(r"[）\)]\s*\)+$", "）", s)
     s = re.sub(r"\)+$", "", s)
     return s.strip() or None
@@ -284,7 +283,6 @@ def parse_jra_sp_baba_page(html: str, url: str, fallback_place: str = "") -> dic
 
     kai_num, day_num, kaisai_str = parse_kaisai_info(overview_text + " " + title + " " + joined[:500])
 
-    # 馬場状態（芝 / ダート）
     turf_cond = ""
     dirt_cond = ""
     for i, t in enumerate(lines):
@@ -295,7 +293,6 @@ def parse_jra_sp_baba_page(html: str, url: str, fallback_place: str = "") -> dic
             if not dirt_cond:
                 dirt_cond = lines[i + 1]
 
-    # 含水率4値
     turf_goal = turf_4c = dirt_goal = dirt_4c = None
     for i, t in enumerate(lines):
         if "ゴール前と" in t and "含水率" in t:
@@ -309,7 +306,6 @@ def parse_jra_sp_baba_page(html: str, url: str, fallback_place: str = "") -> dic
                     dirt_4c = _parse_float(window[j + 2])
             break
 
-    # クッション値（JS描画のためHTML静態値が存在する場合のみ数値化）
     cushion_value = None
     cush_el = soup.select_one(".cushion_num")
     if cush_el:
@@ -317,7 +313,6 @@ def parse_jra_sp_baba_page(html: str, url: str, fallback_place: str = "") -> dic
         if cand is not None and cand not in {12.0, 10.0, 8.0, 7.0}:
             cushion_value = cand
 
-    # 測定日時
     measured_at = None
     m_dt = re.search(r"(\d{4}年\d{1,2}月\d{1,2}日[（(][^）)\n]{1,6}[）)])", joined)
     if m_dt:
@@ -364,24 +359,115 @@ def fetch_jra_sp_baba_list(session: requests.Session) -> list[dict]:
     return items
 
 
-def parse_result_only(session: requests.Session, race_id: str) -> dict | None:
+def parse_result_only(session: requests.Session, race_id: str, race_date: str = "") -> dict | None:
     url = f"https://race.netkeiba.com/race/result.html?race_id={race_id}"
     html = fetch_html(session, url)
     soup = BeautifulSoup(html, "lxml")
 
-    rows = []
-    for tr in soup.select("table.race_table_01 tr"):
-        cols = [c.get_text(" ", strip=True) for c in tr.select("th, td")]
-        if len(cols) >= 4 and cols[0].isdigit():
-            rows.append(
+    title_el = soup.select_one(".RaceName")
+    race_name = title_el.get_text(strip=True) if title_el else ""
+
+    data01_el = soup.select_one(".RaceData01")
+    data01_text = " ".join(data01_el.get_text(" ", strip=True).split()) if data01_el else ""
+    track_m = re.search(r"(芝|ダ|障)\s*(\d{3,4})m", data01_text)
+    surface = track_m.group(1) if track_m else ""
+    distance = int(track_m.group(2)) if track_m else None
+    weather_m = re.search(r"天候\s*:\s*([^\s/]+)", data01_text)
+    weather = weather_m.group(1) if weather_m else ""
+    cond_m = re.search(r"馬場\s*:\s*([^\s/]+)", data01_text)
+    track_condition = cond_m.group(1) if cond_m else ""
+
+    place_code = race_id[4:6]
+    place = PLACE_MAP.get(place_code, "")
+    race_no = int(race_id[10:12]) if race_id[10:12].isdigit() else None
+
+    ranking = []
+    table = soup.select_one("table#All_Result_Table") or soup.select_one("table.race_table_01")
+    if table:
+        for tr in table.select("tr"):
+            tds = tr.select("td")
+            if len(tds) < 8:
+                continue
+            rank_txt = tds[0].get_text(strip=True)
+            if not rank_txt:
+                continue
+            # 取消/除外/中止も残すため、数字または漢字ステータスを許容
+            if not (rank_txt.isdigit() or rank_txt in {"取", "除", "中", "降", "失"}):
+                continue
+
+            horse_link = tr.select_one("a[href*='/horse/']")
+            horse_id = ""
+            if horse_link:
+                hm = re.search(r"/horse/(\d+)", horse_link.get("href", ""))
+                if hm:
+                    horse_id = hm.group(1)
+
+            def col(idx: int) -> str:
+                return " ".join(tds[idx].get_text(" ", strip=True).split()) if idx < len(tds) else ""
+
+            ranking.append(
                 {
-                    "rank": cols[0],
-                    "waku": cols[1],
-                    "umaban": cols[2],
-                    "horse_name": cols[3],
+                    "rank": rank_txt,
+                    "waku": col(1),
+                    "umaban": col(2),
+                    "horse_id": horse_id,
+                    "horse_name": col(3),
+                    "sex_age": col(4),
+                    "weight": col(5),
+                    "jockey": col(6),
+                    "time": col(7),
+                    "margin": col(8),
+                    "popularity": col(9),
+                    "odds": col(10),
+                    "last_3f": col(11),
+                    "passing": col(12),
+                    "trainer": col(13),
+                    "horse_weight": col(14),
                 }
             )
-    return {"race_id": race_id, "ranking": rows} if rows else None
+
+    if not ranking:
+        return None
+
+    # 払戻金
+    payouts = {}
+    for pt in soup.select("table.Payout_Detail_Table"):
+        for tr in pt.select("tr"):
+            th = tr.select_one("th")
+            if not th:
+                continue
+            bet_type = th.get_text(strip=True)
+            tds = tr.select("td")
+            if len(tds) < 2:
+                continue
+            combos = [x.strip() for x in tds[0].stripped_strings if x.strip()]
+            yen_list = [x.strip() for x in tds[1].stripped_strings if x.strip()]
+            pop_list = [x.strip() for x in tds[2].stripped_strings if x.strip()] if len(tds) >= 3 else []
+            entries = []
+            for idx, y in enumerate(yen_list):
+                entries.append(
+                    {
+                        "combination": combos[idx] if idx < len(combos) else "",
+                        "payout": y,
+                        "popularity": pop_list[idx] if idx < len(pop_list) else "",
+                    }
+                )
+            if entries:
+                payouts[bet_type] = entries
+
+    return {
+        "race_id": race_id,
+        "date": race_date,
+        "place": place,
+        "race_no": race_no,
+        "race_name": race_name,
+        "surface": surface,
+        "distance": distance,
+        "weather": weather,
+        "track_condition": track_condition,
+        "ranking": ranking,
+        "payouts": payouts,
+    }
 
 
 def save_or_fail(path: Path, payload_key: str, items: list, strict: bool = True) -> bool:
@@ -444,7 +530,7 @@ def main() -> None:
                     if s:
                         shutuba_list.append(s)
                 if mode in {"results", "evening"}:
-                    r = parse_result_only(session, rid)
+                    r = parse_result_only(session, rid, ymd)
                     if r:
                         results_list.append(r)
                 time.sleep(0.25)
