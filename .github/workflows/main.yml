@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: '実行モード (shutuba / baba / odds / results / evening)'
+        description: '実行モード (shutuba / baba / odds / results / evening / probe)'
         required: true
-        default: 'shutuba'
+        default: 'probe'
 
   schedule:
     - cron: '0 8 * * 5,6,0,1'
@@ -37,7 +37,11 @@ jobs:
           EVENT_SCHEDULE: ${{ github.event.schedule }}
           MANUAL_MODE: ${{ github.event.inputs.mode }}
         run: |
-          python -u scripts/fetch_keiba.py
+          if [ "$MANUAL_MODE" = "probe" ]; then
+            python -u -c "import requests; s=requests.Session(); h={'User-Agent':'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36','Referer':'https://race.netkeiba.com/'}; r1=s.get('https://db.netkeiba.com/horse/ped/2024105779/',headers=h,timeout=15); r2=s.get('https://db.netkeiba.com/horse/2024105779/',headers=h,timeout=15); r3=s.get('https://race.netkeiba.com/race/shutuba_past.html?race_id=202606050501',headers=h,timeout=15); open('data/probe.txt','w').write(f'ped={r1.status_code} {len(r1.text)}\nhorse={r2.status_code} {len(r2.text)}\npast={r3.status_code} {len(r3.text)} {\"blood\" in r3.text.lower()}\n')"
+          else
+            python -u scripts/fetch_keiba.py
+          fi
 
       - name: Commit and push updated JSONs
         run: |
