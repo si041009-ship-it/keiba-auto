@@ -32,26 +32,36 @@ def get_soup(url):
     return BeautifulSoup(res.text, "lxml")
 
 def find_jra_menu_links(category_keyword):
-    candidates = [f"{BASE_URL}/", f"{BASE_URL}/keiba/"]
-    for base in candidates:
+    preferred_paths = {
+        "出馬表": ["/keiba/syutuba/", "/JRADB/accessS.html"],
+        "オッズ": ["/keiba/odds/", "/JRADB/accessO.html"],
+        "レース結果": ["/keiba/kekka/", "/JRADB/accessR.html"],
+    }.get(category_keyword, [])
+
+    for p in preferred_paths:
+        url = urljoin(BASE_URL, p)
+        try:
+            soup = get_soup(url)
+            if soup.find("a", href=True):
+                print(f"menu_url ({category_keyword}): {url}")
+                return url
+        except Exception as e:
+            print(f"Preferred menu error ({url}): {e}")
+
+    for base in [f"{BASE_URL}/keiba/", f"{BASE_URL}/"]:
         try:
             soup = get_soup(base)
             for a in soup.find_all("a", href=True):
+                href = a["href"]
                 txt = a.get_text(" ", strip=True)
-                if category_keyword in txt:
-                    found = urljoin(base, a["href"])
+                if category_keyword in txt and any(k in href.lower() for k in ["syutuba", "shutuba", "odds", "kekka", "accesss", "accesso", "accessr"]):
+                    found = urljoin(base, href)
                     print(f"menu_url ({category_keyword}): {found}")
                     return found
         except Exception as e:
             print(f"Menu fetch error ({base}): {e}")
 
-    fallback = {
-        "出馬表": f"{BASE_URL}/JRADB/accessS.html",
-        "オッズ": f"{BASE_URL}/JRADB/accessO.html",
-        "レース結果": f"{BASE_URL}/JRADB/accessR.html",
-    }.get(category_keyword)
-    print(f"menu_url fallback ({category_keyword}): {fallback}")
-    return fallback
+    return None
 
 def collect_race_urls_from_menu(menu_url, target_date):
     if not menu_url:
@@ -64,33 +74,42 @@ def collect_race_urls_from_menu(menu_url, target_date):
     ]
     soup = get_soup(menu_url)
     venue_urls = []
+    direct_race_urls = []
 
     for a in soup.find_all("a", href=True):
         href = a["href"]
         if any(skip in href for skip in ["javascript:", "#", "mailto:"]):
             continue
+        full_url = urljoin(menu_url, href)
+        if not full_url.startswith(BASE_URL):
+            continue
+
         text = a.get_text(" ", strip=True)
         parent_text = a.parent.get_text(" ", strip=True) if a.parent else ""
         combined = f"{text} {parent_text}"
-        if any(lbl in combined for lbl in date_labels) or any(v in combined for v in VENUES):
-            full_url = urljoin(menu_url, href)
-            if full_url.startswith(BASE_URL) and full_url not in venue_urls:
-                if any(k in full_url.lower() for k in ["syutuba", "shutuba", "odds", "kekka", "jradb", "access", "keiba"]):
+
+        if "/keiba/race/" in full_url and full_url not in direct_race_urls:
+            direct_race_urls.append(full_url)
+
+        if any(k in full_url.lower() for k in ["syutuba", "shutuba", "odds", "kekka", "accesss", "accesso", "accessr"]):
+            if any(lbl in combined for lbl in date_labels) or any(v in combined for v in VENUES) or full_url == menu_url:
+                if full_url not in venue_urls:
                     venue_urls.append(full_url)
 
-    print(f"[{target_date.strftime('%Y%m%d')}] candidate venue_urls: {len(venue_urls)}")
+    print(f"[{target_date.strftime('%Y%m%d')}] candidate venue_urls: {len(venue_urls)}, direct_race_urls: {len(direct_race_urls)}")
 
-    race_urls = []
+    race_urls = list(direct_race_urls)
     for v_url in venue_urls[:12]:
         time.sleep(0.8)
         try:
             v_soup = get_soup(v_url)
             for a in v_soup.find_all("a", href=True):
-                txt = a.get_text(strip=True)
-                if re.match(r"^([1-9]|1[0-2])R$", txt):
-                    r_url = urljoin(v_url, a["href"])
-                    if r_url not in race_urls:
-                        race_urls.append(r_url)
+                href = a["href"]
+                txt = a.get_text(" ", strip=True)
+                full_r = urljoin(v_url, href)
+                if re.search(r"(?:^|\s)([1-9]|1[0-2])R(?:\s|$)", txt) or "/keiba/race/" in full_r:
+                    if full_r.startswith(BASE_URL) and full_r not in race_urls:
+                        race_urls.append(full_r)
         except Exception as e:
             print(f"Venue fetch error ({v_url}): {e}")
 
