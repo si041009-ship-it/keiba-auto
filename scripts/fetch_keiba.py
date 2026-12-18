@@ -92,28 +92,30 @@ def parse_shutuba_past(
 
     horses = []
     for row in soup.select("tr.HorseList"):
-        name_el = row.select_one(".HorseName a")
+        # 馬名リンクを柔軟に取得
+        name_el = (
+            row.select_one(".Horse02 a")
+            or row.select_one(".HorseName a")
+            or row.select_one("a[href*='/horse/']")
+        )
         if not name_el:
             continue
 
         horse_href = name_el.get("href", "")
         hid_m = re.search(r"/horse/(\d+)", horse_href)
         horse_id = hid_m.group(1) if hid_m else ""
+        hname = name_el.get_text(strip=True)
 
         waku_el = row.select_one("td[class^='Waku']")
         umaban_el = row.select_one("td[class^='Umaban']")
-        jockey_el = row.select_one(".Jockey a")
-        trainer_el = row.select_one(".Trainer a")
+        jockey_el = row.select_one(".Jockey a") or row.select_one("a[href*='/jockey/']")
+        trainer_el = row.select_one(".Trainer a") or row.select_one("a[href*='/trainer/']")
 
-        # 血統・性齢・斤量・間隔を Horse_Info / Jockey / Barei から抽出
-        sire = ""
-        dam = ""
-        bms = ""
+        # 血統 (父 / 母 / 母父)
+        sire = dam = bms = ""
         horse_td = row.select_one("td.Horse_Info")
         if horse_td:
             items = [x.strip() for x in horse_td.stripped_strings if x.strip()]
-            # 例: ['マインドユアビスケッツ', 'マイトレーヤー', 'B', 'エバーマノ', '(ディープインパクト)', '美浦・手塚徳', ...]
-            hname = name_el.get_text(strip=True)
             if hname in items:
                 idx = items.index(hname)
                 if idx > 0:
@@ -153,7 +155,7 @@ def parse_shutuba_past(
                 "horse_id": horse_id,
                 "waku": waku_el.get_text(strip=True) if waku_el else "",
                 "umaban": umaban_el.get_text(strip=True) if umaban_el else "",
-                "horse_name": name_el.get_text(strip=True),
+                "horse_name": hname,
                 "sex_age": sex_age,
                 "weight": weight_text,
                 "jockey": jockey_el.get_text(strip=True) if jockey_el else "",
