@@ -296,4 +296,42 @@ def main() -> None:
                     race_entries.append((ymd, rid))
             time.sleep(0.4)
         except Exception as e:
-            print(f"[WARN]
+            print(f"[WARN] date {ymd}: {e}")
+
+    if not race_entries:
+        print("[SKIP] No race_ids found across target dates (no-overwrite protection)")
+        return
+
+    shutuba_list = []
+    baba_list = []
+    results_list = []
+
+    for ymd, rid in race_entries[:120]:
+        try:
+            if mode in {"shutuba", "odds", "evening"}:
+                s = parse_shutuba(session, rid, ymd, ped_cache)
+                if s:
+                    shutuba_list.append(s)
+            if mode in {"baba", "results", "evening"}:
+                b, r = parse_baba_and_result(session, rid)
+                if b:
+                    baba_list.append(b)
+                if r:
+                    results_list.append(r)
+            time.sleep(0.25)
+        except Exception as e:
+            print(f"[WARN] race {rid}: {e}")
+
+    # 血統キャッシュを保存
+    save_pedigree_cache(ped_cache)
+
+    if mode in {"shutuba", "odds", "evening"}:
+        save_if_non_empty(DATA_DIR / "shutuba.json", "races", shutuba_list)
+    if mode in {"baba", "evening"}:
+        save_if_non_empty(DATA_DIR / "baba.json", "races", baba_list)
+    if mode in {"results", "evening"}:
+        save_if_non_empty(DATA_DIR / "results.json", "races", results_list)
+
+
+if __name__ == "__main__":
+    main()
