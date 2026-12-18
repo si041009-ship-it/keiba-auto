@@ -1,1 +1,8 @@
-200 count=0 sample=[]
+HITS:
+_list", kaisai_date, ary_race_id, kaisai_date, callback_r
+ary_race_id.push( race_id );
+t_myhorse_entry_data(ary_race_id, callback_myhorse_show_d
+var ary_race_id = [];
+var race_id = tmp_id.replace(/myhors
+IDS12:
+[]
