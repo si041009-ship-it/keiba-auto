@@ -1,5 +1,6 @@
-top=200 62325 クッション=False 含水=False
-track=404 0 クッション=False 含水=False
-race_list=200 45187 クッション=False 含水=False
-baba_top=404 196 クッション=False 含水=False
-baba_idx=404 0 クッション=False 含水=False
+jra_sp=200 70250 クッション=True 含水=True
+nk_baba_info=404 0 クッション=False 含水=False
+nk_news=200 40631 クッション=False 含水=False
+snavi=ERR ConnectionError
+snavi_baba=ERR ConnectionError
+links=/race/track.html
