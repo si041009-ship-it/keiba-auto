@@ -32,7 +32,7 @@ jobs:
         run: |
           pip install requests beautifulsoup4 lxml
 
-      - name: Run collector script
+      - name:python -u -c "import requests; r=requests.get('https://race.netkeiba.com/top/race_list.html?kaisai_date=20261219', headers={'User-Agent':'Mozilla/5.0'}, timeout=15); print(r.status_code, len(r.text), 'race_id' in r.text)"
         env:
           EVENT_SCHEDULE: ${{ github.event.schedule }}
           MANUAL_MODE: ${{ github.event.inputs.mode }}
