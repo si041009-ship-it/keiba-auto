@@ -1,179 +1,211 @@
+import datetime
+import json
 import os
 import re
-import json
 import time
-from datetime import datetime, timedelta, timezone
-from urllib.parse import urljoin, urlparse, parse_qs
+from pathlib import Path
+from urllib.parse import urljoin
+
 import requests
 from bs4 import BeautifulSoup
 
-JST = timezone(timedelta(hours=9))
-NOW = datetime.now(JST)
+BASE_DIR = Path(__file__).resolve().parent.parent
+DATA_DIR = BASE_DIR / "data"
 
 HEADERS = {
     "User-Agent": (
-        "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) "
-        "AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) "
+        "Chrome/124.0.0.0 Safari/537.36"
     ),
-    "Accept-Language": "ja,en-US;q=0.9,en;q=0.8",
+    "Referer": "https://race.netkeiba.com/",
 }
 
-VENUE_CODE_MAP = {
-    "01": "札幌",
-    "02": "函館",
-    "03": "福島",
-    "04": "新潟",
-    "05": "東京",
-    "06": "中山",
-    "07": "中京",
-    "08": "京都",
-    "09": "阪神",
-    "10": "小倉",
-}
-
-os.makedirs("data", exist_ok=True)
+JST = datetime.timezone(datetime.timedelta(hours=9))
 
 
-def save_json(filename, payload):
-    path = f"data/{filename}"
-    with open(path, "w", encoding="utf-8") as f:
-        json.dump(payload, f, ensure_ascii=False, indent=2)
-    print(f"Saved: {path}")
+def now_jst_str() -> str:
+    return datetime.datetime.now(JST).strftime("%Y-%m-%d %H:%M:%S JST")
 
 
-def fetch_html(url, referer=None):
-    headers = dict(HEADERS)
-    if referer:
-        headers["Referer"] = referer
-    res = requests.get(url, headers=headers, timeout=20)
-    print(f"GET {res.status_code} {url}")
-    res.raise_for_status()
-    raw = res.content
-    # netkeiba は EUC-JP が基本。UTF-8 混在時はフォールバック
-    encoding = "EUC-JP"
-    if res.encoding and "utf" in res.encoding.lower():
-        encoding = res.encoding
-    try:
-        html = raw.decode(encoding, errors="replace")
-    except Exception:
-        html = raw.decode("cp932", errors="replace")
-    return BeautifulSoup(html, "lxml")
+def fetch_html(session: requests.Session, url: str, timeout: int = 20) -> str:
+    resp = session.get(url, headers=HEADERS, timeout=timeout)
+    resp.raise_for_status()
+    resp.encoding = resp.apparent_encoding or "utf-8"
+    return resp.text
 
 
-def collect_race_ids_for_date(target_date):
-    date_str = target_date.strftime("%Y%m%d")
-    candidate_urls = [
-        f"https://race.netkeiba.com/top/race_list.html?kaisai_date={date_str}",
-        f"https://race.netkeiba.com/top/race_list_sub.html?kaisai_date={date_str}",
-    ]
-    race_ids = []
-
-    for url in candidate_urls:
-        try:
-            soup = fetch_html(url, referer="https://race.netkeiba.com/top/")
-            for a in soup.find_all("a", href=True):
-                href = a["href"]
-                m = re.search(r"race_id=(\d{12})", href)
-                if m:
-                    rid = m.group(1)
-                    if rid.startswith(target_date.strftime("%Y")) and rid not in race_ids:
-                        race_ids.append(rid)
-                else:
-                    parsed = urlparse(href)
-                    qs = parse_qs(parsed.query)
-                    for vals in qs.values():
-                        for v in vals:
-                            if re.fullmatch(r"\d{12}", v) and v not in race_ids:
-                                race_ids.append(v)
-            if race_ids:
-                break
-        except Exception as e:
-            print(f"race_list error ({date_str}, {url}): {e}")
-        time.sleep(0.7)
-
-    # JRA中央（01〜10）のみに絞る（地方競馬除外）
-    jra_race_ids = [rid for rid in race_ids if rid[4:6] in VENUE_CODE_MAP]
-    jra_race_ids.sort()
-    print(f"[{date_str}] netkeiba race_ids: {len(jra_race_ids)}")
-    return jra_race_ids
+def get_target_dates() -> list[str]:
+    now = datetime.datetime.now(JST)
+    # 直近〜翌週までの土日月（3連休や前日公開もカバー）
+    offsets = [-2, -1, 0, 1, 2, 3, 4, 5, 6, 7]
+    dates = []
+    for d in offsets:
+        ymd = (now + datetime.timedelta(days=d)).strftime("%Y%m%d")
+        if ymd not in dates:
+            dates.append(ymd)
+    return dates
 
 
-def parse_race_meta_from_id(race_id):
-    year = race_id[0:4]
-    venue_code = race_id[4:6]
-    kai = int(race_id[6:8])
-    day = int(race_id[8:10])
-    race_num = int(race_id[10:12])
-    venue = VENUE_CODE_MAP.get(venue_code, "")
-    kaisai_label = f"{kai}回{venue}{day}日" if venue else ""
+def fetch_race_ids_for_date(session: requests.Session, ymd: str) -> list[str]:
+    url = f"https://race.netkeiba.com/top/race_list_sub.html?kaisai_date={ymd}"
+    html = fetch_html(session, url)
+    ids = re.findall(r"(?<!\d)(\d{12})(?!\d)", html)
+    # 重複排除しつつ順序維持
+    seen = set()
+    result = []
+    for rid in ids:
+        if rid not in seen:
+            seen.add(rid)
+            result.append(rid)
+    return result
+
+
+def parse_shutuba(session: requests.Session, race_id: str) -> dict | None:
+    url = f"https://race.netkeiba.com/race/shutuba.html?race_id={race_id}"
+    html = fetch_html(session, url)
+    soup = BeautifulSoup(html, "lxml")
+
+    title_el = soup.select_one(".RaceName")
+    race_name = title_el.get_text(strip=True) if title_el else ""
+
+    data_intro = soup.select_one(".RaceData01")
+    intro_text = " ".join(data_intro.get_text(" ", strip=True).split()) if data_intro else ""
+
+    horses = []
+    for row in soup.select("tr.HorseList"):
+        waku_el = row.select_one("td[class^='Waku']")
+        umaban_el = row.select_one("td[class^='Umaban']")
+        name_el = row.select_one(".HorseName a")
+        jockey_el = row.select_one(".Jockey a")
+        if not name_el:
+            continue
+        horses.append(
+            {
+                "waku": waku_el.get_text(strip=True) if waku_el else "",
+                "umaban": umaban_el.get_text(strip=True) if umaban_el else "",
+                "horse_name": name_el.get_text(strip=True),
+                "jockey": jockey_el.get_text(strip=True) if jockey_el else "",
+            }
+        )
+
+    if not race_name and not horses:
+        return None
+
+    waku_confirmed = all(h["waku"].isdigit() for h in horses) if horses else False
     return {
-        "year": year,
-        "venue": venue,
-        "kaisai_kai": kai,
-        "kaisai_day": day,
-        "kaisai_label": kaisai_label,
-        "race_number": race_num,
+        "race_id": race_id,
+        "race_name": race_name,
+        "condition": intro_text,
+        "waku_confirmed": waku_confirmed,
+        "horses": horses,
     }
 
 
-def parse_shutuba_from_netkeiba(race_id, date_str):
-    url = f"https://race.netkeiba.com/race/shutuba.html?race_id={race_id}"
-    soup = fetch_html(url, referer=f"https://race.netkeiba.com/top/race_list.html?kaisai_date={date_str}")
+def parse_baba_and_result(session: requests.Session, race_id: str) -> tuple[dict | None, dict | None]:
+    url = f"https://race.netkeiba.com/race/result.html?race_id={race_id}"
+    html = fetch_html(session, url)
+    soup = BeautifulSoup(html, "lxml")
 
-    meta_id = parse_race_meta_from_id(race_id)
+    data_intro = soup.select_one(".RaceData01")
+    intro_text = " ".join(data_intro.get_text(" ", strip=True).split()) if data_intro else ""
 
-    title_el = soup.select_one(".RaceName")
-    race_name = title_el.get_text(" ", strip=True) if title_el else ""
+    weather_m = re.search(r"天候:([^\s/]+)", intro_text)
+    baba_m = re.search(r"馬場:([^\s/]+)", intro_text)
+    baba_item = {
+        "race_id": race_id,
+        "weather": weather_m.group(1) if weather_m else "",
+        "condition": baba_m.group(1) if baba_m else "",
+        "raw": intro_text,
+    } if intro_text else None
 
-    data01 = soup.select_one(".RaceData01")
-    d1_text = data01.get_text(" ", strip=True) if data01 else ""
+    rows = []
+    for tr in soup.select("table.race_table_01 tr"):
+        cols = [c.get_text(" ", strip=True) for c in tr.select("th, td")]
+        if len(cols) >= 4 and cols[0].isdigit():
+            rows.append(
+                {
+                    "rank": cols[0],
+                    "waku": cols[1],
+                    "umaban": cols[2],
+                    "horse_name": cols[3],
+                }
+            )
 
-    time_m = re.search(r"(\d{1,2}:\d{2})発走", d1_text)
-    post_time = time_m.group(1) if time_m else ""
+    result_item = {"race_id": race_id, "ranking": rows} if rows else None
+    return baba_item, result_item
 
-    dist_m = re.search(r"(芝|ダ|障)(\d{3,4})m", d1_text)
-    surface_map = {"芝": "芝", "ダ": "ダート", "障": "障害"}
-    surface = surface_map.get(dist_m.group(1), "") if dist_m else ""
-    distance = int(dist_m.group(2)) if dist_m else None
 
-    data02 = soup.select_one(".RaceData02")
-    d2_text = data02.get_text(" ", strip=True) if data02 else ""
-    class_m = re.search(r"(G[1-3]|J\.G[1-3]|オープン|OP|3勝クラス|2勝クラス|1勝クラス|未勝利|新馬)", f"{race_name} {d2_text}")
-    race_class = class_m.group(1) if class_m else ""
+def save_if_non_empty(path: Path, payload_key: str, items: list, extra: dict | None = None) -> None:
+    if not items:
+        print(f"[SKIP] {path.name}: 0 items (no-overwrite protection)")
+        return
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    doc = {"updated_at": now_jst_str(), payload_key: items}
+    if extra:
+        doc.update(extra)
+    path.write_text(json.dumps(doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"[SAVED] {path.name}: {len(items)} items")
 
-    entries = []
-    waku_confirmed = False
 
-    for tr in soup.select("table.Shutuba_Table tr.HorseList"):
-        row_text = tr.get_text(" ", strip=True)
-        is_scratched = any(k in row_text for k in ["取消", "除外"])
+def resolve_mode() -> str:
+    manual = (os.environ.get("MANUAL_MODE") or "").strip().lower()
+    if manual in {"shutuba", "baba", "odds", "results", "evening"}:
+        return manual
+    return "shutuba"
 
-        waku_el = tr.select_one("td[class^='Waku']")
-        umaban_el = tr.select_one("td[class^='Umaban']")
 
-        waku_txt = waku_el.get_text(strip=True) if waku_el else ""
-        umaban_txt = umaban_el.get_text(strip=True) if umaban_el else ""
+def main() -> None:
+    mode = resolve_mode()
+    print(f"[START] mode={mode}")
 
-        waku = int(waku_txt) if waku_txt.isdigit() else None
-        umaban = int(umaban_txt) if umaban_txt.isdigit() else None
-        if waku is not None and umaban is not None:
-            waku_confirmed = True
+    session = requests.Session()
+    race_ids: list[str] = []
+    seen = set()
 
-        horse_el = tr.select_one(".HorseName a")
-        horse = horse_el.get_text(strip=True) if horse_el else ""
+    for ymd in get_target_dates():
+        try:
+            ids = fetch_race_ids_for_date(session, ymd)
+            print(f"[DATE] {ymd}: {len(ids)} race_ids")
+            for rid in ids:
+                if rid not in seen:
+                    seen.add(rid)
+                    race_ids.append(rid)
+            time.sleep(0.5)
+        except Exception as e:
+            print(f"[WARN] date {ymd}: {e}")
 
-        sex_age_el = tr.select_one(".Barei")
-        sex_age = sex_age_el.get_text(strip=True) if sex_age_el else ""
+    if not race_ids:
+        print("[SKIP] No race_ids found across target dates (no-overwrite protection)")
+        return
 
-        jockey_el = tr.select_one(".Jockey a")
-        jockey = jockey_el.get_text(strip=True) if jockey_el else ""
+    shutuba_list = []
+    baba_list = []
+    results_list = []
 
-        trainer_el = tr.select_one(".Trainer a")
-        trainer = trainer_el.get_text(strip=True) if trainer_el else ""
+    for rid in race_ids[:120]:
+        try:
+            if mode in {"shutuba", "odds", "evening"}:
+                s = parse_shutuba(session, rid)
+                if s:
+                    shutuba_list.append(s)
+            if mode in {"baba", "results", "evening"}:
+                b, r = parse_baba_and_result(session, rid)
+                if b:
+                    baba_list.append(b)
+                if r:
+                    results_list.append(r)
+            time.sleep(0.3)
+        except Exception as e:
+            print(f"[WARN] race {rid}: {e}")
 
-        weight = None
-        for td in tr.find_all("td"):
-            t = td.get_text(strip=True)
-            if re.fullmatch(r"\d{2}\.\d", t):
-                weight = float(t)
-                break
+    if mode in {"shutuba", "odds", "evening"}:
+        save_if_non_empty(DATA_DIR / "shutuba.json", "races", shutuba_list)
+    if mode in {"baba", "evening"}:
+        save_if_non_empty(DATA_DIR / "baba.json", "races", baba_list)
+    if mode in {"results", "evening"}:
+        save_if_non_empty(DATA_DIR / "results.json", "races", results_list)
+
+
+if __name__ == "__main__":
+    main()
