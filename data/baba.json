@@ -1,0 +1,27 @@
+{
+  "updated_at": "2026-12-18 17:49:24",
+  "target_date": "20261218",
+  "venues": [
+    {
+      "date": "20261218",
+      "venue": "中山",
+      "kaisai_kai": null,
+      "kaisai_day": null,
+      "kaisai_label": "",
+      "turf_condition": "稍重",
+      "dirt_condition": "重",
+      "cushion": {
+        "value": "",
+        "measured_at": "参考"
+      },
+      "moisture": {
+        "measured_at": "金曜",
+        "turf_goal": "",
+        "turf_4c": "",
+        "dirt_goal": "",
+        "dirt_4c": ""
+      },
+      "baba_comment": "12月18日 芝コース 15日（火曜）から16日（水曜）肥料を散布しました。 / 12月18日 ダートコース 15日（火曜）から16日（水曜）クッション砂の砂厚を調整（9.0センチメートル）しました。 / 12月18日 障害コース 特記する作業はありません。 / 使用コース A コース（内柵を最内に設置） / 芝の状態 3コーナーから4コーナーの内柵沿いに傷みがあります。"
+    }
+  ]
+}
