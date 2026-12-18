@@ -1,83 +1,17 @@
-=== BABA/COURSE LINKS ===
-馬場情報 -> /keiba/baba/
-中山競馬場 -> /facilities/race/nakayama/
-中京競馬場 -> /facilities/race/chukyo/
-阪神競馬場 -> /facilities/race/hanshin/
-馬場情報（中山競馬場） -> /keiba/baba/
-馬場情報 -> /keiba/baba/
-中山競馬場 -> index.html
-阪神競馬場 -> index2.html
-中京競馬場 -> index3.html
-馬場状態に関する基礎知識 -> /keiba/baba/condition/
-馬場状態に関する基礎知識 -> /keiba/baba/condition/
-クッション値の基礎知識 -> /keiba/baba/cushion/
-クッション値に関する基礎知識 -> /keiba/baba/cushion/
-含水率に関する基礎知識 -> /keiba/baba/moist/
-含水率に関する基礎知識 -> /keiba/baba/moist/
-第5回中山競馬 馬場概要 -> /keiba/baba/overview/2026_5_nakayama.html
-馬場状態に関する基礎知識 -> /keiba/baba/condition/
-含水率に関する基礎知識 -> /keiba/baba/moist/
-クッション値に関する基礎知識 -> /keiba/baba/cushion/
-ダートコースのクッション砂について -> /keiba/baba/dirt/
-過去の含水率・クッション値 -> /keiba/baba/archive/
-=== CUSHION / IMG MATCHES ===
-baba/_css/common.css?version=20201016
-baba/_css/baba.css?version=2024
-baba/_css/baba_moist2025.css
-baba/_js/common.js
-baba/_js/slick.min.js
-baba/_js/baba2025.js
-baba
-baba/
-baba/
-baba.png
-baba
-baba/
-baba
-baba/condition/
-baba/_img/weather/icon_weather_sunny.png
-baba/condition/
-cushion
-cushion_data
-クッション値
-baba/cushion/
-クッション値の基礎知識
-cushion_list
-cushion_list
-cushion_list
-cushion
-cushion_data
-クッション値
-cushion_num
-cushion_unit
-クッション値
-cushion_type
-cushion_unit]
-cushion_relation
-クッション値とクッション性との関係性（参考）
-クッション値
-クッション性
-baba/cushion/
-クッション値に関する基礎知識
-baba/moist/
-baba/moist/
-クッション砂の砂厚を調整（9.0センチメートル）しました。
-baba/img/202605nakayama/1218_1.jpg
-baba/img/202605nakayama/1218_2.jpg
-baba/img/202605nakayama/1218_3.jpg
-baba]
-baba/overview/2026_5_nakayama.html
-baba/condition/
-baba/moist/
-cushion
-baba/cushion/
-クッション値に関する基礎知識
-baba/dirt/
-クッション砂について
-baba/archive/
-クッション値
-IMG alt= src=/keiba/_img/icon_baba.png
-IMG alt= src=/keiba/baba/_img/weather/icon_weather_sunny.png
-IMG alt=3コーナー src=/keiba/baba/img/202605nakayama/1218_1.jpg
-IMG alt=4コーナー src=/keiba/baba/img/202605nakayama/1218_2.jpg
-IMG alt=正面直線 src=/keiba/baba/img/202605nakayama/1218_3.jpg
+=== CUSHION NODES ===
+div.line.cushion => 芝のクッション値 クッション値の基礎知識 測定時刻 変更 クッション値 12 10 8 7 硬め やや硬め 標準 やや軟らか 軟らか クッション値とクッション性との関係性（参考） 芝馬場の クッション値 馬場表層の クッション性 12 以上
+select.dropdown-select => 
+a.btn-def.btn-sm.btn-narrow.blue => 変更
+ul.data_line_list.cushion_data => クッション値
+div.content => 
+div.cushion_unit => 12 10 8 7 硬め やや硬め 標準 やや軟らか 軟らか
+div.cushion_type => 硬め やや硬め 標準 やや軟らか 軟らか
+div. => クッション値とクッション性との関係性（参考） 芝馬場の クッション値 馬場表層の クッション性 12 以上 硬め 10 から 12 やや硬め 8 から 10 標準 7 から 8 やや軟らかめ 7 以下 軟らかめ
+div. => クッション値に関する基礎知識
+=== DAY / KISAI MATCHES ===
+（日曜） 12月18日（金曜）正午現在 11日 （金曜） 12日 （土曜） 13日 （日
+曜） 14日 （月曜） 15日 （火曜） 16日 （水曜） 17日 （木
+曜） 18日 （金曜） 19日 （土曜） 20日 （日曜） 天候 雨後曇
+し なし なし なし なし なし 12月18日 芝コース 15日（火曜）から16日（水曜
+）肥料を散布しました。 12月18日 ダートコース 15日（火曜）から16日（
+9.0センチメートル）しました。 12月18日 障害コース 特記する作業はありません。
