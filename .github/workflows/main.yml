@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: '実行モード (shutuba / baba / odds / results / evening)'
+        description: '実行モード (shutuba / baba / odds / results / evening / probe)'
         required: true
-        default: 'odds'
+        default: 'shutuba'
 
   schedule:
     - cron: '0 8 * * 5,6,0,1'
@@ -32,12 +32,16 @@ jobs:
         run: |
           pip install requests beautifulsoup4 lxml
 
-      - name:python -u -c "import requests; r=requests.get('https://race.netkeiba.com/top/race_list.html?kaisai_date=20261219', headers={'User-Agent':'Mozilla/5.0'}, timeout=15); print(r.status_code, len(r.text), 'race_id' in r.text)"
+      - name: Run collector script
         env:
           EVENT_SCHEDULE: ${{ github.event.schedule }}
           MANUAL_MODE: ${{ github.event.inputs.mode }}
         run: |
-          python scripts/fetch_keiba.py
+          if [ "$MANUAL_MODE" = "probe" ]; then
+            python -u -c "import requests; r=requests.get('https://race.netkeiba.com/top/race_list.html?kaisai_date=20261219', headers={'User-Agent':'Mozilla/5.0'}, timeout=15); print(r.status_code, len(r.text), 'race_id' in r.text)"
+          else
+            python -u scripts/fetch_keiba.py
+          fi
 
       - name: Commit and push updated JSONs
         run: |
