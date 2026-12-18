@@ -89,6 +89,24 @@ def parse_kaisai_info(text: str) -> tuple[int | None, int | None, str]:
     return None, None, ""
 
 
+def _clean_race_class(spans: list[str]) -> str:
+    """RaceData02 の span 群から頭数・賞金・開催表記を除外してクラス文字列を整形"""
+    skip_exact = {"", " "}
+    parts = []
+    for s in spans:
+        t = " ".join(s.split())
+        if not t or t in skip_exact:
+            continue
+        if re.fullmatch(r"\d+回", t) or re.fullmatch(r"\d+日目", t):
+            continue
+        if t in PLACE_MAP.values():
+            continue
+        if re.fullmatch(r"\d+頭", t) or "本賞金" in t or "万円" in t:
+            continue
+        parts.append(t)
+    return " ".join(parts)
+
+
 def parse_shutuba_past(
     session: requests.Session, race_id: str, race_date: str
 ) -> dict | None:
@@ -110,19 +128,9 @@ def parse_shutuba_past(
     distance = int(track_m.group(2)) if track_m else None
 
     data02_spans = [sp.get_text(strip=True) for sp in soup.select(".RaceData02 span")]
-    kai_info = data02_spans[0] if len(data02_spans) > 0 else ""
-    kai_day = data02_spans[2] if len(data02_spans) > 2 else ""
-    kaisai_str = f"{kai_info}{kai_day}" if kai_info else ""
-    kai_num, day_num, _ = parse_kaisai_info(kaisai_str)
-
-    class_parts = []
-    for s in data02_spans[3:]:
-        if not s:
-            continue
-        if re.fullmatch(r"\d+頭", s) or "本賞金" in s:
-            continue
-        class_parts.append(s)
-    race_class = " ".join(class_parts)
+    raw_kaisai = " ".join(data02_spans[:3])
+    kai_num, day_num, kaisai_norm = parse_kaisai_info(raw_kaisai)
+    race_class = _clean_race_class(data02_spans)
 
     place_code = race_id[4:6]
     place = PLACE_MAP.get(place_code, "")
@@ -172,6 +180,7 @@ def parse_shutuba_past(
                 umaban = cand
 
         sire = dam = bms = ""
+        gear_flags = []
         horse_td = row.select_one("td.Horse_Info")
         if horse_td:
             items = [x.strip() for x in horse_td.stripped_strings if x.strip()]
@@ -180,7 +189,10 @@ def parse_shutuba_past(
                 if idx > 0:
                     sire = items[idx - 1]
                 for after in items[idx + 1:]:
-                    if after in {"B", "C", "H", "※"} or len(after) == 1:
+                    if after in {"B", "C", "H", "※"}:
+                        gear_flags.append(after)
+                        continue
+                    if len(after) == 1:
                         continue
                     if after.startswith("(") and after.endswith(")"):
                         if not bms:
@@ -216,6 +228,7 @@ def parse_shutuba_past(
                 "jockey": jockey,
                 "trainer": trainer,
                 "interval": interval,
+                "gear": " ".join(gear_flags),
                 "sire": sire,
                 "dam": dam,
                 "broodmare_sire": bms,
@@ -233,7 +246,7 @@ def parse_shutuba_past(
         "place": place,
         "kaisai_num": kai_num,
         "kaisai_day": day_num,
-        "kaisai": kaisai_str,
+        "kaisai": kaisai_norm,
         "race_no": race_no,
         "race_name": race_name,
         "race_class": race_class,
@@ -391,7 +404,6 @@ def parse_result_only(session: requests.Session, race_id: str, race_date: str = 
             rank_txt = tds[0].get_text(strip=True)
             if not rank_txt:
                 continue
-            # 取消/除外/中止も残すため、数字または漢字ステータスを許容
             if not (rank_txt.isdigit() or rank_txt in {"取", "除", "中", "降", "失"}):
                 continue
 
@@ -429,7 +441,17 @@ def parse_result_only(session: requests.Session, race_id: str, race_date: str = 
     if not ranking:
         return None
 
-    # 払戻金
+    # ラップタイム
+    laps = []
+    lap_table = soup.select_one("table.Race_HaronTime")
+    if lap_table:
+        for tr in lap_table.select("tr.HaronTime"):
+            # 最初の行（累積）ではなく区間ラップがある行を拾う
+            vals = [td.get_text(strip=True) for td in tr.select("td") if td.get_text(strip=True)]
+            if vals:
+                laps = vals
+
+    # 払戻金（全券種）
     payouts = {}
     for pt in soup.select("table.Payout_Detail_Table"):
         for tr in pt.select("tr"):
@@ -465,6 +487,7 @@ def parse_result_only(session: requests.Session, race_id: str, race_date: str = 
         "distance": distance,
         "weather": weather,
         "track_condition": track_condition,
+        "laps": laps,
         "ranking": ranking,
         "payouts": payouts,
     }
