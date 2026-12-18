@@ -1,8 +1,7 @@
-HITS:
-_list", kaisai_date, ary_race_id, kaisai_date, callback_r
-ary_race_id.push( race_id );
-t_myhorse_entry_data(ary_race_id, callback_myhorse_show_d
-var ary_race_id = [];
-var race_id = tmp_id.replace(/myhors
-IDS12:
-[]
+URLS:
+/#race_list
+https://cdnv2.netkeiba.com/img.race/common/js/race/race_list.js?20240129
+https://race.netkeiba.com/top/race_list.html?kaisai_date=20261219
+https://race.sp.netkeiba.com/?pid=race_list&kaisai_date=20261219
+SUB:200 54277
+IDS:['202606050501', '202606050502', '202606050503', '202606050504', '202606050505', '202606050506', '202606050507', '202606050508', '202606050509', '202606050510']
