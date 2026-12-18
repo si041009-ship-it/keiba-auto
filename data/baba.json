@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-18 23:04:29 JST",
+  "updated_at": "2026-12-18 23:10:55 JST",
   "courses": [
     {
       "place": "中山",
       "kaisai_num": 5,
       "kaisai_day": null,
       "kaisai": "5回",
-      "measured_at": "2026年12月18日（金曜））",
+      "measured_at": "2026年12月18日（金曜）",
       "cushion_value": null,
       "turf_condition": "稍重",
       "dirt_condition": "重",
@@ -23,7 +23,7 @@
       "kaisai_num": 5,
       "kaisai_day": null,
       "kaisai": "5回",
-      "measured_at": "2026年12月18日（金曜））",
+      "measured_at": "2026年12月18日（金曜）",
       "cushion_value": null,
       "turf_condition": "稍重",
       "dirt_condition": "稍重",
@@ -40,7 +40,7 @@
       "kaisai_num": 4,
       "kaisai_day": null,
       "kaisai": "4回",
-      "measured_at": "2026年12月18日（金曜））",
+      "measured_at": "2026年12月18日（金曜）",
       "cushion_value": null,
       "turf_condition": "稍重",
       "dirt_condition": "重",
