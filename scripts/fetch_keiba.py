@@ -5,6 +5,7 @@ import re
 import sys
 import time
 from pathlib import Path
+from urllib.parse import urljoin
 
 import requests
 from bs4 import BeautifulSoup
@@ -26,7 +27,7 @@ JRA_SP_HEADERS = {
         "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) "
         "AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1"
     ),
-    "Referer": "https://sp.jra.jp/",
+    "Referer": "https://sp.jra.jp/keiba/baba/",
 }
 
 JST = datetime.timezone(datetime.timedelta(hours=9))
@@ -35,6 +36,12 @@ PLACE_MAP = {
     "01": "札幌", "02": "函館", "03": "福島", "04": "新潟", "05": "東京",
     "06": "中山", "07": "中京", "08": "京都", "09": "阪神", "10": "小倉",
 }
+
+BABA_COURSE_PAGES = [
+    ("index.html", "中山"),
+    ("index2.html", "阪神"),
+    ("index3.html", "中京"),
+]
 
 
 def now_jst_str() -> str:
@@ -70,12 +77,16 @@ def fetch_race_ids_for_date(session: requests.Session, ymd: str) -> list[str]:
 
 
 def parse_kaisai_info(text: str) -> tuple[int | None, int | None, str]:
-    m = re.search(r"第?\s*(\d+)\s*回[^\d]*?(\d+)\s*日", text)
-    if not m:
-        return None, None, ""
-    kai = int(m.group(1))
-    day = int(m.group(2))
-    return kai, day, f"{kai}回{day}日目"
+    m_both = re.search(r"第?\s*(\d+)\s*回[^\d]*?(\d+)\s*日", text)
+    if m_both:
+        kai = int(m_both.group(1))
+        day = int(m_both.group(2))
+        return kai, day, f"{kai}回{day}日目"
+    m_kai = re.search(r"第?\s*(\d+)\s*回", text)
+    if m_kai:
+        kai = int(m_kai.group(1))
+        return kai, None, f"{kai}回"
+    return None, None, ""
 
 
 def parse_shutuba_past(
@@ -242,10 +253,20 @@ def _parse_float(val: str | None) -> float | None:
     return float(m.group(0)) if m else None
 
 
-def parse_jra_sp_baba_page(html: str, url: str) -> dict | None:
+def _clean_measured_at(raw: str | None) -> str | None:
+    if not raw:
+        return None
+    s = raw.strip()
+    # 「（金曜）)」のような余分な閉じカッコを除去
+    if s.count(")") > s.count("("):
+        s = re.sub(r"\)+$", "", s)
+    return s.strip() or None
+
+
+def parse_jra_sp_baba_page(html: str, url: str, fallback_place: str = "") -> dict | None:
     soup = BeautifulSoup(html, "lxml")
     title = soup.title.get_text(" ", strip=True) if soup.title else ""
-    place = ""
+    place = fallback_place
     for p in ["札幌", "函館", "福島", "新潟", "東京", "中山", "中京", "京都", "阪神", "小倉"]:
         if f"{p}競馬場" in title:
             place = p
@@ -254,7 +275,14 @@ def parse_jra_sp_baba_page(html: str, url: str) -> dict | None:
     lines = [x.strip() for x in soup.stripped_strings if x.strip()]
     joined = "\n".join(lines)
 
-    kai_num, day_num, kaisai_str = parse_kaisai_info(title + " " + joined[:500])
+    overview_text = ""
+    for a in soup.select("a[href]"):
+        href = a.get("href", "")
+        if "/overview/" in href:
+            overview_text = " ".join(a.get_text(" ", strip=True).split())
+            break
+
+    kai_num, day_num, kaisai_str = parse_kaisai_info(overview_text + " " + title + " " + joined[:500])
 
     # 馬場状態（芝 / ダート）
     turf_cond = ""
@@ -267,7 +295,7 @@ def parse_jra_sp_baba_page(html: str, url: str) -> dict | None:
             if not dirt_cond:
                 dirt_cond = lines[i + 1]
 
-    # 含水率4値（ゴール前と4コーナーの含水率の後ろにある 芝/ダート 2値ずつ）
+    # 含水率4値
     turf_goal = turf_4c = dirt_goal = dirt_4c = None
     for i, t in enumerate(lines):
         if "ゴール前と" in t and "含水率" in t:
@@ -281,17 +309,21 @@ def parse_jra_sp_baba_page(html: str, url: str) -> dict | None:
                     dirt_4c = _parse_float(window[j + 2])
             break
 
-    # クッション値（基準表の 12/10/8/7 以外で、クッション値付近にある小数）
+    # クッション値（cushion_data / cushion_num 優先）
     cushion_value = None
-    m_cush = re.search(r"クッション値[^\d]{0,30}(\d+\.\d+)", joined)
-    if m_cush:
-        cushion_value = float(m_cush.group(1))
+    cush_el = soup.select_one(".cushion_num, .cushion_data")
+    if cush_el:
+        cushion_value = _parse_float(cush_el.get_text(" ", strip=True))
+    if cushion_value is None:
+        m_cush = re.search(r"クッション値[^\d]{0,20}(\d+\.\d+)", joined)
+        if m_cush:
+            cushion_value = float(m_cush.group(1))
 
-    # 測定日時（YYYY年M月D日 / HH時MM分 等）
+    # 測定日時
     measured_at = None
     m_dt = re.search(r"(\d{4}年\d{1,2}月\d{1,2}日[^\n]{0,25})", joined)
     if m_dt:
-        measured_at = m_dt.group(1).strip()
+        measured_at = _clean_measured_at(m_dt.group(1))
 
     if not place and not turf_cond and not dirt_cond:
         return None
@@ -317,29 +349,20 @@ def parse_jra_sp_baba_page(html: str, url: str) -> dict | None:
 
 def fetch_jra_sp_baba_list(session: requests.Session) -> list[dict]:
     base_url = "https://sp.jra.jp/keiba/baba/"
-    html = fetch_html(session, base_url, headers=JRA_SP_HEADERS)
-    soup = BeautifulSoup(html, "lxml")
-
-    urls = [base_url]
-    for a in soup.select("a[href]"):
-        href = a.get("href", "")
-        if "/keiba/baba/" in href and "overview" not in href:
-            full = href if href.startswith("http") else f"https://sp.jra.jp{href}"
-            if full not in urls:
-                urls.append(full)
-
     items = []
     seen_places = set()
-    for u in urls[:8]:
+
+    for filename, fallback_place in BABA_COURSE_PAGES:
+        url = urljoin(base_url, filename)
         try:
-            page_html = html if u == base_url else fetch_html(session, u, headers=JRA_SP_HEADERS)
-            parsed = parse_jra_sp_baba_page(page_html, u)
+            html = fetch_html(session, url, headers=JRA_SP_HEADERS)
+            parsed = parse_jra_sp_baba_page(html, url, fallback_place=fallback_place)
             if parsed and parsed["place"] not in seen_places:
                 seen_places.add(parsed["place"])
                 items.append(parsed)
             time.sleep(0.25)
         except Exception as e:
-            print(f"[WARN] baba url {u}: {e}")
+            print(f"[WARN] baba url {url}: {e}")
     return items
 
 
