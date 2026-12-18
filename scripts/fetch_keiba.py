@@ -71,22 +71,17 @@ def fetch_pedigree(
         table = soup.select_one("table.blood_table")
         sire = dam = bms = ""
         if table:
-            rows = table.select("tr")
-            # 血統表の標準配置:
-            # 父 = 1行目の最初のtd (rowspan=16)
-            # 母 = 17行目の最初のtd (rowspan=16)
-            # 母父 = 17行目の2番目のtd (rowspan=8)
-            tds_r0 = rows[0].select("td a") if len(rows) > 0 else []
-            if tds_r0:
-                sire = tds_r0[0].get_text(strip=True)
-            if len(rows) > 16:
-                tds_r16 = rows[16].select("td")
-                if len(tds_r16) >= 1:
-                    a = tds_r16[0].select_one("a")
-                    dam = a.get_text(strip=True) if a else ""
-                if len(tds_r16) >= 2:
-                    a = tds_r16[1].select_one("a")
-                    bms = a.get_text(strip=True) if a else ""
+            r16 = table.select("td[rowspan='16']")
+            if len(r16) >= 1:
+                a = r16[0].select_one("a")
+                sire = a.get_text(strip=True) if a else r16[0].get_text(strip=True)
+            if len(r16) >= 2:
+                a = r16[1].select_one("a")
+                dam = a.get_text(strip=True) if a else r16[1].get_text(strip=True)
+            r8 = table.select("td[rowspan='8']")
+            if len(r8) >= 3:
+                a = r8[2].select_one("a")
+                bms = a.get_text(strip=True) if a else r8[2].get_text(strip=True)
 
         result = {"sire": sire, "dam": dam, "broodmare_sire": bms}
         if sire or dam:
@@ -127,11 +122,9 @@ def parse_shutuba(
     html = fetch_html(session, url)
     soup = BeautifulSoup(html, "lxml")
 
-    # レース名
     title_el = soup.select_one(".RaceName")
     race_name = title_el.get_text(strip=True) if title_el else ""
 
-    # RaceData01: 発走時刻 / 芝ダ / 距離
     data01_el = soup.select_one(".RaceData01")
     data01_text = " ".join(data01_el.get_text(" ", strip=True).split()) if data01_el else ""
 
@@ -142,7 +135,6 @@ def parse_shutuba(
     surface = track_m.group(1) if track_m else ""
     distance = int(track_m.group(2)) if track_m else None
 
-    # RaceData02: 開催回・競馬場・クラスなど
     data02_spans = [
         sp.get_text(strip=True) for sp in soup.select(".RaceData02 span")
     ]
@@ -171,7 +163,6 @@ def parse_shutuba(
         jockey_el = row.select_one(".Jockey a")
         trainer_el = row.select_one(".Trainer a")
 
-        # 斤量 (Jockeyの一つ前の数値tdが一般的だが、classやテキスト正規表現で安全取得)
         weight_text = ""
         for td in row.select("td.Txt_C"):
             t = td.get_text(strip=True)
@@ -179,7 +170,6 @@ def parse_shutuba(
                 weight_text = t
                 break
 
-        # 取消・除外フラグ
         row_classes = " ".join(row.get("class", []))
         row_text = row.get_text(" ", strip=True)
         scratched = ("Cancel" in row_classes) or ("取消" in row_text) or ("除外" in row_text)
@@ -322,7 +312,6 @@ def main() -> None:
         except Exception as e:
             print(f"[WARN] race {rid}: {e}")
 
-    # 血統キャッシュを保存
     save_pedigree_cache(ped_cache)
 
     if mode in {"shutuba", "odds", "evening"}:
