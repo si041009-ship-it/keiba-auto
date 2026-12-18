@@ -38,7 +38,7 @@ jobs:
           MANUAL_MODE: ${{ github.event.inputs.mode }}
         run: |
           if [ "$MANUAL_MODE" = "probe" ]; then
-            python -u -c "import requests; h={'User-Agent':'Mozilla/5.0','Referer':'https://race.netkeiba.com/'}; urls={'jra_top':'https://www.jra.go.jp/keiba/baba/','nk_baba':'https://race.netkeiba.com/top/baba_info.html','nk_sub':'https://race.netkeiba.com/race/baba_info.html'}; out=[]; [out.append(f'{k}={r.status_code} {len(r.text)} クッション={\"クッション\" in r.text} 含水={\"含水\" in r.text}') for k,u in urls.items() for r in [requests.get(u,headers=h,timeout=15)] if (setattr(r,'encoding',r.apparent_encoding) or True)]; open('data/probe.txt','w').write('\n'.join(out)+'\n')"
+            python -u -c "import requests; h={'User-Agent':'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36','Referer':'https://race.netkeiba.com/'}; urls={'top':'https://race.netkeiba.com/top/','track':'https://race.netkeiba.com/top/track_info.html','race_list':'https://race.netkeiba.com/top/race_list.html?kaisai_date=20261219','baba_top':'https://race.netkeiba.com/baba/','baba_idx':'https://race.netkeiba.com/baba/index.html'}; out=[]; [out.append(f'{k}={r.status_code} {len(r.text)} クッション={\"クッション\" in r.text} 含水={\"含水\" in r.text}') for k,u in urls.items() for r in [requests.get(u,headers=h,timeout=15)] if (setattr(r,'encoding',r.apparent_encoding) or True)]; open('data/probe.txt','w').write('\n'.join(out)+'\n')"
             python -u scripts/fetch_keiba.py
           fi
 
