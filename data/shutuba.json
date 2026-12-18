@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18 21:44:33 JST",
+  "updated_at": "2026-12-18 21:49:02 JST",
   "races": [
     {
       "race_id": "202606050501",
@@ -18,7 +18,7 @@
         {
           "horse_id": "2024105779",
           "waku": "1",
-          "umaban": "",
+          "umaban": "1",
           "horse_name": "マイトレーヤー",
           "sex_age": "牡2",
           "weight": "54.0",
@@ -33,7 +33,7 @@
         {
           "horse_id": "2024101496",
           "waku": "1",
-          "umaban": "",
+          "umaban": "2",
           "horse_name": "イチザハッピー",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -48,7 +48,7 @@
         {
           "horse_id": "2024103727",
           "waku": "2",
-          "umaban": "",
+          "umaban": "3",
           "horse_name": "カゼノセイレイ",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -63,7 +63,7 @@
         {
           "horse_id": "2024100813",
           "waku": "2",
-          "umaban": "",
+          "umaban": "4",
           "horse_name": "フランベリー",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -78,7 +78,7 @@
         {
           "horse_id": "2024103700",
           "waku": "3",
-          "umaban": "",
+          "umaban": "5",
           "horse_name": "スノーノート",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -93,7 +93,7 @@
         {
           "horse_id": "2024101517",
           "waku": "3",
-          "umaban": "",
+          "umaban": "6",
           "horse_name": "カレラ",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -108,7 +108,7 @@
         {
           "horse_id": "2024105198",
           "waku": "4",
-          "umaban": "",
+          "umaban": "7",
           "horse_name": "ニシノドリーマー",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -123,7 +123,7 @@
         {
           "horse_id": "2024100399",
           "waku": "4",
-          "umaban": "",
+          "umaban": "8",
           "horse_name": "サザンレガシー",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -138,7 +138,7 @@
         {
           "horse_id": "2024100329",
           "waku": "5",
-          "umaban": "",
+          "umaban": "9",
           "horse_name": "サンクレセント",
           "sex_age": "牝2",
           "weight": "52.0",
@@ -153,7 +153,7 @@
         {
           "horse_id": "2024101672",
           "waku": "5",
-          "umaban": "",
+          "umaban": "10",
           "horse_name": "クロヌドーレ",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -168,7 +168,7 @@
         {
           "horse_id": "2024102477",
           "waku": "6",
-          "umaban": "",
+          "umaban": "11",
           "horse_name": "サイモンオリエント",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -183,7 +183,7 @@
         {
           "horse_id": "2024105250",
           "waku": "6",
-          "umaban": "",
+          "umaban": "12",
           "horse_name": "ジンクピリチオン",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -198,7 +198,7 @@
         {
           "horse_id": "2024100077",
           "waku": "7",
-          "umaban": "",
+          "umaban": "13",
           "horse_name": "サノノベリー",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -213,7 +213,7 @@
         {
           "horse_id": "2024104077",
           "waku": "7",
-          "umaban": "",
+          "umaban": "14",
           "horse_name": "ダノンマローネ",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -228,7 +228,7 @@
         {
           "horse_id": "2024102784",
           "waku": "8",
-          "umaban": "",
+          "umaban": "15",
           "horse_name": "ヤマニンスペッキオ",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -243,7 +243,7 @@
         {
           "horse_id": "2024105330",
           "waku": "8",
-          "umaban": "",
+          "umaban": "16",
           "horse_name": "コーズサム",
           "sex_age": "牡2",
           "weight": "52.0",
@@ -319,7 +319,7 @@
         {
           "horse_id": "2024105328",
           "waku": "1",
-          "umaban": "",
+          "umaban": "1",
           "horse_name": "セイウンラミエル",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -334,7 +334,7 @@
         {
           "horse_id": "2024101272",
           "waku": "1",
-          "umaban": "",
+          "umaban": "2",
           "horse_name": "オペレッタテソーロ",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -349,7 +349,7 @@
         {
           "horse_id": "2024104644",
           "waku": "2",
-          "umaban": "",
+          "umaban": "3",
           "horse_name": "レムニスケート",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -364,7 +364,7 @@
         {
           "horse_id": "2024103406",
           "waku": "2",
-          "umaban": "",
+          "umaban": "4",
           "horse_name": "ラルコ",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -379,7 +379,7 @@
         {
           "horse_id": "2024106385",
           "waku": "3",
-          "umaban": "",
+          "umaban": "5",
           "horse_name": "エルエシック",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -394,7 +394,7 @@
         {
           "horse_id": "2024107215",
           "waku": "3",
-          "umaban": "",
+          "umaban": "6",
           "horse_name": "チークキス",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -409,7 +409,7 @@
         {
           "horse_id": "2024102377",
           "waku": "4",
-          "umaban": "",
+          "umaban": "7",
           "horse_name": "クシャナーダ",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -424,7 +424,7 @@
         {
           "horse_id": "2024105571",
           "waku": "4",
-          "umaban": "",
+          "umaban": "8",
           "horse_name": "フジセイフウ",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -439,7 +439,7 @@
         {
           "horse_id": "2024106591",
           "waku": "5",
-          "umaban": "",
+          "umaban": "9",
           "horse_name": "ベルグラース",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -454,7 +454,7 @@
         {
           "horse_id": "2024102117",
           "waku": "5",
-          "umaban": "",
+          "umaban": "10",
           "horse_name": "ゴールデンダンス",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -469,7 +469,7 @@
         {
           "horse_id": "2024106551",
           "waku": "6",
-          "umaban": "",
+          "umaban": "11",
           "horse_name": "テリオスブギ",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -484,7 +484,7 @@
         {
           "horse_id": "2024105439",
           "waku": "6",
-          "umaban": "",
+          "umaban": "12",
           "horse_name": "アマンドショコラ",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -499,7 +499,7 @@
         {
           "horse_id": "2024109089",
           "waku": "7",
-          "umaban": "",
+          "umaban": "13",
           "horse_name": "イタリアンキッス",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -514,7 +514,7 @@
         {
           "horse_id": "2024103237",
           "waku": "7",
-          "umaban": "",
+          "umaban": "14",
           "horse_name": "ルージュロア",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -529,7 +529,7 @@
         {
           "horse_id": "2024103194",
           "waku": "8",
-          "umaban": "",
+          "umaban": "15",
           "horse_name": "ヘヴンリーワールド",
           "sex_age": "牝2",
           "weight": "53.0",
@@ -544,7 +544,7 @@
         {
           "horse_id": "2024101765",
           "waku": "8",
-          "umaban": "",
+          "umaban": "16",
           "horse_name": "スミダコンジャク",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -620,7 +620,7 @@
         {
           "horse_id": "2024106890",
           "waku": "1",
-          "umaban": "",
+          "umaban": "1",
           "horse_name": "コンクレデンツァ",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -635,7 +635,7 @@
         {
           "horse_id": "2024102250",
           "waku": "1",
-          "umaban": "",
+          "umaban": "2",
           "horse_name": "サトノエスパーダ",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -650,7 +650,7 @@
         {
           "horse_id": "2024102470",
           "waku": "2",
-          "umaban": "",
+          "umaban": "3",
           "horse_name": "マイネルヘルリッヒ",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -665,7 +665,7 @@
         {
           "horse_id": "2024103175",
           "waku": "2",
-          "umaban": "",
+          "umaban": "4",
           "horse_name": "コックコート",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -680,7 +680,7 @@
         {
           "horse_id": "2024101683",
           "waku": "3",
-          "umaban": "",
+          "umaban": "5",
           "horse_name": "ニシノメガミサマ",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -695,7 +695,7 @@
         {
           "horse_id": "2024101268",
           "waku": "3",
-          "umaban": "",
+          "umaban": "6",
           "horse_name": "カペラテソーロ",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -710,7 +710,7 @@
         {
           "horse_id": "2024103652",
           "waku": "4",
-          "umaban": "",
+          "umaban": "7",
           "horse_name": "コスモフィデリタス",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -725,7 +725,7 @@
         {
           "horse_id": "2024106585",
           "waku": "4",
-          "umaban": "",
+          "umaban": "8",
           "horse_name": "ホウオウビリーヴ",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -740,7 +740,7 @@
         {
           "horse_id": "2024105290",
           "waku": "5",
-          "umaban": "",
+          "umaban": "9",
           "horse_name": "ロードキャピタル",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -755,7 +755,7 @@
         {
           "horse_id": "2024102138",
           "waku": "5",
-          "umaban": "",
+          "umaban": "10",
           "horse_name": "ガガインフェルノ",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -770,7 +770,7 @@
         {
           "horse_id": "2024106026",
           "waku": "6",
-          "umaban": "",
+          "umaban": "11",
           "horse_name": "ブレッシングロード",
           "sex_age": "牡2",
           "weight": "54.0",
@@ -785,7 +785,7 @@
         {
           "horse_id": "2024105769",
           "waku": "6",
-          "umaban": "",
+          "umaban": "12",
           "horse_name": "プレママドンナ",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -800,7 +800,7 @@
         {
           "horse_id": "2024104432",
           "waku": "7",
-          "umaban": "",
+          "umaban": "13",
           "horse_name": "ラブジェンヌ",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -815,7 +815,7 @@
         {
           "horse_id": "2024103829",
           "waku": "7",
-          "umaban": "",
+          "umaban": "14",
           "horse_name": "メイダイ",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -830,7 +830,7 @@
         {
           "horse_id": "2024105763",
           "waku": "8",
-          "umaban": "",
+          "umaban": "15",
           "horse_name": "コンフィアル",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -845,7 +845,7 @@
         {
           "horse_id": "2024103001",
           "waku": "8",
-          "umaban": "",
+          "umaban": "16",
           "horse_name": "セイウントレジャ",
           "sex_age": "セ2",
           "weight": "56.0",
@@ -921,7 +921,7 @@
         {
           "horse_id": "2024109021",
           "waku": "1",
-          "umaban": "",
+          "umaban": "1",
           "horse_name": "メガブーン",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -936,7 +936,7 @@
         {
           "horse_id": "2024102685",
           "waku": "1",
-          "umaban": "",
+          "umaban": "2",
           "horse_name": "アマランテ",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -951,7 +951,7 @@
         {
           "horse_id": "2024101853",
           "waku": "2",
-          "umaban": "",
+          "umaban": "3",
           "horse_name": "ジーティートリオン",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -966,7 +966,7 @@
         {
           "horse_id": "2024103983",
           "waku": "2",
-          "umaban": "",
+          "umaban": "4",
           "horse_name": "ブラックバレル",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -981,7 +981,7 @@
         {
           "horse_id": "2024107072",
           "waku": "3",
-          "umaban": "",
+          "umaban": "5",
           "horse_name": "マルゴ",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -996,7 +996,7 @@
         {
           "horse_id": "2024107190",
           "waku": "3",
-          "umaban": "",
+          "umaban": "6",
           "horse_name": "ミラコローサ",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -1011,7 +1011,7 @@
         {
           "horse_id": "2024106574",
           "waku": "4",
-          "umaban": "",
+          "umaban": "7",
           "horse_name": "ダンディゾン",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -1026,7 +1026,7 @@
         {
           "horse_id": "2024105172",
           "waku": "4",
-          "umaban": "",
+          "umaban": "8",
           "horse_name": "サザンミコマレディ",
           "sex_age": "牝2",
           "weight": "53.0",
@@ -1041,7 +1041,7 @@
         {
           "horse_id": "2024106734",
           "waku": "5",
-          "umaban": "",
+          "umaban": "9",
           "horse_name": "レッドアブソルート",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -1056,7 +1056,7 @@
         {
           "horse_id": "2024104144",
           "waku": "5",
-          "umaban": "",
+          "umaban": "10",
           "horse_name": "クラール",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -1071,7 +1071,7 @@
         {
           "horse_id": "2024101043",
           "waku": "6",
-          "umaban": "",
+          "umaban": "11",
           "horse_name": "タイキモンブラン",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -1086,7 +1086,7 @@
         {
           "horse_id": "2024100501",
           "waku": "6",
-          "umaban": "",
+          "umaban": "12",
           "horse_name": "エバーサニーサイド",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -1101,7 +1101,7 @@
         {
           "horse_id": "2024101956",
           "waku": "7",
-          "umaban": "",
+          "umaban": "13",
           "horse_name": "ワイズシリウス",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -1116,7 +1116,7 @@
         {
           "horse_id": "2024106997",
           "waku": "7",
-          "umaban": "",
+          "umaban": "14",
           "horse_name": "クリュソス",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -1131,7 +1131,7 @@
         {
           "horse_id": "2024107066",
           "waku": "8",
-          "umaban": "",
+          "umaban": "15",
           "horse_name": "ルヴァンアレー",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -1146,7 +1146,7 @@
         {
           "horse_id": "2024103550",
           "waku": "8",
-          "umaban": "",
+          "umaban": "16",
           "horse_name": "ウイントレゾール",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -1175,7 +1175,7 @@
         },
         {
           "horse_id": "2023100479",
-          "waku": "",
+          "waku": "2026/12/16(水)",
           "umaban": "",
           "horse_name": "ディヴァインスカイ",
           "sex_age": "",
@@ -1220,7 +1220,7 @@
         },
         {
           "horse_id": "2024105571",
-          "waku": "",
+          "waku": "2026/12/16(水)",
           "umaban": "",
           "horse_name": "フジセイフウ",
           "sex_age": "",
@@ -1252,7 +1252,7 @@
         {
           "horse_id": "2024102589",
           "waku": "1",
-          "umaban": "",
+          "umaban": "1",
           "horse_name": "グコウイザン",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -1267,7 +1267,7 @@
         {
           "horse_id": "2024101285",
           "waku": "2",
-          "umaban": "",
+          "umaban": "2",
           "horse_name": "オベロンテソーロ",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -1282,7 +1282,7 @@
         {
           "horse_id": "2024101774",
           "waku": "2",
-          "umaban": "",
+          "umaban": "3",
           "horse_name": "スリーブレイヴ",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -1297,7 +1297,7 @@
         {
           "horse_id": "2024105734",
           "waku": "3",
-          "umaban": "",
+          "umaban": "4",
           "horse_name": "ラディアントボンド",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -1312,7 +1312,7 @@
         {
           "horse_id": "2024106006",
           "waku": "3",
-          "umaban": "",
+          "umaban": "5",
           "horse_name": "アナザーサタディ",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -1327,7 +1327,7 @@
         {
           "horse_id": "2024100397",
           "waku": "4",
-          "umaban": "",
+          "umaban": "6",
           "horse_name": "トーケンジンライム",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -1342,7 +1342,7 @@
         {
           "horse_id": "2024104677",
           "waku": "4",
-          "umaban": "",
+          "umaban": "7",
           "horse_name": "ワイワイエンペラー",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -1357,7 +1357,7 @@
         {
           "horse_id": "2024102215",
           "waku": "5",
-          "umaban": "",
+          "umaban": "8",
           "horse_name": "ルーラーインパクト",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -1372,7 +1372,7 @@
         {
           "horse_id": "2024105965",
           "waku": "5",
-          "umaban": "",
+          "umaban": "9",
           "horse_name": "トロワクロンヌ",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -1387,7 +1387,7 @@
         {
           "horse_id": "2024106523",
           "waku": "6",
-          "umaban": "",
+          "umaban": "10",
           "horse_name": "カントアンジェリコ",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -1402,7 +1402,7 @@
         {
           "horse_id": "2024104379",
           "waku": "6",
-          "umaban": "",
+          "umaban": "11",
           "horse_name": "ダブルブル",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -1417,7 +1417,7 @@
         {
           "horse_id": "2024105442",
           "waku": "7",
-          "umaban": "",
+          "umaban": "12",
           "horse_name": "フィールブリスフル",
           "sex_age": "セ2",
           "weight": "56.0",
@@ -1432,7 +1432,7 @@
         {
           "horse_id": "2024106211",
           "waku": "7",
-          "umaban": "",
+          "umaban": "13",
           "horse_name": "セントベルナール",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -1447,7 +1447,7 @@
         {
           "horse_id": "2024100066",
           "waku": "8",
-          "umaban": "",
+          "umaban": "14",
           "horse_name": "ジェントルブリーズ",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -1462,7 +1462,7 @@
         {
           "horse_id": "2024106598",
           "waku": "8",
-          "umaban": "",
+          "umaban": "15",
           "horse_name": "タブラリウム",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -1491,7 +1491,7 @@
         },
         {
           "horse_id": "2024100659",
-          "waku": "",
+          "waku": "2026/12/16(水)",
           "umaban": "",
           "horse_name": "スタールーラー",
           "sex_age": "",
@@ -1536,7 +1536,7 @@
         },
         {
           "horse_id": "2024104076",
-          "waku": "",
+          "waku": "2026/12/16(水)",
           "umaban": "",
           "horse_name": "カクシンゴールド",
           "sex_age": "",
@@ -1568,7 +1568,7 @@
         {
           "horse_id": "2024106783",
           "waku": "1",
-          "umaban": "",
+          "umaban": "1",
           "horse_name": "キタノウインクル",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -1583,7 +1583,7 @@
         {
           "horse_id": "2024104024",
           "waku": "1",
-          "umaban": "",
+          "umaban": "2",
           "horse_name": "マーゴットミニョン",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -1598,7 +1598,7 @@
         {
           "horse_id": "2024102828",
           "waku": "2",
-          "umaban": "",
+          "umaban": "3",
           "horse_name": "モドゥットゥイオ",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -1613,7 +1613,7 @@
         {
           "horse_id": "2024106370",
           "waku": "2",
-          "umaban": "",
+          "umaban": "4",
           "horse_name": "スプロケット",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -1628,7 +1628,7 @@
         {
           "horse_id": "2024106837",
           "waku": "3",
-          "umaban": "",
+          "umaban": "5",
           "horse_name": "ダンスチャフト",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -1643,7 +1643,7 @@
         {
           "horse_id": "2024105928",
           "waku": "3",
-          "umaban": "",
+          "umaban": "6",
           "horse_name": "ソノルミネッセンス",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -1658,7 +1658,7 @@
         {
           "horse_id": "2024105791",
           "waku": "4",
-          "umaban": "",
+          "umaban": "7",
           "horse_name": "セラフィムボニータ",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -1673,7 +1673,7 @@
         {
           "horse_id": "2024102363",
           "waku": "4",
-          "umaban": "",
+          "umaban": "8",
           "horse_name": "キョウエイナン",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -1688,7 +1688,7 @@
         {
           "horse_id": "2024101079",
           "waku": "5",
-          "umaban": "",
+          "umaban": "9",
           "horse_name": "サマーグリーン",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -1703,7 +1703,7 @@
         {
           "horse_id": "2024106119",
           "waku": "5",
-          "umaban": "",
+          "umaban": "10",
           "horse_name": "ゼフィール",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -1718,7 +1718,7 @@
         {
           "horse_id": "2024105105",
           "waku": "6",
-          "umaban": "",
+          "umaban": "11",
           "horse_name": "マグノリアキッス",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -1733,7 +1733,7 @@
         {
           "horse_id": "2024105108",
           "waku": "6",
-          "umaban": "",
+          "umaban": "12",
           "horse_name": "シスタリーララ",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -1748,7 +1748,7 @@
         {
           "horse_id": "2024105055",
           "waku": "7",
-          "umaban": "",
+          "umaban": "13",
           "horse_name": "パラダイスイエロー",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -1763,7 +1763,7 @@
         {
           "horse_id": "2024104041",
           "waku": "7",
-          "umaban": "",
+          "umaban": "14",
           "horse_name": "ジュールウールー",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -1778,7 +1778,7 @@
         {
           "horse_id": "2024102569",
           "waku": "8",
-          "umaban": "",
+          "umaban": "15",
           "horse_name": "ブリリアントアイズ",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -1793,7 +1793,7 @@
         {
           "horse_id": "2024106335",
           "waku": "8",
-          "umaban": "",
+          "umaban": "16",
           "horse_name": "ジョアサクリー",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -1822,7 +1822,7 @@
         },
         {
           "horse_id": "2024103602",
-          "waku": "",
+          "waku": "2026/12/16(水)",
           "umaban": "",
           "horse_name": "ライラザハビーヤ",
           "sex_age": "",
@@ -1867,7 +1867,7 @@
         },
         {
           "horse_id": "2024108358",
-          "waku": "",
+          "waku": "2026/12/16(水)",
           "umaban": "",
           "horse_name": "ナイトアメジスト",
           "sex_age": "",
@@ -1899,7 +1899,7 @@
         {
           "horse_id": "2024102042",
           "waku": "1",
-          "umaban": "",
+          "umaban": "1",
           "horse_name": "ジョンディミーレ",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -1914,7 +1914,7 @@
         {
           "horse_id": "2024103844",
           "waku": "1",
-          "umaban": "",
+          "umaban": "2",
           "horse_name": "スキエンティア",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -1929,7 +1929,7 @@
         {
           "horse_id": "2024102246",
           "waku": "2",
-          "umaban": "",
+          "umaban": "3",
           "horse_name": "エプリダルジャン",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -1944,7 +1944,7 @@
         {
           "horse_id": "2024102085",
           "waku": "2",
-          "umaban": "",
+          "umaban": "4",
           "horse_name": "モッキンバード",
           "sex_age": "牝2",
           "weight": "52.0",
@@ -1959,7 +1959,7 @@
         {
           "horse_id": "2024101427",
           "waku": "3",
-          "umaban": "",
+          "umaban": "5",
           "horse_name": "レッドマウロア",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -1974,7 +1974,7 @@
         {
           "horse_id": "2024101772",
           "waku": "3",
-          "umaban": "",
+          "umaban": "6",
           "horse_name": "アイアムスグレモノ",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -1989,7 +1989,7 @@
         {
           "horse_id": "2024101646",
           "waku": "4",
-          "umaban": "",
+          "umaban": "7",
           "horse_name": "マイネルクロカータ",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -2004,7 +2004,7 @@
         {
           "horse_id": "2024106221",
           "waku": "4",
-          "umaban": "",
+          "umaban": "8",
           "horse_name": "インヴィディア",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -2019,7 +2019,7 @@
         {
           "horse_id": "2024101068",
           "waku": "5",
-          "umaban": "",
+          "umaban": "9",
           "horse_name": "ブロンクス",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -2034,7 +2034,7 @@
         {
           "horse_id": "2024100622",
           "waku": "5",
-          "umaban": "",
+          "umaban": "10",
           "horse_name": "エスアンヴィユ",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -2049,7 +2049,7 @@
         {
           "horse_id": "2024102804",
           "waku": "6",
-          "umaban": "",
+          "umaban": "11",
           "horse_name": "ニューマン",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -2064,7 +2064,7 @@
         {
           "horse_id": "2024100249",
           "waku": "6",
-          "umaban": "",
+          "umaban": "12",
           "horse_name": "コルシカ",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -2079,7 +2079,7 @@
         {
           "horse_id": "2024100060",
           "waku": "7",
-          "umaban": "",
+          "umaban": "13",
           "horse_name": "フォルミナンテ",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -2094,7 +2094,7 @@
         {
           "horse_id": "2024101876",
           "waku": "7",
-          "umaban": "",
+          "umaban": "14",
           "horse_name": "ナムラダックス",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -2109,7 +2109,7 @@
         {
           "horse_id": "2024101684",
           "waku": "8",
-          "umaban": "",
+          "umaban": "15",
           "horse_name": "エコロガレル",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -2124,7 +2124,7 @@
         {
           "horse_id": "2024106511",
           "waku": "8",
-          "umaban": "",
+          "umaban": "16",
           "horse_name": "ケープルグラン",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -2200,7 +2200,7 @@
         {
           "horse_id": "2022106669",
           "waku": "1",
-          "umaban": "",
+          "umaban": "1",
           "horse_name": "パシーヴ",
           "sex_age": "牡4",
           "weight": "58.0",
@@ -2215,7 +2215,7 @@
         {
           "horse_id": "2022100872",
           "waku": "1",
-          "umaban": "",
+          "umaban": "2",
           "horse_name": "シスター",
           "sex_age": "牝4",
           "weight": "56.0",
@@ -2230,7 +2230,7 @@
         {
           "horse_id": "2022104678",
           "waku": "2",
-          "umaban": "",
+          "umaban": "3",
           "horse_name": "エルムラント",
           "sex_age": "牡4",
           "weight": "58.0",
@@ -2245,7 +2245,7 @@
         {
           "horse_id": "2023105811",
           "waku": "2",
-          "umaban": "",
+          "umaban": "4",
           "horse_name": "ハニーオーケストラ",
           "sex_age": "牝3",
           "weight": "55.0",
@@ -2260,7 +2260,7 @@
         {
           "horse_id": "2023103320",
           "waku": "3",
-          "umaban": "",
+          "umaban": "5",
           "horse_name": "ヴェネチアンキング",
           "sex_age": "牡3",
           "weight": "57.0",
@@ -2275,7 +2275,7 @@
         {
           "horse_id": "2023103802",
           "waku": "3",
-          "umaban": "",
+          "umaban": "6",
           "horse_name": "ブーケドリス",
           "sex_age": "牝3",
           "weight": "55.0",
@@ -2290,7 +2290,7 @@
         {
           "horse_id": "2022103482",
           "waku": "4",
-          "umaban": "",
+          "umaban": "7",
           "horse_name": "ステラノヴァ",
           "sex_age": "牡4",
           "weight": "58.0",
@@ -2305,7 +2305,7 @@
         {
           "horse_id": "2022103326",
           "waku": "4",
-          "umaban": "",
+          "umaban": "8",
           "horse_name": "ガールネクストドア",
           "sex_age": "牝4",
           "weight": "56.0",
@@ -2320,7 +2320,7 @@
         {
           "horse_id": "2022106818",
           "waku": "5",
-          "umaban": "",
+          "umaban": "9",
           "horse_name": "マイネルステラート",
           "sex_age": "牡4",
           "weight": "58.0",
@@ -2335,7 +2335,7 @@
         {
           "horse_id": "2022105909",
           "waku": "5",
-          "umaban": "",
+          "umaban": "10",
           "horse_name": "アースミューズ",
           "sex_age": "牝4",
           "weight": "56.0",
@@ -2350,7 +2350,7 @@
         {
           "horse_id": "2022104663",
           "waku": "6",
-          "umaban": "",
+          "umaban": "11",
           "horse_name": "フロウアンドライム",
           "sex_age": "牡4",
           "weight": "58.0",
@@ -2365,7 +2365,7 @@
         {
           "horse_id": "2022103846",
           "waku": "6",
-          "umaban": "",
+          "umaban": "12",
           "horse_name": "ショーモッシュ",
           "sex_age": "セ4",
           "weight": "56.0",
@@ -2380,7 +2380,7 @@
         {
           "horse_id": "2023100722",
           "waku": "7",
-          "umaban": "",
+          "umaban": "13",
           "horse_name": "マーガレットクレア",
           "sex_age": "牝3",
           "weight": "55.0",
@@ -2395,7 +2395,7 @@
         {
           "horse_id": "2020100074",
           "waku": "7",
-          "umaban": "",
+          "umaban": "14",
           "horse_name": "ネクストブレイク",
           "sex_age": "牡6",
           "weight": "58.0",
@@ -2410,7 +2410,7 @@
         {
           "horse_id": "2023107006",
           "waku": "8",
-          "umaban": "",
+          "umaban": "15",
           "horse_name": "パープルガーネット",
           "sex_age": "牝3",
           "weight": "55.0",
@@ -2425,7 +2425,7 @@
         {
           "horse_id": "2022102731",
           "waku": "8",
-          "umaban": "",
+          "umaban": "16",
           "horse_name": "チケットトゥヘブン",
           "sex_age": "牡4",
           "weight": "55.0",
@@ -2501,7 +2501,7 @@
         {
           "horse_id": "2024105890",
           "waku": "1",
-          "umaban": "",
+          "umaban": "1",
           "horse_name": "アヴィアトーレ",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -2516,7 +2516,7 @@
         {
           "horse_id": "2024107053",
           "waku": "2",
-          "umaban": "",
+          "umaban": "2",
           "horse_name": "モンビスキュイ",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -2531,7 +2531,7 @@
         {
           "horse_id": "2024106404",
           "waku": "3",
-          "umaban": "",
+          "umaban": "3",
           "horse_name": "トゥザファイナル",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -2546,7 +2546,7 @@
         {
           "horse_id": "2024106538",
           "waku": "4",
-          "umaban": "",
+          "umaban": "4",
           "horse_name": "フィリオソラーレ",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -2561,7 +2561,7 @@
         {
           "horse_id": "2024106473",
           "waku": "5",
-          "umaban": "",
+          "umaban": "5",
           "horse_name": "レッドシーカー",
           "sex_age": "セ2",
           "weight": "56.0",
@@ -2576,7 +2576,7 @@
         {
           "horse_id": "2024103538",
           "waku": "6",
-          "umaban": "",
+          "umaban": "6",
           "horse_name": "ラードンチェイス",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -2591,7 +2591,7 @@
         {
           "horse_id": "2024108279",
           "waku": "7",
-          "umaban": "",
+          "umaban": "7",
           "horse_name": "サトノフルーク",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -2606,7 +2606,7 @@
         {
           "horse_id": "2024105305",
           "waku": "8",
-          "umaban": "",
+          "umaban": "8",
           "horse_name": "スパリエーラ",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -2635,7 +2635,7 @@
         },
         {
           "horse_id": "2024103348",
-          "waku": "",
+          "waku": "2026/12/16(水)",
           "umaban": "",
           "horse_name": "クールストラッチン",
           "sex_age": "",
@@ -2680,7 +2680,7 @@
         },
         {
           "horse_id": "2024103864",
-          "waku": "",
+          "waku": "2026/12/16(水)",
           "umaban": "",
           "horse_name": "スタニングシーン",
           "sex_age": "",
@@ -2712,7 +2712,7 @@
         {
           "horse_id": "2023107258",
           "waku": "1",
-          "umaban": "",
+          "umaban": "1",
           "horse_name": "シャローファースト",
           "sex_age": "牡3",
           "weight": "56.0",
@@ -2727,7 +2727,7 @@
         {
           "horse_id": "2022102956",
           "waku": "2",
-          "umaban": "",
+          "umaban": "2",
           "horse_name": "エンマ",
           "sex_age": "牡4",
           "weight": "58.0",
@@ -2742,7 +2742,7 @@
         {
           "horse_id": "2021105321",
           "waku": "3",
-          "umaban": "",
+          "umaban": "3",
           "horse_name": "エーデル",
           "sex_age": "牝5",
           "weight": "56.0",
@@ -2757,7 +2757,7 @@
         {
           "horse_id": "2019103728",
           "waku": "4",
-          "umaban": "",
+          "umaban": "4",
           "horse_name": "トクシースタローン",
           "sex_age": "牡7",
           "weight": "58.0",
@@ -2772,7 +2772,7 @@
         {
           "horse_id": "2022103518",
           "waku": "5",
-          "umaban": "",
+          "umaban": "5",
           "horse_name": "リラゲイル",
           "sex_age": "牡4",
           "weight": "58.0",
@@ -2787,7 +2787,7 @@
         {
           "horse_id": "2022101476",
           "waku": "6",
-          "umaban": "",
+          "umaban": "6",
           "horse_name": "ジェーケーボンバー",
           "sex_age": "牡4",
           "weight": "58.0",
@@ -2802,7 +2802,7 @@
         {
           "horse_id": "2023105177",
           "waku": "7",
-          "umaban": "",
+          "umaban": "7",
           "horse_name": "タケルムサシ",
           "sex_age": "牡3",
           "weight": "56.0",
@@ -2817,7 +2817,7 @@
         {
           "horse_id": "2018100961",
           "waku": "8",
-          "umaban": "",
+          "umaban": "8",
           "horse_name": "スカイドゥエラー",
           "sex_age": "牡8",
           "weight": "58.0",
@@ -2832,7 +2832,7 @@
         {
           "horse_id": "2022105258",
           "waku": "8",
-          "umaban": "",
+          "umaban": "9",
           "horse_name": "ホークライト",
           "sex_age": "セ4",
           "weight": "58.0",
@@ -2861,7 +2861,7 @@
         },
         {
           "horse_id": "2024106612",
-          "waku": "",
+          "waku": "2026/12/16(水)",
           "umaban": "",
           "horse_name": "アストラルライト",
           "sex_age": "",
@@ -2891,7 +2891,7 @@
         },
         {
           "horse_id": "2024105054",
-          "waku": "",
+          "waku": "2026/12/16(水)",
           "umaban": "",
           "horse_name": "ジューングッデイ",
           "sex_age": "",
@@ -2921,7 +2921,7 @@
         },
         {
           "horse_id": "2024103550",
-          "waku": "",
+          "waku": "2026/12/16(水)",
           "umaban": "",
           "horse_name": "ウイントレゾール",
           "sex_age": "",
@@ -2953,7 +2953,7 @@
         {
           "horse_id": "2021105801",
           "waku": "1",
-          "umaban": "",
+          "umaban": "1",
           "horse_name": "ミアネーロ",
           "sex_age": "牝5",
           "weight": "55.0",
@@ -2968,7 +2968,7 @@
         {
           "horse_id": "2022103205",
           "waku": "1",
-          "umaban": "",
+          "umaban": "2",
           "horse_name": "エリカエクスプレス",
           "sex_age": "牝4",
           "weight": "56.0",
@@ -2983,7 +2983,7 @@
         {
           "horse_id": "2021104434",
           "waku": "2",
-          "umaban": "",
+          "umaban": "3",
           "horse_name": "ワイドラトゥール",
           "sex_age": "牝5",
           "weight": "55.0",
@@ -2998,7 +2998,7 @@
         {
           "horse_id": "2023106900",
           "waku": "2",
-          "umaban": "",
+          "umaban": "4",
           "horse_name": "タイセイボーグ",
           "sex_age": "牝3",
           "weight": "54.0",
@@ -3013,7 +3013,7 @@
         {
           "horse_id": "2022105291",
           "waku": "3",
-          "umaban": "",
+          "umaban": "5",
           "horse_name": "ランフォーヴァウ",
           "sex_age": "牝4",
           "weight": "54.0",
@@ -3028,7 +3028,7 @@
         {
           "horse_id": "2021103519",
           "waku": "3",
-          "umaban": "",
+          "umaban": "6",
           "horse_name": "リラボニート",
           "sex_age": "牝5",
           "weight": "54.0",
@@ -3043,7 +3043,7 @@
         {
           "horse_id": "2023104470",
           "waku": "4",
-          "umaban": "",
+          "umaban": "7",
           "horse_name": "サキドリトッケン",
           "sex_age": "牝3",
           "weight": "51.0",
@@ -3058,7 +3058,7 @@
         {
           "horse_id": "2020102836",
           "waku": "4",
-          "umaban": "",
+          "umaban": "8",
           "horse_name": "セフィロ",
           "sex_age": "牝6",
           "weight": "55.0",
@@ -3073,7 +3073,7 @@
         {
           "horse_id": "2023106227",
           "waku": "5",
-          "umaban": "",
+          "umaban": "9",
           "horse_name": "ナムラコスモス",
           "sex_age": "牝3",
           "weight": "53.0",
@@ -3088,7 +3088,7 @@
         {
           "horse_id": "2022105467",
           "waku": "5",
-          "umaban": "",
+          "umaban": "10",
           "horse_name": "マピュース",
           "sex_age": "牝4",
           "weight": "55.0",
@@ -3103,7 +3103,7 @@
         {
           "horse_id": "2022106232",
           "waku": "6",
-          "umaban": "",
+          "umaban": "11",
           "horse_name": "ウイントワイライト",
           "sex_age": "牝4",
           "weight": "53.0",
@@ -3118,7 +3118,7 @@
         {
           "horse_id": "2022105369",
           "waku": "6",
-          "umaban": "",
+          "umaban": "12",
           "horse_name": "ジョイフルニュース",
           "sex_age": "牝4",
           "weight": "55.0",
@@ -3133,7 +3133,7 @@
         {
           "horse_id": "2019105806",
           "waku": "7",
-          "umaban": "",
+          "umaban": "13",
           "horse_name": "ドロップオブライト",
           "sex_age": "牝7",
           "weight": "56.5",
@@ -3148,7 +3148,7 @@
         {
           "horse_id": "2023106810",
           "waku": "7",
-          "umaban": "",
+          "umaban": "14",
           "horse_name": "マスターソアラ",
           "sex_age": "牝3",
           "weight": "54.0",
@@ -3163,7 +3163,7 @@
         {
           "horse_id": "2022101412",
           "waku": "8",
-          "umaban": "",
+          "umaban": "15",
           "horse_name": "ワタシマツワ",
           "sex_age": "牝4",
           "weight": "53.0",
@@ -3178,7 +3178,7 @@
         {
           "horse_id": "2022105157",
           "waku": "8",
-          "umaban": "",
+          "umaban": "16",
           "horse_name": "ルージュソリテール",
           "sex_age": "牝4",
           "weight": "54.0",
@@ -3207,7 +3207,7 @@
         },
         {
           "horse_id": "2022104884",
-          "waku": "",
+          "waku": "2026/12/16(水)",
           "umaban": "",
           "horse_name": "ヴィジョンメーカー",
           "sex_age": "",
@@ -3269,7 +3269,7 @@
         {
           "horse_id": "2021106298",
           "waku": "1",
-          "umaban": "",
+          "umaban": "1",
           "horse_name": "モリノレッドスター",
           "sex_age": "牝5",
           "weight": "54.0",
@@ -3284,7 +3284,7 @@
         {
           "horse_id": "2021106066",
           "waku": "1",
-          "umaban": "",
+          "umaban": "2",
           "horse_name": "メッエフアパラ",
           "sex_age": "牡5",
           "weight": "58.0",
@@ -3299,7 +3299,7 @@
         {
           "horse_id": "2023110104",
           "waku": "2",
-          "umaban": "",
+          "umaban": "3",
           "horse_name": "エコロシード",
           "sex_age": "牡3",
           "weight": "57.0",
@@ -3314,7 +3314,7 @@
         {
           "horse_id": "2023101542",
           "waku": "2",
-          "umaban": "",
+          "umaban": "4",
           "horse_name": "サザンウォリアー",
           "sex_age": "牡3",
           "weight": "54.0",
@@ -3329,7 +3329,7 @@
         {
           "horse_id": "2023103810",
           "waku": "3",
-          "umaban": "",
+          "umaban": "5",
           "horse_name": "キャッチアシーフ",
           "sex_age": "牡3",
           "weight": "57.0",
@@ -3344,7 +3344,7 @@
         {
           "horse_id": "2021107173",
           "waku": "3",
-          "umaban": "",
+          "umaban": "6",
           "horse_name": "オオナミコナミ",
           "sex_age": "牝5",
           "weight": "56.0",
@@ -3359,7 +3359,7 @@
         {
           "horse_id": "2022107082",
           "waku": "4",
-          "umaban": "",
+          "umaban": "7",
           "horse_name": "タイセイディアマン",
           "sex_age": "牡4",
           "weight": "58.0",
@@ -3374,7 +3374,7 @@
         {
           "horse_id": "2021103706",
           "waku": "4",
-          "umaban": "",
+          "umaban": "8",
           "horse_name": "アルジェンタージョ",
           "sex_age": "牝5",
           "weight": "56.0",
@@ -3389,7 +3389,7 @@
         {
           "horse_id": "2022105158",
           "waku": "5",
-          "umaban": "",
+          "umaban": "9",
           "horse_name": "チャロ",
           "sex_age": "セ4",
           "weight": "58.0",
@@ -3404,7 +3404,7 @@
         {
           "horse_id": "2022107254",
           "waku": "5",
-          "umaban": "",
+          "umaban": "10",
           "horse_name": "エンプレスフレーム",
           "sex_age": "牝4",
           "weight": "56.0",
@@ -3419,7 +3419,7 @@
         {
           "horse_id": "2022106261",
           "waku": "6",
-          "umaban": "",
+          "umaban": "11",
           "horse_name": "タッカージーティー",
           "sex_age": "牝4",
           "weight": "56.0",
@@ -3434,7 +3434,7 @@
         {
           "horse_id": "2022106568",
           "waku": "6",
-          "umaban": "",
+          "umaban": "12",
           "horse_name": "ドナカルナバル",
           "sex_age": "牝4",
           "weight": "56.0",
@@ -3449,7 +3449,7 @@
         {
           "horse_id": "2023100095",
           "waku": "7",
-          "umaban": "",
+          "umaban": "13",
           "horse_name": "ビップムーラン",
           "sex_age": "牝3",
           "weight": "55.0",
@@ -3464,7 +3464,7 @@
         {
           "horse_id": "2022106999",
           "waku": "7",
-          "umaban": "",
+          "umaban": "14",
           "horse_name": "ニシノクードクール",
           "sex_age": "牝4",
           "weight": "56.0",
@@ -3479,7 +3479,7 @@
         {
           "horse_id": "2023103860",
           "waku": "8",
-          "umaban": "",
+          "umaban": "15",
           "horse_name": "フィールマイプラン",
           "sex_age": "牡3",
           "weight": "57.0",
@@ -3494,7 +3494,7 @@
         {
           "horse_id": "2021101468",
           "waku": "8",
-          "umaban": "",
+          "umaban": "16",
           "horse_name": "アリエスキング",
           "sex_age": "牡5",
           "weight": "58.0",
@@ -3570,7 +3570,7 @@
         {
           "horse_id": "2024100466",
           "waku": "1",
-          "umaban": "",
+          "umaban": "1",
           "horse_name": "レイティス",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -3585,7 +3585,7 @@
         {
           "horse_id": "2024102367",
           "waku": "1",
-          "umaban": "",
+          "umaban": "2",
           "horse_name": "テンカ",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -3600,7 +3600,7 @@
         {
           "horse_id": "2024104619",
           "waku": "2",
-          "umaban": "",
+          "umaban": "3",
           "horse_name": "キングゴールド",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -3615,7 +3615,7 @@
         {
           "horse_id": "2024100726",
           "waku": "2",
-          "umaban": "",
+          "umaban": "4",
           "horse_name": "ムーンパッセ",
           "sex_age": "牡2",
           "weight": "53.0",
@@ -3630,7 +3630,7 @@
         {
           "horse_id": "2024106517",
           "waku": "3",
-          "umaban": "",
+          "umaban": "5",
           "horse_name": "スティルラブハー",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -3645,7 +3645,7 @@
         {
           "horse_id": "2024103353",
           "waku": "3",
-          "umaban": "",
+          "umaban": "6",
           "horse_name": "インユアスカイ",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -3660,7 +3660,7 @@
         {
           "horse_id": "2024103847",
           "waku": "4",
-          "umaban": "",
+          "umaban": "7",
           "horse_name": "カルネアデス",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -3675,7 +3675,7 @@
         {
           "horse_id": "2024100036",
           "waku": "4",
-          "umaban": "",
+          "umaban": "8",
           "horse_name": "エルタワー",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -3690,7 +3690,7 @@
         {
           "horse_id": "2024102999",
           "waku": "5",
-          "umaban": "",
+          "umaban": "9",
           "horse_name": "ダイシンレジウス",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -3705,7 +3705,7 @@
         {
           "horse_id": "2024107227",
           "waku": "5",
-          "umaban": "",
+          "umaban": "10",
           "horse_name": "ルクシエル",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -3720,7 +3720,7 @@
         {
           "horse_id": "2024101298",
           "waku": "6",
-          "umaban": "",
+          "umaban": "11",
           "horse_name": "ルクスラモン",
           "sex_age": "牡2",
           "weight": "54.0",
@@ -3735,7 +3735,7 @@
         {
           "horse_id": "2024106296",
           "waku": "6",
-          "umaban": "",
+          "umaban": "12",
           "horse_name": "テーオーダーウィン",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -3750,7 +3750,7 @@
         {
           "horse_id": "2024100356",
           "waku": "7",
-          "umaban": "",
+          "umaban": "13",
           "horse_name": "ノーブルヴィジョン",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -3765,7 +3765,7 @@
         {
           "horse_id": "2024106421",
           "waku": "7",
-          "umaban": "",
+          "umaban": "14",
           "horse_name": "ヴィルダースヴィル",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -3780,7 +3780,7 @@
         {
           "horse_id": "2024105210",
           "waku": "8",
-          "umaban": "",
+          "umaban": "15",
           "horse_name": "ユウスカイ",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -3795,7 +3795,7 @@
         {
           "horse_id": "2024106586",
           "waku": "8",
-          "umaban": "",
+          "umaban": "16",
           "horse_name": "フィオッコローザ",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -3871,7 +3871,7 @@
         {
           "horse_id": "2024102541",
           "waku": "1",
-          "umaban": "",
+          "umaban": "1",
           "horse_name": "ワンダープレマ",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -3886,7 +3886,7 @@
         {
           "horse_id": "2024108302",
           "waku": "1",
-          "umaban": "",
+          "umaban": "2",
           "horse_name": "オーシンヒマワリ",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -3901,7 +3901,7 @@
         {
           "horse_id": "2024102172",
           "waku": "2",
-          "umaban": "",
+          "umaban": "3",
           "horse_name": "マッセート",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -3916,7 +3916,7 @@
         {
           "horse_id": "2024108191",
           "waku": "2",
-          "umaban": "",
+          "umaban": "4",
           "horse_name": "インワンズブラッド",
           "sex_age": "牡2",
           "weight": "54.0",
@@ -3931,7 +3931,7 @@
         {
           "horse_id": "2024103241",
           "waku": "3",
-          "umaban": "",
+          "umaban": "5",
           "horse_name": "ジョワイエトワール",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -3946,7 +3946,7 @@
         {
           "horse_id": "2024105886",
           "waku": "3",
-          "umaban": "",
+          "umaban": "6",
           "horse_name": "ジャストワナフライ",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -3961,7 +3961,7 @@
         {
           "horse_id": "2024104682",
           "waku": "4",
-          "umaban": "",
+          "umaban": "7",
           "horse_name": "ヴァシロピタ",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -3976,7 +3976,7 @@
         {
           "horse_id": "2024101153",
           "waku": "4",
-          "umaban": "",
+          "umaban": "8",
           "horse_name": "リボンロゼッタ",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -3991,7 +3991,7 @@
         {
           "horse_id": "2024100623",
           "waku": "5",
-          "umaban": "",
+          "umaban": "9",
           "horse_name": "ヴィシュヌ",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -4006,7 +4006,7 @@
         {
           "horse_id": "2024102958",
           "waku": "5",
-          "umaban": "",
+          "umaban": "10",
           "horse_name": "ロンリーマン",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -4021,7 +4021,7 @@
         {
           "horse_id": "2024101989",
           "waku": "6",
-          "umaban": "",
+          "umaban": "11",
           "horse_name": "ヴィヴィアンリーチ",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -4036,7 +4036,7 @@
         {
           "horse_id": "2024102868",
           "waku": "6",
-          "umaban": "",
+          "umaban": "12",
           "horse_name": "プラナベルデ",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -4051,7 +4051,7 @@
         {
           "horse_id": "2024105142",
           "waku": "7",
-          "umaban": "",
+          "umaban": "13",
           "horse_name": "フライウィズユー",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -4066,7 +4066,7 @@
         {
           "horse_id": "2024106294",
           "waku": "7",
-          "umaban": "",
+          "umaban": "14",
           "horse_name": "アレオクール",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -4081,7 +4081,7 @@
         {
           "horse_id": "2024104182",
           "waku": "8",
-          "umaban": "",
+          "umaban": "15",
           "horse_name": "スターオブザイヤー",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -4096,7 +4096,7 @@
         {
           "horse_id": "2024104399",
           "waku": "8",
-          "umaban": "",
+          "umaban": "16",
           "horse_name": "ウインガウェイン",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -4172,7 +4172,7 @@
         {
           "horse_id": "2024106174",
           "waku": "1",
-          "umaban": "",
+          "umaban": "1",
           "horse_name": "メイワモットキラリ",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -4187,7 +4187,7 @@
         {
           "horse_id": "2024100411",
           "waku": "2",
-          "umaban": "",
+          "umaban": "2",
           "horse_name": "スナークゴーギャン",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -4202,7 +4202,7 @@
         {
           "horse_id": "2024103402",
           "waku": "2",
-          "umaban": "",
+          "umaban": "3",
           "horse_name": "ジェントル",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -4217,7 +4217,7 @@
         {
           "horse_id": "2024105011",
           "waku": "3",
-          "umaban": "",
+          "umaban": "4",
           "horse_name": "キタノライコウ",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -4232,7 +4232,7 @@
         {
           "horse_id": "2024102708",
           "waku": "3",
-          "umaban": "",
+          "umaban": "5",
           "horse_name": "テクノロージア",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -4247,7 +4247,7 @@
         {
           "horse_id": "2024104443",
           "waku": "4",
-          "umaban": "",
+          "umaban": "6",
           "horse_name": "カクエイ",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -4262,7 +4262,7 @@
         {
           "horse_id": "2024100413",
           "waku": "4",
-          "umaban": "",
+          "umaban": "7",
           "horse_name": "シグナルカード",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -4277,7 +4277,7 @@
         {
           "horse_id": "2024105854",
           "waku": "5",
-          "umaban": "",
+          "umaban": "8",
           "horse_name": "リベロスピリット",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -4292,7 +4292,7 @@
         {
           "horse_id": "2024105551",
           "waku": "5",
-          "umaban": "",
+          "umaban": "9",
           "horse_name": "ベヒル",
           "sex_age": "セ2",
           "weight": "56.0",
@@ -4307,7 +4307,7 @@
         {
           "horse_id": "2024102224",
           "waku": "6",
-          "umaban": "",
+          "umaban": "10",
           "horse_name": "ローザセレステ",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -4322,7 +4322,7 @@
         {
           "horse_id": "2024107201",
           "waku": "6",
-          "umaban": "",
+          "umaban": "11",
           "horse_name": "ウィモウェ",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -4337,7 +4337,7 @@
         {
           "horse_id": "2024106656",
           "waku": "7",
-          "umaban": "",
+          "umaban": "12",
           "horse_name": "ダルマパワー",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -4352,7 +4352,7 @@
         {
           "horse_id": "2024100499",
           "waku": "7",
-          "umaban": "",
+          "umaban": "13",
           "horse_name": "アルギエバ",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -4367,7 +4367,7 @@
         {
           "horse_id": "2024104689",
           "waku": "8",
-          "umaban": "",
+          "umaban": "14",
           "horse_name": "タイセイアレグロ",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -4382,7 +4382,7 @@
         {
           "horse_id": "2024105499",
           "waku": "8",
-          "umaban": "",
+          "umaban": "15",
           "horse_name": "ゴルトシェーン",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -4458,7 +4458,7 @@
         {
           "horse_id": "2021104669",
           "waku": "1",
-          "umaban": "",
+          "umaban": "1",
           "horse_name": "サマーアゲイン",
           "sex_age": "牡5",
           "weight": "60.0",
@@ -4473,7 +4473,7 @@
         {
           "horse_id": "2021106965",
           "waku": "2",
-          "umaban": "",
+          "umaban": "2",
           "horse_name": "アルヴィア",
           "sex_age": "牡5",
           "weight": "60.0",
@@ -4488,7 +4488,7 @@
         {
           "horse_id": "2021105455",
           "waku": "3",
-          "umaban": "",
+          "umaban": "3",
           "horse_name": "アルマーザアミール",
           "sex_age": "牡5",
           "weight": "60.0",
@@ -4503,7 +4503,7 @@
         {
           "horse_id": "2021100148",
           "waku": "3",
-          "umaban": "",
+          "umaban": "4",
           "horse_name": "ロードオールライト",
           "sex_age": "牡5",
           "weight": "60.0",
@@ -4518,7 +4518,7 @@
         {
           "horse_id": "2021103578",
           "waku": "4",
-          "umaban": "",
+          "umaban": "5",
           "horse_name": "ビーンスターク",
           "sex_age": "セ5",
           "weight": "60.0",
@@ -4533,7 +4533,7 @@
         {
           "horse_id": "2019101889",
           "waku": "4",
-          "umaban": "",
+          "umaban": "6",
           "horse_name": "コンバスチョン",
           "sex_age": "セ7",
           "weight": "60.0",
@@ -4548,7 +4548,7 @@
         {
           "horse_id": "2022101203",
           "waku": "5",
-          "umaban": "",
+          "umaban": "7",
           "horse_name": "ゲレル",
           "sex_age": "牝4",
           "weight": "58.0",
@@ -4563,7 +4563,7 @@
         {
           "horse_id": "2021105477",
           "waku": "5",
-          "umaban": "",
+          "umaban": "8",
           "horse_name": "ハーバーライト",
           "sex_age": "牡5",
           "weight": "60.0",
@@ -4578,7 +4578,7 @@
         {
           "horse_id": "2022102738",
           "waku": "6",
-          "umaban": "",
+          "umaban": "9",
           "horse_name": "エーオーキング",
           "sex_age": "牡4",
           "weight": "60.0",
@@ -4593,7 +4593,7 @@
         {
           "horse_id": "2019103100",
           "waku": "6",
-          "umaban": "",
+          "umaban": "10",
           "horse_name": "サルサロッサ",
           "sex_age": "牝7",
           "weight": "58.0",
@@ -4608,7 +4608,7 @@
         {
           "horse_id": "2019100741",
           "waku": "7",
-          "umaban": "",
+          "umaban": "11",
           "horse_name": "コスモゴレアドール",
           "sex_age": "牡7",
           "weight": "58.0",
@@ -4623,7 +4623,7 @@
         {
           "horse_id": "2019105197",
           "waku": "7",
-          "umaban": "",
+          "umaban": "12",
           "horse_name": "ブラックシールド",
           "sex_age": "牡7",
           "weight": "60.0",
@@ -4638,7 +4638,7 @@
         {
           "horse_id": "2019100549",
           "waku": "8",
-          "umaban": "",
+          "umaban": "13",
           "horse_name": "タガノバルコス",
           "sex_age": "牡7",
           "weight": "60.0",
@@ -4653,7 +4653,7 @@
         {
           "horse_id": "2021105335",
           "waku": "8",
-          "umaban": "",
+          "umaban": "14",
           "horse_name": "トーアマリシテン",
           "sex_age": "セ5",
           "weight": "60.0",
@@ -4729,7 +4729,7 @@
         {
           "horse_id": "2024106710",
           "waku": "1",
-          "umaban": "",
+          "umaban": "1",
           "horse_name": "ラグーナロサ",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -4744,7 +4744,7 @@
         {
           "horse_id": "2024105921",
           "waku": "2",
-          "umaban": "",
+          "umaban": "2",
           "horse_name": "イミセリノス",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -4759,7 +4759,7 @@
         {
           "horse_id": "2024106691",
           "waku": "3",
-          "umaban": "",
+          "umaban": "3",
           "horse_name": "カッチーニ",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -4774,7 +4774,7 @@
         {
           "horse_id": "2024104850",
           "waku": "3",
-          "umaban": "",
+          "umaban": "4",
           "horse_name": "ナムラナニー",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -4789,7 +4789,7 @@
         {
           "horse_id": "2024106036",
           "waku": "4",
-          "umaban": "",
+          "umaban": "5",
           "horse_name": "ミクニエンプレス",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -4804,7 +4804,7 @@
         {
           "horse_id": "2024106038",
           "waku": "4",
-          "umaban": "",
+          "umaban": "6",
           "horse_name": "ベルオナチュレル",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -4819,7 +4819,7 @@
         {
           "horse_id": "2024105761",
           "waku": "5",
-          "umaban": "",
+          "umaban": "7",
           "horse_name": "エトルリア",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -4834,7 +4834,7 @@
         {
           "horse_id": "2024104718",
           "waku": "5",
-          "umaban": "",
+          "umaban": "8",
           "horse_name": "ジェニードール",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -4849,7 +4849,7 @@
         {
           "horse_id": "2024102289",
           "waku": "6",
-          "umaban": "",
+          "umaban": "9",
           "horse_name": "ミッキーペンダント",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -4864,7 +4864,7 @@
         {
           "horse_id": "2024104863",
           "waku": "6",
-          "umaban": "",
+          "umaban": "10",
           "horse_name": "アイワナビーア",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -4879,7 +4879,7 @@
         {
           "horse_id": "2024100446",
           "waku": "7",
-          "umaban": "",
+          "umaban": "11",
           "horse_name": "ヴァイスクレスト",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -4894,7 +4894,7 @@
         {
           "horse_id": "2024103026",
           "waku": "7",
-          "umaban": "",
+          "umaban": "12",
           "horse_name": "ゴッドアマルフィ",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -4909,7 +4909,7 @@
         {
           "horse_id": "2024101593",
           "waku": "8",
-          "umaban": "",
+          "umaban": "13",
           "horse_name": "エイシンリュイール",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -4924,7 +4924,7 @@
         {
           "horse_id": "2024105778",
           "waku": "8",
-          "umaban": "",
+          "umaban": "14",
           "horse_name": "エバーフラッシュ",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -4953,7 +4953,7 @@
         },
         {
           "horse_id": "2024105853",
-          "waku": "",
+          "waku": "2026/12/16(水)",
           "umaban": "",
           "horse_name": "ルパドゥクール",
           "sex_age": "",
@@ -4983,7 +4983,7 @@
         },
         {
           "horse_id": "2024101989",
-          "waku": "",
+          "waku": "2026/12/16(水)",
           "umaban": "",
           "horse_name": "ヴィヴィアンリーチ",
           "sex_age": "",
@@ -5030,7 +5030,7 @@
         {
           "horse_id": "2024106764",
           "waku": "1",
-          "umaban": "",
+          "umaban": "1",
           "horse_name": "サンパレイユ",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -5045,7 +5045,7 @@
         {
           "horse_id": "2024104291",
           "waku": "2",
-          "umaban": "",
+          "umaban": "2",
           "horse_name": "リサーガム",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -5060,7 +5060,7 @@
         {
           "horse_id": "2024102934",
           "waku": "3",
-          "umaban": "",
+          "umaban": "3",
           "horse_name": "ウィザードビルド",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -5075,7 +5075,7 @@
         {
           "horse_id": "2024106353",
           "waku": "4",
-          "umaban": "",
+          "umaban": "4",
           "horse_name": "ディナンドリー",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -5090,7 +5090,7 @@
         {
           "horse_id": "2024104950",
           "waku": "5",
-          "umaban": "",
+          "umaban": "5",
           "horse_name": "キャディクラシコ",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -5105,7 +5105,7 @@
         {
           "horse_id": "2024102174",
           "waku": "5",
-          "umaban": "",
+          "umaban": "6",
           "horse_name": "タイキブルーイエン",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -5120,7 +5120,7 @@
         {
           "horse_id": "2024103756",
           "waku": "6",
-          "umaban": "",
+          "umaban": "7",
           "horse_name": "イージーピージー",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -5135,7 +5135,7 @@
         {
           "horse_id": "2024102338",
           "waku": "6",
-          "umaban": "",
+          "umaban": "8",
           "horse_name": "エクラシャルム",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -5150,7 +5150,7 @@
         {
           "horse_id": "2024101075",
           "waku": "7",
-          "umaban": "",
+          "umaban": "9",
           "horse_name": "スマートピークス",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -5165,7 +5165,7 @@
         {
           "horse_id": "2024104250",
           "waku": "7",
-          "umaban": "",
+          "umaban": "10",
           "horse_name": "パパラッチ",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -5180,7 +5180,7 @@
         {
           "horse_id": "2024101578",
           "waku": "8",
-          "umaban": "",
+          "umaban": "11",
           "horse_name": "ジュビリー",
           "sex_age": "セ2",
           "weight": "56.0",
@@ -5195,7 +5195,7 @@
         {
           "horse_id": "2024102475",
           "waku": "8",
-          "umaban": "",
+          "umaban": "12",
           "horse_name": "フォールライン",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -5224,7 +5224,7 @@
         },
         {
           "horse_id": "2023105000",
-          "waku": "",
+          "waku": "2026/12/16(水)",
           "umaban": "",
           "horse_name": "モンシーク",
           "sex_age": "",
@@ -5254,7 +5254,7 @@
         },
         {
           "horse_id": "2024100807",
-          "waku": "",
+          "waku": "2026/12/16(水)",
           "umaban": "",
           "horse_name": "タマコイファルコン",
           "sex_age": "",
@@ -5301,7 +5301,7 @@
         {
           "horse_id": "2024101058",
           "waku": "1",
-          "umaban": "",
+          "umaban": "1",
           "horse_name": "ランドジャイアンツ",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -5316,7 +5316,7 @@
         {
           "horse_id": "2024103382",
           "waku": "1",
-          "umaban": "",
+          "umaban": "2",
           "horse_name": "タガノフリアン",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -5331,7 +5331,7 @@
         {
           "horse_id": "2024107019",
           "waku": "2",
-          "umaban": "",
+          "umaban": "3",
           "horse_name": "セブンサークル",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -5346,7 +5346,7 @@
         {
           "horse_id": "2024104196",
           "waku": "2",
-          "umaban": "",
+          "umaban": "4",
           "horse_name": "スペクトリオン",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -5361,7 +5361,7 @@
         {
           "horse_id": "2024104700",
           "waku": "3",
-          "umaban": "",
+          "umaban": "5",
           "horse_name": "ダブルブロッサム",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -5376,7 +5376,7 @@
         {
           "horse_id": "2024106201",
           "waku": "3",
-          "umaban": "",
+          "umaban": "6",
           "horse_name": "ゼヴィウス",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -5391,7 +5391,7 @@
         {
           "horse_id": "2024101276",
           "waku": "4",
-          "umaban": "",
+          "umaban": "7",
           "horse_name": "サターンテソーロ",
           "sex_age": "牡2",
           "weight": "53.0",
@@ -5406,7 +5406,7 @@
         {
           "horse_id": "2024108020",
           "waku": "4",
-          "umaban": "",
+          "umaban": "8",
           "horse_name": "ドナズエクリプス",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -5421,7 +5421,7 @@
         {
           "horse_id": "2024102909",
           "waku": "5",
-          "umaban": "",
+          "umaban": "9",
           "horse_name": "ジーエゴイスト",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -5436,7 +5436,7 @@
         {
           "horse_id": "2024106324",
           "waku": "5",
-          "umaban": "",
+          "umaban": "10",
           "horse_name": "ルクスグレイス",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -5451,7 +5451,7 @@
         {
           "horse_id": "2024106495",
           "waku": "6",
-          "umaban": "",
+          "umaban": "11",
           "horse_name": "エイカイコールマン",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -5466,7 +5466,7 @@
         {
           "horse_id": "2024103459",
           "waku": "6",
-          "umaban": "",
+          "umaban": "12",
           "horse_name": "フューチャー",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -5481,7 +5481,7 @@
         {
           "horse_id": "2024106885",
           "waku": "7",
-          "umaban": "",
+          "umaban": "13",
           "horse_name": "キュールエポルト",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -5496,7 +5496,7 @@
         {
           "horse_id": "2024106675",
           "waku": "7",
-          "umaban": "",
+          "umaban": "14",
           "horse_name": "ラッキースパークル",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -5511,7 +5511,7 @@
         {
           "horse_id": "2024108253",
           "waku": "7",
-          "umaban": "",
+          "umaban": "15",
           "horse_name": "ニューイントリーグ",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -5526,7 +5526,7 @@
         {
           "horse_id": "2024103990",
           "waku": "8",
-          "umaban": "",
+          "umaban": "16",
           "horse_name": "ヒグマドン",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -5541,7 +5541,7 @@
         {
           "horse_id": "2024105269",
           "waku": "8",
-          "umaban": "",
+          "umaban": "17",
           "horse_name": "ロードムーブオン",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -5556,7 +5556,7 @@
         {
           "horse_id": "2024101780",
           "waku": "8",
-          "umaban": "",
+          "umaban": "18",
           "horse_name": "インディゴアワー",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -5632,7 +5632,7 @@
         {
           "horse_id": "2023105342",
           "waku": "1",
-          "umaban": "",
+          "umaban": "1",
           "horse_name": "ゲタリア",
           "sex_age": "牡3",
           "weight": "57.0",
@@ -5647,7 +5647,7 @@
         {
           "horse_id": "2023104395",
           "waku": "2",
-          "umaban": "",
+          "umaban": "2",
           "horse_name": "レッドホット",
           "sex_age": "セ3",
           "weight": "57.0",
@@ -5662,7 +5662,7 @@
         {
           "horse_id": "2022104649",
           "waku": "3",
-          "umaban": "",
+          "umaban": "3",
           "horse_name": "インターポーザー",
           "sex_age": "牡4",
           "weight": "58.0",
@@ -5677,7 +5677,7 @@
         {
           "horse_id": "2022105006",
           "waku": "4",
-          "umaban": "",
+          "umaban": "4",
           "horse_name": "アメリカンバー",
           "sex_age": "牡4",
           "weight": "58.0",
@@ -5692,7 +5692,7 @@
         {
           "horse_id": "2023105041",
           "waku": "5",
-          "umaban": "",
+          "umaban": "5",
           "horse_name": "ココロヅヨサ",
           "sex_age": "牡3",
           "weight": "57.0",
@@ -5707,7 +5707,7 @@
         {
           "horse_id": "2021106370",
           "waku": "6",
-          "umaban": "",
+          "umaban": "6",
           "horse_name": "チェイスザウィンド",
           "sex_age": "牡5",
           "weight": "58.0",
@@ -5722,7 +5722,7 @@
         {
           "horse_id": "2023105340",
           "waku": "7",
-          "umaban": "",
+          "umaban": "7",
           "horse_name": "レッドフレーザー",
           "sex_age": "牡3",
           "weight": "57.0",
@@ -5737,7 +5737,7 @@
         {
           "horse_id": "2019104261",
           "waku": "7",
-          "umaban": "",
+          "umaban": "8",
           "horse_name": "メイショウオグマ",
           "sex_age": "セ7",
           "weight": "58.0",
@@ -5752,7 +5752,7 @@
         {
           "horse_id": "2023106172",
           "waku": "8",
-          "umaban": "",
+          "umaban": "9",
           "horse_name": "クラックショット",
           "sex_age": "セ3",
           "weight": "57.0",
@@ -5767,7 +5767,7 @@
         {
           "horse_id": "2023102810",
           "waku": "8",
-          "umaban": "",
+          "umaban": "10",
           "horse_name": "エチゴドラゴン",
           "sex_age": "牡3",
           "weight": "57.0",
@@ -5843,7 +5843,7 @@
         {
           "horse_id": "2024107155",
           "waku": "1",
-          "umaban": "",
+          "umaban": "1",
           "horse_name": "サンライズレガシー",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -5858,7 +5858,7 @@
         {
           "horse_id": "2024104573",
           "waku": "2",
-          "umaban": "",
+          "umaban": "2",
           "horse_name": "ティエルニート",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -5873,7 +5873,7 @@
         {
           "horse_id": "2024102951",
           "waku": "3",
-          "umaban": "",
+          "umaban": "3",
           "horse_name": "ニシノマサムネ",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -5888,7 +5888,7 @@
         {
           "horse_id": "2024102598",
           "waku": "4",
-          "umaban": "",
+          "umaban": "4",
           "horse_name": "ワンダーマーベル",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -5903,7 +5903,7 @@
         {
           "horse_id": "2024108214",
           "waku": "5",
-          "umaban": "",
+          "umaban": "5",
           "horse_name": "ストライクアロー",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -5918,7 +5918,7 @@
         {
           "horse_id": "2024108321",
           "waku": "5",
-          "umaban": "",
+          "umaban": "6",
           "horse_name": "リーチツモドライチ",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -5933,7 +5933,7 @@
         {
           "horse_id": "2024107319",
           "waku": "6",
-          "umaban": "",
+          "umaban": "7",
           "horse_name": "エコロヴァルド",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -5948,7 +5948,7 @@
         {
           "horse_id": "2024106275",
           "waku": "6",
-          "umaban": "",
+          "umaban": "8",
           "horse_name": "エピドゥブレ",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -5963,7 +5963,7 @@
         {
           "horse_id": "2024103428",
           "waku": "7",
-          "umaban": "",
+          "umaban": "9",
           "horse_name": "ヤマニンガルブ",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -5978,7 +5978,7 @@
         {
           "horse_id": "2024106409",
           "waku": "7",
-          "umaban": "",
+          "umaban": "10",
           "horse_name": "デュランバローズ",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -5993,7 +5993,7 @@
         {
           "horse_id": "2024109095",
           "waku": "8",
-          "umaban": "",
+          "umaban": "11",
           "horse_name": "チュウワアーチ",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -6008,7 +6008,7 @@
         {
           "horse_id": "2024100431",
           "waku": "8",
-          "umaban": "",
+          "umaban": "12",
           "horse_name": "ユイノリュウギ",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -6067,7 +6067,7 @@
         },
         {
           "horse_id": "2024103428",
-          "waku": "",
+          "waku": "2026/12/16(水)",
           "umaban": "",
           "horse_name": "ヤマニンガルブ",
           "sex_age": "",
@@ -6099,7 +6099,7 @@
         {
           "horse_id": "2022101601",
           "waku": "1",
-          "umaban": "",
+          "umaban": "1",
           "horse_name": "ニュークレド",
           "sex_age": "牡4",
           "weight": "58.0",
@@ -6114,7 +6114,7 @@
         {
           "horse_id": "2022104627",
           "waku": "2",
-          "umaban": "",
+          "umaban": "2",
           "horse_name": "シホノペルフェット",
           "sex_age": "牡4",
           "weight": "58.0",
@@ -6129,7 +6129,7 @@
         {
           "horse_id": "2022105068",
           "waku": "3",
-          "umaban": "",
+          "umaban": "3",
           "horse_name": "メディテラニアン",
           "sex_age": "牡4",
           "weight": "58.0",
@@ -6144,7 +6144,7 @@
         {
           "horse_id": "2021102988",
           "waku": "4",
-          "umaban": "",
+          "umaban": "4",
           "horse_name": "スズカミエール",
           "sex_age": "牝5",
           "weight": "56.0",
@@ -6159,7 +6159,7 @@
         {
           "horse_id": "2021101554",
           "waku": "5",
-          "umaban": "",
+          "umaban": "5",
           "horse_name": "アルベリック",
           "sex_age": "牡5",
           "weight": "58.0",
@@ -6174,7 +6174,7 @@
         {
           "horse_id": "2021103821",
           "waku": "6",
-          "umaban": "",
+          "umaban": "6",
           "horse_name": "ハイディージェン",
           "sex_age": "セ5",
           "weight": "58.0",
@@ -6189,7 +6189,7 @@
         {
           "horse_id": "2023103906",
           "waku": "7",
-          "umaban": "",
+          "umaban": "7",
           "horse_name": "レイクラシック",
           "sex_age": "牝3",
           "weight": "54.0",
@@ -6204,7 +6204,7 @@
         {
           "horse_id": "2021105285",
           "waku": "8",
-          "umaban": "",
+          "umaban": "8",
           "horse_name": "ライフセービング",
           "sex_age": "牡5",
           "weight": "58.0",
@@ -6219,7 +6219,7 @@
         {
           "horse_id": "2023106560",
           "waku": "8",
-          "umaban": "",
+          "umaban": "9",
           "horse_name": "メイショウナルカミ",
           "sex_age": "牡3",
           "weight": "56.0",
@@ -6263,7 +6263,7 @@
         },
         {
           "horse_id": "2023102661",
-          "waku": "",
+          "waku": "2026/12/16(水)",
           "umaban": "",
           "horse_name": "タナスーペルノーバ",
           "sex_age": "",
@@ -6310,7 +6310,7 @@
         {
           "horse_id": "2020103325",
           "waku": "1",
-          "umaban": "",
+          "umaban": "1",
           "horse_name": "プロトポロス",
           "sex_age": "牡6",
           "weight": "54.0",
@@ -6325,7 +6325,7 @@
         {
           "horse_id": "2018104633",
           "waku": "1",
-          "umaban": "",
+          "umaban": "2",
           "horse_name": "テーオーダヴィンチ",
           "sex_age": "牡8",
           "weight": "54.0",
@@ -6340,7 +6340,7 @@
         {
           "horse_id": "2020110090",
           "waku": "2",
-          "umaban": "",
+          "umaban": "3",
           "horse_name": "ティニア",
           "sex_age": "牡6",
           "weight": "56.0",
@@ -6355,7 +6355,7 @@
         {
           "horse_id": "2020101419",
           "waku": "2",
-          "umaban": "",
+          "umaban": "4",
           "horse_name": "ブーケファロス",
           "sex_age": "牡6",
           "weight": "54.0",
@@ -6370,7 +6370,7 @@
         {
           "horse_id": "2022110112",
           "waku": "3",
-          "umaban": "",
+          "umaban": "5",
           "horse_name": "ジャスパーディビネ",
           "sex_age": "牡4",
           "weight": "56.0",
@@ -6385,7 +6385,7 @@
         {
           "horse_id": "2020103061",
           "waku": "3",
-          "umaban": "",
+          "umaban": "6",
           "horse_name": "シュタールヴィント",
           "sex_age": "牡6",
           "weight": "55.0",
@@ -6400,7 +6400,7 @@
         {
           "horse_id": "2021101924",
           "waku": "4",
-          "umaban": "",
+          "umaban": "7",
           "horse_name": "フィオライア",
           "sex_age": "牝5",
           "weight": "55.0",
@@ -6415,7 +6415,7 @@
         {
           "horse_id": "2022102514",
           "waku": "4",
-          "umaban": "",
+          "umaban": "8",
           "horse_name": "ベイビーキッス",
           "sex_age": "牝4",
           "weight": "53.0",
@@ -6430,7 +6430,7 @@
         {
           "horse_id": "2017101423",
           "waku": "5",
-          "umaban": "",
+          "umaban": "9",
           "horse_name": "ウイングレイテスト",
           "sex_age": "牡9",
           "weight": "58.5",
@@ -6445,7 +6445,7 @@
         {
           "horse_id": "2019103714",
           "waku": "5",
-          "umaban": "",
+          "umaban": "10",
           "horse_name": "メイショウソラフネ",
           "sex_age": "牡7",
           "weight": "57.5",
@@ -6460,7 +6460,7 @@
         {
           "horse_id": "2019100214",
           "waku": "6",
-          "umaban": "",
+          "umaban": "11",
           "horse_name": "ウインモナーク",
           "sex_age": "牡7",
           "weight": "55.0",
@@ -6475,7 +6475,7 @@
         {
           "horse_id": "2023107020",
           "waku": "6",
-          "umaban": "",
+          "umaban": "12",
           "horse_name": "サンアントワーヌ",
           "sex_age": "牝3",
           "weight": "53.0",
@@ -6490,7 +6490,7 @@
         {
           "horse_id": "2021103092",
           "waku": "7",
-          "umaban": "",
+          "umaban": "13",
           "horse_name": "ナムラローズマリー",
           "sex_age": "牝5",
           "weight": "53.0",
@@ -6505,7 +6505,7 @@
         {
           "horse_id": "2021105599",
           "waku": "7",
-          "umaban": "",
+          "umaban": "14",
           "horse_name": "シンバーシア",
           "sex_age": "牝5",
           "weight": "53.0",
@@ -6520,7 +6520,7 @@
         {
           "horse_id": "2019110102",
           "waku": "8",
-          "umaban": "",
+          "umaban": "15",
           "horse_name": "デュガ",
           "sex_age": "セ7",
           "weight": "57.0",
@@ -6535,7 +6535,7 @@
         {
           "horse_id": "2020102625",
           "waku": "8",
-          "umaban": "",
+          "umaban": "16",
           "horse_name": "アクートゥス",
           "sex_age": "セ6",
           "weight": "55.0",
@@ -6564,7 +6564,7 @@
         },
         {
           "horse_id": "2022104413",
-          "waku": "",
+          "waku": "2026/12/16(水)",
           "umaban": "",
           "horse_name": "マハートマーベル",
           "sex_age": "",
@@ -6626,7 +6626,7 @@
         {
           "horse_id": "2022100962",
           "waku": "1",
-          "umaban": "",
+          "umaban": "1",
           "horse_name": "クイーンズデイ",
           "sex_age": "牝4",
           "weight": "56.0",
@@ -6641,7 +6641,7 @@
         {
           "horse_id": "2023100617",
           "waku": "1",
-          "umaban": "",
+          "umaban": "2",
           "horse_name": "マナボニート",
           "sex_age": "牝3",
           "weight": "55.0",
@@ -6656,7 +6656,7 @@
         {
           "horse_id": "2023105210",
           "waku": "2",
-          "umaban": "",
+          "umaban": "3",
           "horse_name": "メランコリニスタ",
           "sex_age": "牝3",
           "weight": "55.0",
@@ -6671,7 +6671,7 @@
         {
           "horse_id": "2023107204",
           "waku": "2",
-          "umaban": "",
+          "umaban": "4",
           "horse_name": "デイトナチャンプ",
           "sex_age": "牡3",
           "weight": "57.0",
@@ -6686,7 +6686,7 @@
         {
           "horse_id": "2023100214",
           "waku": "3",
-          "umaban": "",
+          "umaban": "5",
           "horse_name": "シーグルロス",
           "sex_age": "牝3",
           "weight": "53.0",
@@ -6701,7 +6701,7 @@
         {
           "horse_id": "2023110055",
           "waku": "3",
-          "umaban": "",
+          "umaban": "6",
           "horse_name": "グッドピース",
           "sex_age": "牡3",
           "weight": "57.0",
@@ -6716,7 +6716,7 @@
         {
           "horse_id": "2020103632",
           "waku": "4",
-          "umaban": "",
+          "umaban": "7",
           "horse_name": "スイミーユニバンス",
           "sex_age": "牝6",
           "weight": "56.0",
@@ -6731,7 +6731,7 @@
         {
           "horse_id": "2022103039",
           "waku": "4",
-          "umaban": "",
+          "umaban": "8",
           "horse_name": "スネーフリンガ",
           "sex_age": "牝4",
           "weight": "56.0",
@@ -6746,7 +6746,7 @@
         {
           "horse_id": "2022102594",
           "waku": "5",
-          "umaban": "",
+          "umaban": "9",
           "horse_name": "ミキノバカラ",
           "sex_age": "牡4",
           "weight": "58.0",
@@ -6761,7 +6761,7 @@
         {
           "horse_id": "2023102661",
           "waku": "5",
-          "umaban": "",
+          "umaban": "10",
           "horse_name": "タナスーペルノーバ",
           "sex_age": "牡3",
           "weight": "57.0",
@@ -6776,7 +6776,7 @@
         {
           "horse_id": "2023103721",
           "waku": "6",
-          "umaban": "",
+          "umaban": "11",
           "horse_name": "ルージュサウダージ",
           "sex_age": "牝3",
           "weight": "55.0",
@@ -6791,7 +6791,7 @@
         {
           "horse_id": "2021105584",
           "waku": "6",
-          "umaban": "",
+          "umaban": "12",
           "horse_name": "ツーネサーン",
           "sex_age": "牡5",
           "weight": "58.0",
@@ -6806,7 +6806,7 @@
         {
           "horse_id": "2023100942",
           "waku": "7",
-          "umaban": "",
+          "umaban": "13",
           "horse_name": "マウンテンバローズ",
           "sex_age": "牡3",
           "weight": "57.0",
@@ -6821,7 +6821,7 @@
         {
           "horse_id": "2023105300",
           "waku": "7",
-          "umaban": "",
+          "umaban": "14",
           "horse_name": "スウィッチインラヴ",
           "sex_age": "牝3",
           "weight": "55.0",
@@ -6836,7 +6836,7 @@
         {
           "horse_id": "2021105873",
           "waku": "8",
-          "umaban": "",
+          "umaban": "15",
           "horse_name": "シュブロンレーヴル",
           "sex_age": "牝5",
           "weight": "56.0",
@@ -6851,7 +6851,7 @@
         {
           "horse_id": "2022104501",
           "waku": "8",
-          "umaban": "",
+          "umaban": "16",
           "horse_name": "パリコレジェンヌ",
           "sex_age": "牝4",
           "weight": "56.0",
@@ -6927,7 +6927,7 @@
         {
           "horse_id": "2024100877",
           "waku": "1",
-          "umaban": "",
+          "umaban": "1",
           "horse_name": "サザンヴィターレ",
           "sex_age": "牝2",
           "weight": "53.0",
@@ -6942,7 +6942,7 @@
         {
           "horse_id": "2024106095",
           "waku": "1",
-          "umaban": "",
+          "umaban": "2",
           "horse_name": "タイセイパーシスト",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -6957,7 +6957,7 @@
         {
           "horse_id": "2024103558",
           "waku": "2",
-          "umaban": "",
+          "umaban": "3",
           "horse_name": "ブリガディア",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -6972,7 +6972,7 @@
         {
           "horse_id": "2024103015",
           "waku": "2",
-          "umaban": "",
+          "umaban": "4",
           "horse_name": "ユイノキャッツアイ",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -6987,7 +6987,7 @@
         {
           "horse_id": "2024101856",
           "waku": "3",
-          "umaban": "",
+          "umaban": "5",
           "horse_name": "ヴィクトールジェイ",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -7002,7 +7002,7 @@
         {
           "horse_id": "2024104042",
           "waku": "3",
-          "umaban": "",
+          "umaban": "6",
           "horse_name": "ムーチョブロンコ",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -7017,7 +7017,7 @@
         {
           "horse_id": "2024100134",
           "waku": "4",
-          "umaban": "",
+          "umaban": "7",
           "horse_name": "ルクスマグナ",
           "sex_age": "牡2",
           "weight": "55.0",
@@ -7032,7 +7032,7 @@
         {
           "horse_id": "2024102573",
           "waku": "4",
-          "umaban": "",
+          "umaban": "8",
           "horse_name": "コロラート",
           "sex_age": "セ2",
           "weight": "56.0",
@@ -7047,7 +7047,7 @@
         {
           "horse_id": "2024100133",
           "waku": "5",
-          "umaban": "",
+          "umaban": "9",
           "horse_name": "セイトゥゴールド",
           "sex_age": "牡2",
           "weight": "53.0",
@@ -7062,7 +7062,7 @@
         {
           "horse_id": "2024104351",
           "waku": "5",
-          "umaban": "",
+          "umaban": "10",
           "horse_name": "エーオープリマ",
           "sex_age": "牝2",
           "weight": "53.0",
@@ -7077,7 +7077,7 @@
         {
           "horse_id": "2024106361",
           "waku": "6",
-          "umaban": "",
+          "umaban": "11",
           "horse_name": "ダノンアズール",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -7092,7 +7092,7 @@
         {
           "horse_id": "2024100828",
           "waku": "6",
-          "umaban": "",
+          "umaban": "12",
           "horse_name": "ナムラアラバイ",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -7107,7 +7107,7 @@
         {
           "horse_id": "2024100608",
           "waku": "7",
-          "umaban": "",
+          "umaban": "13",
           "horse_name": "ナムラクロエ",
           "sex_age": "牝2",
           "weight": "53.0",
@@ -7122,7 +7122,7 @@
         {
           "horse_id": "2024104949",
           "waku": "7",
-          "umaban": "",
+          "umaban": "14",
           "horse_name": "バトルディーバ",
           "sex_age": "牝2",
           "weight": "52.0",
@@ -7137,7 +7137,7 @@
         {
           "horse_id": "2024105698",
           "waku": "8",
-          "umaban": "",
+          "umaban": "15",
           "horse_name": "フレイムオブキング",
           "sex_age": "牡2",
           "weight": "54.0",
@@ -7152,7 +7152,7 @@
         {
           "horse_id": "2024101375",
           "waku": "8",
-          "umaban": "",
+          "umaban": "16",
           "horse_name": "スイートモンブラン",
           "sex_age": "牝2",
           "weight": "54.0",
@@ -7228,7 +7228,7 @@
         {
           "horse_id": "2023107009",
           "waku": "1",
-          "umaban": "",
+          "umaban": "1",
           "horse_name": "サトノロザリー",
           "sex_age": "牝3",
           "weight": "55.0",
@@ -7243,7 +7243,7 @@
         {
           "horse_id": "2023103245",
           "waku": "1",
-          "umaban": "",
+          "umaban": "2",
           "horse_name": "ゴンタ",
           "sex_age": "牡3",
           "weight": "57.0",
@@ -7258,7 +7258,7 @@
         {
           "horse_id": "2021110040",
           "waku": "2",
-          "umaban": "",
+          "umaban": "3",
           "horse_name": "メトロポリターナ",
           "sex_age": "牝5",
           "weight": "56.0",
@@ -7273,7 +7273,7 @@
         {
           "horse_id": "2023103750",
           "waku": "2",
-          "umaban": "",
+          "umaban": "4",
           "horse_name": "アチーヴァー",
           "sex_age": "牡3",
           "weight": "57.0",
@@ -7288,7 +7288,7 @@
         {
           "horse_id": "2023103846",
           "waku": "3",
-          "umaban": "",
+          "umaban": "5",
           "horse_name": "トーアエレクトラム",
           "sex_age": "牝3",
           "weight": "52.0",
@@ -7303,7 +7303,7 @@
         {
           "horse_id": "2023101484",
           "waku": "3",
-          "umaban": "",
+          "umaban": "6",
           "horse_name": "リバーソニック",
           "sex_age": "牡3",
           "weight": "57.0",
@@ -7318,7 +7318,7 @@
         {
           "horse_id": "2021106180",
           "waku": "4",
-          "umaban": "",
+          "umaban": "7",
           "horse_name": "シーリュウシー",
           "sex_age": "牡5",
           "weight": "57.0",
@@ -7333,7 +7333,7 @@
         {
           "horse_id": "2021104618",
           "waku": "4",
-          "umaban": "",
+          "umaban": "8",
           "horse_name": "タリスマン",
           "sex_age": "牡5",
           "weight": "58.0",
@@ -7348,7 +7348,7 @@
         {
           "horse_id": "2023105762",
           "waku": "5",
-          "umaban": "",
+          "umaban": "9",
           "horse_name": "ケイアイアマゾン",
           "sex_age": "牡3",
           "weight": "57.0",
@@ -7363,7 +7363,7 @@
         {
           "horse_id": "2023110079",
           "waku": "5",
-          "umaban": "",
+          "umaban": "10",
           "horse_name": "アメリカンスタイル",
           "sex_age": "牡3",
           "weight": "57.0",
@@ -7378,7 +7378,7 @@
         {
           "horse_id": "2021102793",
           "waku": "6",
-          "umaban": "",
+          "umaban": "11",
           "horse_name": "トライデント",
           "sex_age": "セ5",
           "weight": "57.0",
@@ -7393,7 +7393,7 @@
         {
           "horse_id": "2023101756",
           "waku": "6",
-          "umaban": "",
+          "umaban": "12",
           "horse_name": "メイショウセンドウ",
           "sex_age": "牡3",
           "weight": "57.0",
@@ -7408,7 +7408,7 @@
         {
           "horse_id": "2021107012",
           "waku": "7",
-          "umaban": "",
+          "umaban": "13",
           "horse_name": "キングプロフィット",
           "sex_age": "牡5",
           "weight": "56.0",
@@ -7423,7 +7423,7 @@
         {
           "horse_id": "2023110029",
           "waku": "7",
-          "umaban": "",
+          "umaban": "14",
           "horse_name": "ジューンセクレタ",
           "sex_age": "牡3",
           "weight": "57.0",
@@ -7438,7 +7438,7 @@
         {
           "horse_id": "2023106325",
           "waku": "8",
-          "umaban": "",
+          "umaban": "15",
           "horse_name": "ホットゥトロット",
           "sex_age": "牡3",
           "weight": "57.0",
@@ -7453,7 +7453,7 @@
         {
           "horse_id": "2022100195",
           "waku": "8",
-          "umaban": "",
+          "umaban": "16",
           "horse_name": "タナハシ",
           "sex_age": "牡4",
           "weight": "58.0",
@@ -7529,7 +7529,7 @@
         {
           "horse_id": "2023105677",
           "waku": "1",
-          "umaban": "",
+          "umaban": "1",
           "horse_name": "ツァレヴナ",
           "sex_age": "牝3",
           "weight": "54.0",
@@ -7544,7 +7544,7 @@
         {
           "horse_id": "2023105035",
           "waku": "1",
-          "umaban": "",
+          "umaban": "2",
           "horse_name": "メイショウハッケイ",
           "sex_age": "牝3",
           "weight": "55.0",
@@ -7559,7 +7559,7 @@
         {
           "horse_id": "2021104101",
           "waku": "2",
-          "umaban": "",
+          "umaban": "3",
           "horse_name": "タイセイブロウ",
           "sex_age": "牡5",
           "weight": "55.0",
@@ -7574,7 +7574,7 @@
         {
           "horse_id": "2023102422",
           "waku": "2",
-          "umaban": "",
+          "umaban": "4",
           "horse_name": "ミラビリオン",
           "sex_age": "牡3",
           "weight": "57.0",
@@ -7589,7 +7589,7 @@
         {
           "horse_id": "2021104806",
           "waku": "3",
-          "umaban": "",
+          "umaban": "5",
           "horse_name": "レオナルドスター",
           "sex_age": "セ5",
           "weight": "58.0",
@@ -7604,7 +7604,7 @@
         {
           "horse_id": "2023102989",
           "waku": "3",
-          "umaban": "",
+          "umaban": "6",
           "horse_name": "タイガーロード",
           "sex_age": "牡3",
           "weight": "57.0",
@@ -7619,7 +7619,7 @@
         {
           "horse_id": "2020104913",
           "waku": "4",
-          "umaban": "",
+          "umaban": "7",
           "horse_name": "グランデスフィーダ",
           "sex_age": "牡6",
           "weight": "58.0",
@@ -7634,7 +7634,7 @@
         {
           "horse_id": "2023103517",
           "waku": "4",
-          "umaban": "",
+          "umaban": "8",
           "horse_name": "ビスケットアソート",
           "sex_age": "牡3",
           "weight": "57.0",
@@ -7649,7 +7649,7 @@
         {
           "horse_id": "2023102872",
           "waku": "5",
-          "umaban": "",
+          "umaban": "9",
           "horse_name": "ミスターバッドガイ",
           "sex_age": "牡3",
           "weight": "57.0",
@@ -7664,7 +7664,7 @@
         {
           "horse_id": "2022103991",
           "waku": "5",
-          "umaban": "",
+          "umaban": "10",
           "horse_name": "ジーティーエスピ",
           "sex_age": "牡4",
           "weight": "58.0",
@@ -7679,7 +7679,7 @@
         {
           "horse_id": "2023101231",
           "waku": "6",
-          "umaban": "",
+          "umaban": "11",
           "horse_name": "フリッシュ",
           "sex_age": "牡3",
           "weight": "55.0",
@@ -7694,7 +7694,7 @@
         {
           "horse_id": "2023101933",
           "waku": "6",
-          "umaban": "",
+          "umaban": "12",
           "horse_name": "エイユーサクラ",
           "sex_age": "牝3",
           "weight": "55.0",
@@ -7709,7 +7709,7 @@
         {
           "horse_id": "2022102681",
           "waku": "7",
-          "umaban": "",
+          "umaban": "13",
           "horse_name": "マイネルブリオン",
           "sex_age": "牡4",
           "weight": "58.0",
@@ -7724,7 +7724,7 @@
         {
           "horse_id": "2023103399",
           "waku": "7",
-          "umaban": "",
+          "umaban": "14",
           "horse_name": "オンザノアール",
           "sex_age": "牝3",
           "weight": "53.0",
@@ -7739,7 +7739,7 @@
         {
           "horse_id": "2023100633",
           "waku": "8",
-          "umaban": "",
+          "umaban": "15",
           "horse_name": "アイアンナックル",
           "sex_age": "牡3",
           "weight": "54.0",
@@ -7754,7 +7754,7 @@
         {
           "horse_id": "2022102701",
           "waku": "8",
-          "umaban": "",
+          "umaban": "16",
           "horse_name": "ワンウェイトゥヘル",
           "sex_age": "牡4",
           "weight": "56.0",
@@ -7830,7 +7830,7 @@
         {
           "horse_id": "2024100564",
           "waku": "1",
-          "umaban": "",
+          "umaban": "1",
           "horse_name": "バードギール",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -7845,7 +7845,7 @@
         {
           "horse_id": "2024106403",
           "waku": "1",
-          "umaban": "",
+          "umaban": "2",
           "horse_name": "ラッパースヴィル",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -7860,7 +7860,7 @@
         {
           "horse_id": "2024106525",
           "waku": "2",
-          "umaban": "",
+          "umaban": "3",
           "horse_name": "エデンヴァレー",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -7875,7 +7875,7 @@
         {
           "horse_id": "2024103407",
           "waku": "2",
-          "umaban": "",
+          "umaban": "4",
           "horse_name": "タッカーヴィーチェ",
           "sex_age": "牝2",
           "weight": "54.0",
@@ -7890,7 +7890,7 @@
         {
           "horse_id": "2024100552",
           "waku": "3",
-          "umaban": "",
+          "umaban": "5",
           "horse_name": "ヴェスタル",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -7905,7 +7905,7 @@
         {
           "horse_id": "2024103586",
           "waku": "3",
-          "umaban": "",
+          "umaban": "6",
           "horse_name": "アニエーネ",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -7920,7 +7920,7 @@
         {
           "horse_id": "2024101531",
           "waku": "4",
-          "umaban": "",
+          "umaban": "7",
           "horse_name": "メイショウポポラス",
           "sex_age": "牝2",
           "weight": "53.0",
@@ -7935,7 +7935,7 @@
         {
           "horse_id": "2024107008",
           "waku": "4",
-          "umaban": "",
+          "umaban": "8",
           "horse_name": "モンシャルム",
           "sex_age": "牝2",
           "weight": "53.0",
@@ -7950,7 +7950,7 @@
         {
           "horse_id": "2024101232",
           "waku": "5",
-          "umaban": "",
+          "umaban": "9",
           "horse_name": "グラスクインビー",
           "sex_age": "牝2",
           "weight": "53.0",
@@ -7965,7 +7965,7 @@
         {
           "horse_id": "2024105750",
           "waku": "5",
-          "umaban": "",
+          "umaban": "10",
           "horse_name": "イグナイトフィール",
           "sex_age": "牝2",
           "weight": "54.0",
@@ -7980,7 +7980,7 @@
         {
           "horse_id": "2024106180",
           "waku": "6",
-          "umaban": "",
+          "umaban": "11",
           "horse_name": "ダノンキューブ",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -7995,7 +7995,7 @@
         {
           "horse_id": "2024101025",
           "waku": "6",
-          "umaban": "",
+          "umaban": "12",
           "horse_name": "ニクスフィリア",
           "sex_age": "牝2",
           "weight": "53.0",
@@ -8010,7 +8010,7 @@
         {
           "horse_id": "2024105858",
           "waku": "7",
-          "umaban": "",
+          "umaban": "13",
           "horse_name": "ナミオトノヒビキ",
           "sex_age": "牝2",
           "weight": "52.0",
@@ -8025,7 +8025,7 @@
         {
           "horse_id": "2024100827",
           "waku": "7",
-          "umaban": "",
+          "umaban": "14",
           "horse_name": "ナムラキャロル",
           "sex_age": "牝2",
           "weight": "52.0",
@@ -8040,7 +8040,7 @@
         {
           "horse_id": "2024107238",
           "waku": "8",
-          "umaban": "",
+          "umaban": "15",
           "horse_name": "ウィンザーローズ",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -8055,7 +8055,7 @@
         {
           "horse_id": "2024106434",
           "waku": "8",
-          "umaban": "",
+          "umaban": "16",
           "horse_name": "ペルチュザート",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -8131,7 +8131,7 @@
         {
           "horse_id": "2024101386",
           "waku": "1",
-          "umaban": "",
+          "umaban": "1",
           "horse_name": "シビックミニスター",
           "sex_age": "牝2",
           "weight": "52.0",
@@ -8146,7 +8146,7 @@
         {
           "horse_id": "2024102635",
           "waku": "1",
-          "umaban": "",
+          "umaban": "2",
           "horse_name": "オースミルーナ",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -8161,7 +8161,7 @@
         {
           "horse_id": "2024100870",
           "waku": "2",
-          "umaban": "",
+          "umaban": "3",
           "horse_name": "セレナオトワ",
           "sex_age": "牝2",
           "weight": "52.0",
@@ -8176,7 +8176,7 @@
         {
           "horse_id": "2024103858",
           "waku": "2",
-          "umaban": "",
+          "umaban": "4",
           "horse_name": "エクセルスレーブ",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -8191,7 +8191,7 @@
         {
           "horse_id": "2024108391",
           "waku": "3",
-          "umaban": "",
+          "umaban": "5",
           "horse_name": "カウペンス",
           "sex_age": "牡2",
           "weight": "53.0",
@@ -8206,7 +8206,7 @@
         {
           "horse_id": "2024103534",
           "waku": "3",
-          "umaban": "",
+          "umaban": "6",
           "horse_name": "メイショウホクト",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -8221,7 +8221,7 @@
         {
           "horse_id": "2024105745",
           "waku": "4",
-          "umaban": "",
+          "umaban": "7",
           "horse_name": "ミクニブレイブ",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -8236,7 +8236,7 @@
         {
           "horse_id": "2024102750",
           "waku": "4",
-          "umaban": "",
+          "umaban": "8",
           "horse_name": "バンブーウォッチ",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -8251,7 +8251,7 @@
         {
           "horse_id": "2024101713",
           "waku": "5",
-          "umaban": "",
+          "umaban": "9",
           "horse_name": "ノボリジャズダンス",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -8266,7 +8266,7 @@
         {
           "horse_id": "2024100261",
           "waku": "5",
-          "umaban": "",
+          "umaban": "10",
           "horse_name": "キタノデンジャラス",
           "sex_age": "牡2",
           "weight": "54.0",
@@ -8281,7 +8281,7 @@
         {
           "horse_id": "2024103734",
           "waku": "6",
-          "umaban": "",
+          "umaban": "11",
           "horse_name": "ユイノネライウチ",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -8296,7 +8296,7 @@
         {
           "horse_id": "2024101101",
           "waku": "6",
-          "umaban": "",
+          "umaban": "12",
           "horse_name": "ジャンブルビー",
           "sex_age": "牡2",
           "weight": "55.0",
@@ -8311,7 +8311,7 @@
         {
           "horse_id": "2024106787",
           "waku": "7",
-          "umaban": "",
+          "umaban": "13",
           "horse_name": "ゴーゴーノリチャン",
           "sex_age": "牝2",
           "weight": "52.0",
@@ -8326,7 +8326,7 @@
         {
           "horse_id": "2024108365",
           "waku": "7",
-          "umaban": "",
+          "umaban": "14",
           "horse_name": "グレートディール",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -8341,7 +8341,7 @@
         {
           "horse_id": "2024107094",
           "waku": "8",
-          "umaban": "",
+          "umaban": "15",
           "horse_name": "マナアウラ",
           "sex_age": "牝2",
           "weight": "52.0",
@@ -8356,7 +8356,7 @@
         {
           "horse_id": "2024105203",
           "waku": "8",
-          "umaban": "",
+          "umaban": "16",
           "horse_name": "アオイノランチ",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -8432,7 +8432,7 @@
         {
           "horse_id": "2024105920",
           "waku": "1",
-          "umaban": "",
+          "umaban": "1",
           "horse_name": "ヴェルソドルチェ",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -8447,7 +8447,7 @@
         {
           "horse_id": "2024103615",
           "waku": "1",
-          "umaban": "",
+          "umaban": "2",
           "horse_name": "ポルターガイスト",
           "sex_age": "牡2",
           "weight": "54.0",
@@ -8462,7 +8462,7 @@
         {
           "horse_id": "2024102887",
           "waku": "2",
-          "umaban": "",
+          "umaban": "3",
           "horse_name": "ナイトインチュニス",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -8477,7 +8477,7 @@
         {
           "horse_id": "2024106555",
           "waku": "2",
-          "umaban": "",
+          "umaban": "4",
           "horse_name": "ピュティアス",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -8492,7 +8492,7 @@
         {
           "horse_id": "2024103962",
           "waku": "3",
-          "umaban": "",
+          "umaban": "5",
           "horse_name": "マンハッタンモーン",
           "sex_age": "牡2",
           "weight": "54.0",
@@ -8507,7 +8507,7 @@
         {
           "horse_id": "2024106679",
           "waku": "3",
-          "umaban": "",
+          "umaban": "6",
           "horse_name": "スロノス",
           "sex_age": "牡2",
           "weight": "53.0",
@@ -8522,7 +8522,7 @@
         {
           "horse_id": "2024101154",
           "waku": "4",
-          "umaban": "",
+          "umaban": "7",
           "horse_name": "アルフレッド",
           "sex_age": "牡2",
           "weight": "53.0",
@@ -8537,7 +8537,7 @@
         {
           "horse_id": "2024105615",
           "waku": "4",
-          "umaban": "",
+          "umaban": "8",
           "horse_name": "ワンダーラヴグッド",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -8552,7 +8552,7 @@
         {
           "horse_id": "2024100404",
           "waku": "5",
-          "umaban": "",
+          "umaban": "9",
           "horse_name": "パッションノーヴァ",
           "sex_age": "牡2",
           "weight": "54.0",
@@ -8567,7 +8567,7 @@
         {
           "horse_id": "2024102511",
           "waku": "5",
-          "umaban": "",
+          "umaban": "10",
           "horse_name": "ゾーン",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -8582,7 +8582,7 @@
         {
           "horse_id": "2024106575",
           "waku": "6",
-          "umaban": "",
+          "umaban": "11",
           "horse_name": "プリームスリール",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -8597,7 +8597,7 @@
         {
           "horse_id": "2024103456",
           "waku": "6",
-          "umaban": "",
+          "umaban": "12",
           "horse_name": "オーロラトレイル",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -8612,7 +8612,7 @@
         {
           "horse_id": "2024103809",
           "waku": "7",
-          "umaban": "",
+          "umaban": "13",
           "horse_name": "ラスリーズプレミア",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -8627,7 +8627,7 @@
         {
           "horse_id": "2024100460",
           "waku": "7",
-          "umaban": "",
+          "umaban": "14",
           "horse_name": "トウシンシーザー",
           "sex_age": "牡2",
           "weight": "53.0",
@@ -8642,7 +8642,7 @@
         {
           "horse_id": "2024106053",
           "waku": "7",
-          "umaban": "",
+          "umaban": "15",
           "horse_name": "ミクニエクリプス",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -8657,7 +8657,7 @@
         {
           "horse_id": "2024104217",
           "waku": "8",
-          "umaban": "",
+          "umaban": "16",
           "horse_name": "アルバドラータ",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -8672,7 +8672,7 @@
         {
           "horse_id": "2024107051",
           "waku": "8",
-          "umaban": "",
+          "umaban": "17",
           "horse_name": "ポエジア",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -8687,7 +8687,7 @@
         {
           "horse_id": "2024101670",
           "waku": "8",
-          "umaban": "",
+          "umaban": "18",
           "horse_name": "ローザベッラ",
           "sex_age": "牝2",
           "weight": "53.0",
@@ -8763,7 +8763,7 @@
         {
           "horse_id": "2022106185",
           "waku": "1",
-          "umaban": "",
+          "umaban": "1",
           "horse_name": "ラグナトーレ",
           "sex_age": "牝4",
           "weight": "56.0",
@@ -8778,7 +8778,7 @@
         {
           "horse_id": "2023106802",
           "waku": "1",
-          "umaban": "",
+          "umaban": "2",
           "horse_name": "サルワールカミーズ",
           "sex_age": "牝3",
           "weight": "55.0",
@@ -8793,7 +8793,7 @@
         {
           "horse_id": "2023102405",
           "waku": "2",
-          "umaban": "",
+          "umaban": "3",
           "horse_name": "エコロストーム",
           "sex_age": "牝3",
           "weight": "55.0",
@@ -8808,7 +8808,7 @@
         {
           "horse_id": "2023103530",
           "waku": "2",
-          "umaban": "",
+          "umaban": "4",
           "horse_name": "ワイルドミュール",
           "sex_age": "牝3",
           "weight": "54.0",
@@ -8823,7 +8823,7 @@
         {
           "horse_id": "2023102641",
           "waku": "3",
-          "umaban": "",
+          "umaban": "5",
           "horse_name": "ベルソテイラ",
           "sex_age": "牝3",
           "weight": "54.0",
@@ -8838,7 +8838,7 @@
         {
           "horse_id": "2023107051",
           "waku": "3",
-          "umaban": "",
+          "umaban": "6",
           "horse_name": "カルダモン",
           "sex_age": "牝3",
           "weight": "53.0",
@@ -8853,7 +8853,7 @@
         {
           "horse_id": "2023103024",
           "waku": "4",
-          "umaban": "",
+          "umaban": "7",
           "horse_name": "ギンケイ",
           "sex_age": "牝3",
           "weight": "55.0",
@@ -8868,7 +8868,7 @@
         {
           "horse_id": "2023103329",
           "waku": "4",
-          "umaban": "",
+          "umaban": "8",
           "horse_name": "ウンナターシャ",
           "sex_age": "牝3",
           "weight": "53.0",
@@ -8883,7 +8883,7 @@
         {
           "horse_id": "2022104089",
           "waku": "5",
-          "umaban": "",
+          "umaban": "9",
           "horse_name": "サクラパステル",
           "sex_age": "牝4",
           "weight": "54.0",
@@ -8898,7 +8898,7 @@
         {
           "horse_id": "2023101573",
           "waku": "5",
-          "umaban": "",
+          "umaban": "10",
           "horse_name": "ブルーメサンライズ",
           "sex_age": "牝3",
           "weight": "52.0",
@@ -8913,7 +8913,7 @@
         {
           "horse_id": "2023100652",
           "waku": "6",
-          "umaban": "",
+          "umaban": "11",
           "horse_name": "コイタマチャン",
           "sex_age": "牝3",
           "weight": "55.0",
@@ -8928,7 +8928,7 @@
         {
           "horse_id": "2023105370",
           "waku": "6",
-          "umaban": "",
+          "umaban": "12",
           "horse_name": "グラシアムヘール",
           "sex_age": "牝3",
           "weight": "55.0",
@@ -8943,7 +8943,7 @@
         {
           "horse_id": "2021101725",
           "waku": "7",
-          "umaban": "",
+          "umaban": "13",
           "horse_name": "リリーズブルーム",
           "sex_age": "牝5",
           "weight": "56.0",
@@ -8958,7 +8958,7 @@
         {
           "horse_id": "2022103193",
           "waku": "7",
-          "umaban": "",
+          "umaban": "14",
           "horse_name": "メイショウバスク",
           "sex_age": "牝4",
           "weight": "55.0",
@@ -8973,7 +8973,7 @@
         {
           "horse_id": "2021102494",
           "waku": "8",
-          "umaban": "",
+          "umaban": "15",
           "horse_name": "ブーケドグレイス",
           "sex_age": "牝5",
           "weight": "56.0",
@@ -8988,7 +8988,7 @@
         {
           "horse_id": "2022104794",
           "waku": "8",
-          "umaban": "",
+          "umaban": "16",
           "horse_name": "サリーチェ",
           "sex_age": "牝4",
           "weight": "56.0",
@@ -9064,7 +9064,7 @@
         {
           "horse_id": "2022107084",
           "waku": "1",
-          "umaban": "",
+          "umaban": "1",
           "horse_name": "ウインヘリオドール",
           "sex_age": "牡4",
           "weight": "58.0",
@@ -9079,7 +9079,7 @@
         {
           "horse_id": "2021101801",
           "waku": "1",
-          "umaban": "",
+          "umaban": "2",
           "horse_name": "ケイツールピア",
           "sex_age": "牝5",
           "weight": "56.0",
@@ -9094,7 +9094,7 @@
         {
           "horse_id": "2023101414",
           "waku": "2",
-          "umaban": "",
+          "umaban": "3",
           "horse_name": "コレデヨカロウ",
           "sex_age": "牡3",
           "weight": "57.0",
@@ -9109,7 +9109,7 @@
         {
           "horse_id": "2023106617",
           "waku": "2",
-          "umaban": "",
+          "umaban": "4",
           "horse_name": "レッドレグルス",
           "sex_age": "セ3",
           "weight": "57.0",
@@ -9124,7 +9124,7 @@
         {
           "horse_id": "2022105814",
           "waku": "3",
-          "umaban": "",
+          "umaban": "5",
           "horse_name": "サイモンノーブル",
           "sex_age": "牡4",
           "weight": "58.0",
@@ -9139,7 +9139,7 @@
         {
           "horse_id": "2021101155",
           "waku": "3",
-          "umaban": "",
+          "umaban": "6",
           "horse_name": "ピエナオルフェ",
           "sex_age": "牡5",
           "weight": "58.0",
@@ -9154,7 +9154,7 @@
         {
           "horse_id": "2021102708",
           "waku": "4",
-          "umaban": "",
+          "umaban": "7",
           "horse_name": "アドミラルシップ",
           "sex_age": "牡5",
           "weight": "58.0",
@@ -9169,7 +9169,7 @@
         {
           "horse_id": "2020104778",
           "waku": "4",
-          "umaban": "",
+          "umaban": "8",
           "horse_name": "チャイボーグ",
           "sex_age": "牝6",
           "weight": "56.0",
@@ -9184,7 +9184,7 @@
         {
           "horse_id": "2023103488",
           "waku": "5",
-          "umaban": "",
+          "umaban": "9",
           "horse_name": "シュプリームレルム",
           "sex_age": "牡3",
           "weight": "57.0",
@@ -9199,7 +9199,7 @@
         {
           "horse_id": "2023103519",
           "waku": "5",
-          "umaban": "",
+          "umaban": "10",
           "horse_name": "サウジバラード",
           "sex_age": "牡3",
           "weight": "57.0",
@@ -9214,7 +9214,7 @@
         {
           "horse_id": "2023106490",
           "waku": "6",
-          "umaban": "",
+          "umaban": "11",
           "horse_name": "ブリガンティン",
           "sex_age": "牡3",
           "weight": "57.0",
@@ -9229,7 +9229,7 @@
         {
           "horse_id": "2022105122",
           "waku": "6",
-          "umaban": "",
+          "umaban": "12",
           "horse_name": "ジェゼロ",
           "sex_age": "牡4",
           "weight": "58.0",
@@ -9244,7 +9244,7 @@
         {
           "horse_id": "2023106412",
           "waku": "7",
-          "umaban": "",
+          "umaban": "13",
           "horse_name": "ユメシルベ",
           "sex_age": "牝3",
           "weight": "55.0",
@@ -9259,7 +9259,7 @@
         {
           "horse_id": "2023107045",
           "waku": "7",
-          "umaban": "",
+          "umaban": "14",
           "horse_name": "ウルフマン",
           "sex_age": "牡3",
           "weight": "57.0",
@@ -9274,7 +9274,7 @@
         {
           "horse_id": "2022103235",
           "waku": "8",
-          "umaban": "",
+          "umaban": "15",
           "horse_name": "カフェブーケット",
           "sex_age": "牡4",
           "weight": "58.0",
@@ -9289,7 +9289,7 @@
         {
           "horse_id": "2023110015",
           "waku": "8",
-          "umaban": "",
+          "umaban": "16",
           "horse_name": "パーシャングレー",
           "sex_age": "牡3",
           "weight": "57.0",
@@ -9365,7 +9365,7 @@
         {
           "horse_id": "2024105166",
           "waku": "1",
-          "umaban": "",
+          "umaban": "1",
           "horse_name": "タイフーンナイン",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -9380,7 +9380,7 @@
         {
           "horse_id": "2024102354",
           "waku": "2",
-          "umaban": "",
+          "umaban": "2",
           "horse_name": "ダイメイビッグボス",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -9395,7 +9395,7 @@
         {
           "horse_id": "2024103691",
           "waku": "3",
-          "umaban": "",
+          "umaban": "3",
           "horse_name": "ミラクルサリチャン",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -9410,7 +9410,7 @@
         {
           "horse_id": "2024106248",
           "waku": "4",
-          "umaban": "",
+          "umaban": "4",
           "horse_name": "ショウナンカノア",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -9425,7 +9425,7 @@
         {
           "horse_id": "2024108226",
           "waku": "5",
-          "umaban": "",
+          "umaban": "5",
           "horse_name": "シグレ",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -9440,7 +9440,7 @@
         {
           "horse_id": "2024104860",
           "waku": "6",
-          "umaban": "",
+          "umaban": "6",
           "horse_name": "コパノアクション",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -9455,7 +9455,7 @@
         {
           "horse_id": "2024103288",
           "waku": "6",
-          "umaban": "",
+          "umaban": "7",
           "horse_name": "ダイシンドラゴン",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -9470,7 +9470,7 @@
         {
           "horse_id": "2024101174",
           "waku": "7",
-          "umaban": "",
+          "umaban": "8",
           "horse_name": "タナコクシテンホウ",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -9485,7 +9485,7 @@
         {
           "horse_id": "2024102264",
           "waku": "7",
-          "umaban": "",
+          "umaban": "9",
           "horse_name": "ベニーバローズ",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -9500,7 +9500,7 @@
         {
           "horse_id": "2024102682",
           "waku": "8",
-          "umaban": "",
+          "umaban": "10",
           "horse_name": "ベルメサージュ",
           "sex_age": "牝2",
           "weight": "55.0",
@@ -9515,7 +9515,7 @@
         {
           "horse_id": "2024108325",
           "waku": "8",
-          "umaban": "",
+          "umaban": "11",
           "horse_name": "ジャスパートレノ",
           "sex_age": "牡2",
           "weight": "57.0",
@@ -9591,7 +9591,7 @@
         {
           "horse_id": "2022104970",
           "waku": "1",
-          "umaban": "",
+          "umaban": "1",
           "horse_name": "サンコンクエスト",
           "sex_age": "牝4",
           "weight": "56.0",
@@ -9606,7 +9606,7 @@
         {
           "horse_id": "2019102163",
           "waku": "1",
-          "umaban": "",
+          "umaban": "2",
           "horse_name": "フォーワンセルフ",
           "sex_age": "牡7",
           "weight": "58.0",
@@ -9621,7 +9621,7 @@
         {
           "horse_id": "2021104464",
           "waku": "2",
-          "umaban": "",
+          "umaban": "3",
           "horse_name": "テンクウジョー",
           "sex_age": "牡5",
           "weight": "58.0",
@@ -9636,7 +9636,7 @@
         {
           "horse_id": "2021106119",
           "waku": "2",
-          "umaban": "",
+          "umaban": "4",
           "horse_name": "タイセイピューマ",
           "sex_age": "牡5",
           "weight": "58.0",
@@ -9651,7 +9651,7 @@
         {
           "horse_id": "2022110132",
           "waku": "3",
-          "umaban": "",
+          "umaban": "5",
           "horse_name": "ピコテンダー",
           "sex_age": "牝4",
           "weight": "56.0",
@@ -9666,7 +9666,7 @@
         {
           "horse_id": "2022104479",
           "waku": "3",
-          "umaban": "",
+          "umaban": "6",
           "horse_name": "フェデルミエール",
           "sex_age": "牝4",
           "weight": "56.0",
@@ -9681,7 +9681,7 @@
         {
           "horse_id": "2023104372",
           "waku": "4",
-          "umaban": "",
+          "umaban": "7",
           "horse_name": "セレーノ",
           "sex_age": "牝3",
           "weight": "55.0",
@@ -9696,7 +9696,7 @@
         {
           "horse_id": "2017106722",
           "waku": "4",
-          "umaban": "",
+          "umaban": "8",
           "horse_name": "サイモンルモンド",
           "sex_age": "セ9",
           "weight": "58.0",
@@ -9711,7 +9711,7 @@
         {
           "horse_id": "2021104205",
           "waku": "5",
-          "umaban": "",
+          "umaban": "9",
           "horse_name": "プチブール",
           "sex_age": "牝5",
           "weight": "56.0",
@@ -9726,7 +9726,7 @@
         {
           "horse_id": "2022103609",
           "waku": "5",
-          "umaban": "",
+          "umaban": "10",
           "horse_name": "モカラマーズ",
           "sex_age": "牡4",
           "weight": "58.0",
@@ -9741,7 +9741,7 @@
         {
           "horse_id": "2022103704",
           "waku": "6",
-          "umaban": "",
+          "umaban": "11",
           "horse_name": "アスゴッド",
           "sex_age": "牡4",
           "weight": "58.0",
@@ -9756,7 +9756,7 @@
         {
           "horse_id": "2022102380",
           "waku": "6",
-          "umaban": "",
+          "umaban": "12",
           "horse_name": "シュレン",
           "sex_age": "牝4",
           "weight": "56.0",
@@ -9771,7 +9771,7 @@
         {
           "horse_id": "2022102929",
           "waku": "7",
-          "umaban": "",
+          "umaban": "13",
           "horse_name": "ザハント",
           "sex_age": "セ4",
           "weight": "58.0",
@@ -9786,7 +9786,7 @@
         {
           "horse_id": "2022103619",
           "waku": "7",
-          "umaban": "",
+          "umaban": "14",
           "horse_name": "タマモジャスミン",
           "sex_age": "牝4",
           "weight": "56.0",
@@ -9801,7 +9801,7 @@
         {
           "horse_id": "2023102841",
           "waku": "8",
-          "umaban": "",
+          "umaban": "15",
           "horse_name": "ショコラキュイ",
           "sex_age": "牡3",
           "weight": "57.0",
@@ -9816,7 +9816,7 @@
         {
           "horse_id": "2022106699",
           "waku": "8",
-          "umaban": "",
+          "umaban": "16",
           "horse_name": "ダイシンリンク",
           "sex_age": "牡4",
           "weight": "58.0",
@@ -9892,7 +9892,7 @@
         {
           "horse_id": "2021107192",
           "waku": "1",
-          "umaban": "",
+          "umaban": "1",
           "horse_name": "アラレタバシル",
           "sex_age": "牡5",
           "weight": "58.0",
@@ -9907,7 +9907,7 @@
         {
           "horse_id": "2021105856",
           "waku": "2",
-          "umaban": "",
+          "umaban": "2",
           "horse_name": "ミスタージーティー",
           "sex_age": "牡5",
           "weight": "58.0",
@@ -9922,7 +9922,7 @@
         {
           "horse_id": "2022101821",
           "waku": "3",
-          "umaban": "",
+          "umaban": "3",
           "horse_name": "ロードヴォイジャー",
           "sex_age": "牡4",
           "weight": "58.0",
@@ -9937,7 +9937,7 @@
         {
           "horse_id": "2021106054",
           "waku": "4",
-          "umaban": "",
+          "umaban": "4",
           "horse_name": "ケーヴァラ",
           "sex_age": "牡5",
           "weight": "58.0",
@@ -9952,7 +9952,7 @@
         {
           "horse_id": "2021103197",
           "waku": "5",
-          "umaban": "",
+          "umaban": "5",
           "horse_name": "タマモキャリコ",
           "sex_age": "セ5",
           "weight": "58.0",
@@ -9967,7 +9967,7 @@
         {
           "horse_id": "2023104733",
           "waku": "5",
-          "umaban": "",
+          "umaban": "6",
           "horse_name": "タガノアバンドーネ",
           "sex_age": "牡3",
           "weight": "57.0",
@@ -9982,7 +9982,7 @@
         {
           "horse_id": "2022106644",
           "waku": "6",
-          "umaban": "",
+          "umaban": "7",
           "horse_name": "ロカヒ",
           "sex_age": "牡4",
           "weight": "58.0",
@@ -9997,7 +9997,7 @@
         {
           "horse_id": "2020100771",
           "waku": "6",
-          "umaban": "",
+          "umaban": "8",
           "horse_name": "ジョータルマエ",
           "sex_age": "セ6",
           "weight": "58.0",
@@ -10012,7 +10012,7 @@
         {
           "horse_id": "2022105439",
           "waku": "7",
-          "umaban": "",
+          "umaban": "9",
           "horse_name": "ドラゴン",
           "sex_age": "牡4",
           "weight": "58.0",
@@ -10027,7 +10027,7 @@
         {
           "horse_id": "2022102131",
           "waku": "7",
-          "umaban": "",
+          "umaban": "10",
           "horse_name": "ショウサンジョージ",
           "sex_age": "牡4",
           "weight": "58.0",
@@ -10042,7 +10042,7 @@
         {
           "horse_id": "2020106635",
           "waku": "8",
-          "umaban": "",
+          "umaban": "11",
           "horse_name": "メイショウシナノ",
           "sex_age": "牡6",
           "weight": "58.0",
@@ -10057,7 +10057,7 @@
         {
           "horse_id": "2022105738",
           "waku": "8",
-          "umaban": "",
+          "umaban": "12",
           "horse_name": "ロフティストーリー",
           "sex_age": "牝4",
           "weight": "56.0",
@@ -10086,7 +10086,7 @@
         },
         {
           "horse_id": "2023100894",
-          "waku": "",
+          "waku": "2026/12/16(水)",
           "umaban": "",
           "horse_name": "ペプチドドリーム",
           "sex_age": "",
@@ -10131,7 +10131,7 @@
         },
         {
           "horse_id": "2023103876",
-          "waku": "",
+          "waku": "2026/12/16(水)",
           "umaban": "",
           "horse_name": "ピカラ",
           "sex_age": "",
@@ -10163,7 +10163,7 @@
         {
           "horse_id": "2022103155",
           "waku": "1",
-          "umaban": "",
+          "umaban": "1",
           "horse_name": "タイキオーベロン",
           "sex_age": "牡4",
           "weight": "55.0",
@@ -10178,7 +10178,7 @@
         {
           "horse_id": "2023100894",
           "waku": "1",
-          "umaban": "",
+          "umaban": "2",
           "horse_name": "ペプチドドリーム",
           "sex_age": "牡3",
           "weight": "57.0",
@@ -10193,7 +10193,7 @@
         {
           "horse_id": "2022103729",
           "waku": "2",
-          "umaban": "",
+          "umaban": "3",
           "horse_name": "セクシーマージュ",
           "sex_age": "牝4",
           "weight": "56.0",
@@ -10208,7 +10208,7 @@
         {
           "horse_id": "2023104357",
           "waku": "2",
-          "umaban": "",
+          "umaban": "4",
           "horse_name": "ヤマニンアレシス",
           "sex_age": "牡3",
           "weight": "57.0",
@@ -10223,7 +10223,7 @@
         {
           "horse_id": "2022101383",
           "waku": "3",
-          "umaban": "",
+          "umaban": "5",
           "horse_name": "コヴェナント",
           "sex_age": "牝4",
           "weight": "53.0",
@@ -10238,7 +10238,7 @@
         {
           "horse_id": "2023103733",
           "waku": "3",
-          "umaban": "",
+          "umaban": "6",
           "horse_name": "ラプランセス",
           "sex_age": "牝3",
           "weight": "55.0",
@@ -10253,7 +10253,7 @@
         {
           "horse_id": "2023102145",
           "waku": "4",
-          "umaban": "",
+          "umaban": "7",
           "horse_name": "ホーリーステップ",
           "sex_age": "牝3",
           "weight": "55.0",
@@ -10268,7 +10268,7 @@
         {
           "horse_id": "2022101445",
           "waku": "4",
-          "umaban": "",
+          "umaban": "8",
           "horse_name": "マテンロウカナロア",
           "sex_age": "牡4",
           "weight": "56.0",
@@ -10283,7 +10283,7 @@
         {
           "horse_id": "2023102494",
           "waku": "5",
-          "umaban": "",
+          "umaban": "9",
           "horse_name": "スリラーナイト",
           "sex_age": "牝3",
           "weight": "55.0",
@@ -10298,7 +10298,7 @@
         {
           "horse_id": "2022104817",
           "waku": "5",
-          "umaban": "",
+          "umaban": "10",
           "horse_name": "ペールノエル",
           "sex_age": "セ4",
           "weight": "58.0",
@@ -10313,7 +10313,7 @@
         {
           "horse_id": "2022103473",
           "waku": "6",
-          "umaban": "",
+          "umaban": "11",
           "horse_name": "ベルサ",
           "sex_age": "牝4",
           "weight": "54.0",
@@ -10328,7 +10328,7 @@
         {
           "horse_id": "2023104442",
           "waku": "6",
-          "umaban": "",
+          "umaban": "12",
           "horse_name": "カズノダイジョウ",
           "sex_age": "牝3",
           "weight": "53.0",
@@ -10343,7 +10343,7 @@
         {
           "horse_id": "2023105561",
           "waku": "7",
-          "umaban": "",
+          "umaban": "13",
           "horse_name": "シャインフォーミー",
           "sex_age": "牝3",
           "weight": "54.0",
@@ -10358,7 +10358,7 @@
         {
           "horse_id": "2022105012",
           "waku": "7",
-          "umaban": "",
+          "umaban": "14",
           "horse_name": "フロンティエール",
           "sex_age": "牡4",
           "weight": "58.0",
@@ -10373,7 +10373,7 @@
         {
           "horse_id": "2022105496",
           "waku": "7",
-          "umaban": "",
+          "umaban": "15",
           "horse_name": "ソリスディエス",
           "sex_age": "牡4",
           "weight": "58.0",
@@ -10388,7 +10388,7 @@
         {
           "horse_id": "2023102694",
           "waku": "8",
-          "umaban": "",
+          "umaban": "16",
           "horse_name": "トワニ",
           "sex_age": "牝3",
           "weight": "54.0",
@@ -10403,7 +10403,7 @@
         {
           "horse_id": "2022104919",
           "waku": "8",
-          "umaban": "",
+          "umaban": "17",
           "horse_name": "ベイリークロア",
           "sex_age": "牡4",
           "weight": "58.0",
@@ -10418,7 +10418,7 @@
         {
           "horse_id": "2023105000",
           "waku": "8",
-          "umaban": "",
+          "umaban": "18",
           "horse_name": "モンシーク",
           "sex_age": "牡3",
           "weight": "57.0",
@@ -15706,7 +15706,7 @@
         {
           "horse_id": "2024103936",
           "waku": "1",
-          "umaban": "",
+          "umaban": "1",
           "horse_name": "ニシノフランケン",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -15721,7 +15721,7 @@
         {
           "horse_id": "2024107032",
           "waku": "1",
-          "umaban": "",
+          "umaban": "2",
           "horse_name": "ブルージェイ",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -15736,7 +15736,7 @@
         {
           "horse_id": "2024106204",
           "waku": "2",
-          "umaban": "",
+          "umaban": "3",
           "horse_name": "レゾルーティオ",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -15751,7 +15751,7 @@
         {
           "horse_id": "2024102281",
           "waku": "2",
-          "umaban": "",
+          "umaban": "4",
           "horse_name": "サトノハクマイ",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -15766,7 +15766,7 @@
         {
           "horse_id": "2024106633",
           "waku": "3",
-          "umaban": "",
+          "umaban": "5",
           "horse_name": "ブレイクソロ",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -15781,7 +15781,7 @@
         {
           "horse_id": "2024100445",
           "waku": "3",
-          "umaban": "",
+          "umaban": "6",
           "horse_name": "ロンドンガーズ",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -15796,7 +15796,7 @@
         {
           "horse_id": "2024103816",
           "waku": "4",
-          "umaban": "",
+          "umaban": "7",
           "horse_name": "ティフォシ",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -15811,7 +15811,7 @@
         {
           "horse_id": "2024104442",
           "waku": "4",
-          "umaban": "",
+          "umaban": "8",
           "horse_name": "イッペイ",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -15826,7 +15826,7 @@
         {
           "horse_id": "2024105815",
           "waku": "5",
-          "umaban": "",
+          "umaban": "9",
           "horse_name": "カレンハウ",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -15841,7 +15841,7 @@
         {
           "horse_id": "2024104696",
           "waku": "5",
-          "umaban": "",
+          "umaban": "10",
           "horse_name": "トウシンマジック",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -15856,7 +15856,7 @@
         {
           "horse_id": "2024101722",
           "waku": "6",
-          "umaban": "",
+          "umaban": "11",
           "horse_name": "ブラッドバローズ",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -15871,7 +15871,7 @@
         {
           "horse_id": "2024107034",
           "waku": "6",
-          "umaban": "",
+          "umaban": "12",
           "horse_name": "ラスゲアード",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -15886,7 +15886,7 @@
         {
           "horse_id": "2024103911",
           "waku": "7",
-          "umaban": "",
+          "umaban": "13",
           "horse_name": "シェフザーデ",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -15901,7 +15901,7 @@
         {
           "horse_id": "2024105790",
           "waku": "7",
-          "umaban": "",
+          "umaban": "14",
           "horse_name": "ボーデコール",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -15916,7 +15916,7 @@
         {
           "horse_id": "2024108265",
           "waku": "7",
-          "umaban": "",
+          "umaban": "15",
           "horse_name": "ホウキフジ",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -15931,7 +15931,7 @@
         {
           "horse_id": "2024105908",
           "waku": "8",
-          "umaban": "",
+          "umaban": "16",
           "horse_name": "レッドレヴェリー",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -15946,7 +15946,7 @@
         {
           "horse_id": "2024106687",
           "waku": "8",
-          "umaban": "",
+          "umaban": "17",
           "horse_name": "レッチュベルク",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -15961,7 +15961,7 @@
         {
           "horse_id": "2024101334",
           "waku": "8",
-          "umaban": "",
+          "umaban": "18",
           "horse_name": "ディープリメンバー",
           "sex_age": "牡2",
           "weight": "56.0",
@@ -15990,7 +15990,7 @@
         },
         {
           "horse_id": "2024105326",
-          "waku": "",
+          "waku": "2026/12/16(水)",
           "umaban": "",
           "horse_name": "アワジシマ",
           "sex_age": "",
@@ -16020,7 +16020,7 @@
         },
         {
           "horse_id": "2024101427",
-          "waku": "",
+          "waku": "2026/12/16(水)",
           "umaban": "",
           "horse_name": "レッドマウロア",
           "sex_age": "",
