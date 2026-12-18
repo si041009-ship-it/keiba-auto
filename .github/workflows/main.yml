@@ -45,32 +45,22 @@ jobs:
 
           h = {
               'User-Agent': 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1',
-              'Referer': 'https://sp.jra.jp/',
+              'Referer': 'https://sp.jra.jp/keiba/baba/',
           }
-          url = 'https://sp.jra.jp/keiba/baba/'
-          r = requests.get(url, headers=h, timeout=15)
+          r = requests.get('https://sp.jra.jp/keiba/baba/index.html', headers=h, timeout=15)
           r.encoding = r.apparent_encoding
-          html = r.text
-          s = BeautifulSoup(html, 'lxml')
+          s = BeautifulSoup(r.text, 'lxml')
 
-          out = ['=== BABA/COURSE LINKS ===']
-          for a in s.select('a[href]'):
-              href = a.get('href', '')
-              txt = ' '.join(a.get_text(' ', strip=True).split())
-              if any(k in href for k in ['baba', 'course', 'kaisai', 'overview']) or any(p in txt for p in ['中山', '阪神', '中京']):
-                  out.append(f'{txt} -> {href}')
+          out = ['=== CUSHION NODES ===']
+          for el in s.select('[class*="cushion"], [id*="cushion"]'):
+              txt = ' '.join(el.get_text(' ', strip=True).split())
+              out.append(f"{el.name}.{'.'.join(el.get('class', []))} => {txt[:120]}")
 
-          out.append('=== CUSHION / IMG MATCHES ===')
-          for m in re.finditer(r'(?:cushion|クッション|baba)[^"\'<>\s]{0,60}', html, re.I):
-              out.append(m.group(0))
+          out.append('=== DAY / KISAI MATCHES ===')
+          for m in re.finditer(r'.{0,20}\d+\s*日[目\s].{0,20}', s.get_text(' ', strip=True)):
+              out.append(m.group(0).strip())
 
-          for img in s.select('img'):
-              src = img.get('src', '')
-              alt = img.get('alt', '')
-              if any(k in (src + alt).lower() for k in ['cushion', 'cush', 'baba', 'turf', 'moisture', '含水']):
-                  out.append(f'IMG alt={alt} src={src}')
-
-          open('data/probe.txt', 'w').write('\n'.join(out[:120]) + '\n')
+          open('data/probe.txt', 'w').write('\n'.join(out[:80]) + '\n')
           EOF
             python -u /tmp/probe.py
           else
