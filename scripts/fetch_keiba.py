@@ -10,7 +10,6 @@ from bs4 import BeautifulSoup
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = BASE_DIR / "data"
-PEDIGREE_CACHE_PATH = DATA_DIR / "pedigree_cache.json"
 
 HEADERS = {
     "User-Agent": (
@@ -40,59 +39,6 @@ def fetch_html(session: requests.Session, url: str, timeout: int = 20) -> str:
     return resp.text
 
 
-def load_pedigree_cache() -> dict[str, dict]:
-    if PEDIGREE_CACHE_PATH.exists():
-        try:
-            return json.loads(PEDIGREE_CACHE_PATH.read_text(encoding="utf-8"))
-        except Exception:
-            return {}
-    return {}
-
-
-def save_pedigree_cache(cache: dict[str, dict]) -> None:
-    DATA_DIR.mkdir(parents=True, exist_ok=True)
-    PEDIGREE_CACHE_PATH.write_text(
-        json.dumps(cache, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-    )
-
-
-def fetch_pedigree(
-    session: requests.Session, horse_id: str, cache: dict[str, dict]
-) -> dict:
-    if not horse_id:
-        return {"sire": "", "dam": "", "broodmare_sire": ""}
-    if horse_id in cache:
-        return cache[horse_id]
-
-    url = f"https://db.netkeiba.com/horse/ped/{horse_id}/"
-    try:
-        html = fetch_html(session, url, timeout=15)
-        soup = BeautifulSoup(html, "lxml")
-        table = soup.select_one("table.blood_table")
-        sire = dam = bms = ""
-        if table:
-            r16 = table.select("td[rowspan='16']")
-            if len(r16) >= 1:
-                a = r16[0].select_one("a")
-                sire = a.get_text(strip=True) if a else r16[0].get_text(strip=True)
-            if len(r16) >= 2:
-                a = r16[1].select_one("a")
-                dam = a.get_text(strip=True) if a else r16[1].get_text(strip=True)
-            r8 = table.select("td[rowspan='8']")
-            if len(r8) >= 3:
-                a = r8[2].select_one("a")
-                bms = a.get_text(strip=True) if a else r8[2].get_text(strip=True)
-
-        result = {"sire": sire, "dam": dam, "broodmare_sire": bms}
-        if sire or dam:
-            cache[horse_id] = result
-        time.sleep(0.25)
-        return result
-    except Exception as e:
-        print(f"[WARN] ped {horse_id}: {e}")
-        return {"sire": "", "dam": "", "broodmare_sire": ""}
-
-
 def get_target_dates() -> list[str]:
     now = datetime.datetime.now(JST)
     offsets = [-2, -1, 0, 1, 2, 3, 4, 5, 6, 7]
@@ -112,13 +58,10 @@ def fetch_race_ids_for_date(session: requests.Session, ymd: str) -> list[str]:
     return result
 
 
-def parse_shutuba(
-    session: requests.Session,
-    race_id: str,
-    race_date: str,
-    ped_cache: dict[str, dict],
+def parse_shutuba_past(
+    session: requests.Session, race_id: str, race_date: str
 ) -> dict | None:
-    url = f"https://race.netkeiba.com/race/shutuba.html?race_id={race_id}"
+    url = f"https://race.netkeiba.com/race/shutuba_past.html?race_id={race_id}"
     html = fetch_html(session, url)
     soup = BeautifulSoup(html, "lxml")
 
@@ -159,22 +102,51 @@ def parse_shutuba(
 
         waku_el = row.select_one("td[class^='Waku']")
         umaban_el = row.select_one("td[class^='Umaban']")
-        barei_el = row.select_one("td.Barei")
         jockey_el = row.select_one(".Jockey a")
         trainer_el = row.select_one(".Trainer a")
 
+        # 血統・性齢・斤量・間隔を Horse_Info / Jockey / Barei から抽出
+        sire = ""
+        dam = ""
+        bms = ""
+        horse_td = row.select_one("td.Horse_Info")
+        if horse_td:
+            items = [x.strip() for x in horse_td.stripped_strings if x.strip()]
+            # 例: ['マインドユアビスケッツ', 'マイトレーヤー', 'B', 'エバーマノ', '(ディープインパクト)', '美浦・手塚徳', ...]
+            hname = name_el.get_text(strip=True)
+            if hname in items:
+                idx = items.index(hname)
+                if idx > 0:
+                    sire = items[idx - 1]
+                for after in items[idx + 1:]:
+                    if after in {"B", "C", "H", "※"} or len(after) == 1:
+                        continue
+                    if after.startswith("(") and after.endswith(")"):
+                        if not bms:
+                            bms = after.strip("()")
+                        continue
+                    if "・" in after:
+                        break
+                    if not dam:
+                        dam = after
+
+        row_text = " ".join(row.stripped_strings)
+        sex_age_m = re.search(r"(牡|牝|セ)\d+", row_text)
+        sex_age = sex_age_m.group(0) if sex_age_m else ""
+
         weight_text = ""
-        for td in row.select("td.Txt_C"):
-            t = td.get_text(strip=True)
-            if re.fullmatch(r"\d{2}(?:\.\d)?", t):
-                weight_text = t
-                break
+        jockey_td = row.select_one("td.Jockey")
+        if jockey_td:
+            jt = " ".join(jockey_td.stripped_strings)
+            wm = re.search(r"\b(\d{2}\.\d)\b", jt)
+            if wm:
+                weight_text = wm.group(1)
+
+        interval_m = re.search(r"(連闘|中\d+週|\d+ヶ月半?)", row_text)
+        interval = interval_m.group(1) if interval_m else ""
 
         row_classes = " ".join(row.get("class", []))
-        row_text = row.get_text(" ", strip=True)
         scratched = ("Cancel" in row_classes) or ("取消" in row_text) or ("除外" in row_text)
-
-        ped = fetch_pedigree(session, horse_id, ped_cache)
 
         horses.append(
             {
@@ -182,13 +154,14 @@ def parse_shutuba(
                 "waku": waku_el.get_text(strip=True) if waku_el else "",
                 "umaban": umaban_el.get_text(strip=True) if umaban_el else "",
                 "horse_name": name_el.get_text(strip=True),
-                "sex_age": barei_el.get_text(strip=True) if barei_el else "",
+                "sex_age": sex_age,
                 "weight": weight_text,
                 "jockey": jockey_el.get_text(strip=True) if jockey_el else "",
                 "trainer": trainer_el.get_text(strip=True) if trainer_el else "",
-                "sire": ped["sire"],
-                "dam": ped["dam"],
-                "broodmare_sire": ped["broodmare_sire"],
+                "interval": interval,
+                "sire": sire,
+                "dam": dam,
+                "broodmare_sire": bms,
                 "scratched": scratched,
             }
         )
@@ -272,7 +245,6 @@ def main() -> None:
     print(f"[START] mode={mode}")
 
     session = requests.Session()
-    ped_cache = load_pedigree_cache()
     race_entries: list[tuple[str, str]] = []
     seen = set()
 
@@ -299,7 +271,7 @@ def main() -> None:
     for ymd, rid in race_entries[:120]:
         try:
             if mode in {"shutuba", "odds", "evening"}:
-                s = parse_shutuba(session, rid, ymd, ped_cache)
+                s = parse_shutuba_past(session, rid, ymd)
                 if s:
                     shutuba_list.append(s)
             if mode in {"baba", "results", "evening"}:
@@ -311,8 +283,6 @@ def main() -> None:
             time.sleep(0.25)
         except Exception as e:
             print(f"[WARN] race {rid}: {e}")
-
-    save_pedigree_cache(ped_cache)
 
     if mode in {"shutuba", "odds", "evening"}:
         save_if_non_empty(DATA_DIR / "shutuba.json", "races", shutuba_list)
