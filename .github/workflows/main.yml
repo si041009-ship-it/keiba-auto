@@ -38,35 +38,36 @@ jobs:
           MANUAL_MODE: ${{ github.event.inputs.mode }}
         run: |
           if [ "$MANUAL_MODE" = "probe" ]; then
-            python -u -c "
-import requests
-from bs4 import BeautifulSoup
-h = {'User-Agent':'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36','Referer':'https://race.netkeiba.com/'}
-urls = {
-  'jra_sp':'https://sp.jra.jp/keiba/baba/',
-  'nk_baba_info':'https://race.netkeiba.com/race/baba.html',
-  'nk_news':'https://news.netkeiba.com/',
-  'snavi':'https://keiba.yahoo.co.jp/',
-  'snavi_baba':'https://keiba.yahoo.co.jp/race/baba/',
-}
-out = []
-for k, u in urls.items():
-  try:
-    r = requests.get(u, headers=h, timeout=15)
-    r.encoding = r.apparent_encoding
-    out.append(f'{k}={r.status_code} {len(r.text)} クッション={\"クッション\" in r.text} 含水={\"含水\" in r.text}')
-  except Exception as e:
-    out.append(f'{k}=ERR {type(e).__name__}')
-try:
-  r = requests.get('https://race.netkeiba.com/top/race_list.html?kaisai_date=20261219', headers=h, timeout=15)
-  r.encoding = r.apparent_encoding
-  s = BeautifulSoup(r.text, 'lxml')
-  links = [a.get('href','') for a in s.select('a') if 'baba' in (a.get('href','')+a.get_text()) or '馬場' in a.get_text()]
-  out.append('links=' + ','.join(links[:5]))
-except Exception as e:
-  out.append(f'links=ERR {type(e).__name__}')
-open('data/probe.txt', 'w').write('\n'.join(out) + '\n')
-"
+            cat << 'EOF' > /tmp/probe.py
+          import requests
+          from bs4 import BeautifulSoup
+          h = {'User-Agent':'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36','Referer':'https://race.netkeiba.com/'}
+          urls = {
+            'jra_sp':'https://sp.jra.jp/keiba/baba/',
+            'nk_baba_info':'https://race.netkeiba.com/race/baba.html',
+            'nk_news':'https://news.netkeiba.com/',
+            'snavi':'https://keiba.yahoo.co.jp/',
+            'snavi_baba':'https://keiba.yahoo.co.jp/race/baba/',
+          }
+          out = []
+          for k, u in urls.items():
+            try:
+              r = requests.get(u, headers=h, timeout=15)
+              r.encoding = r.apparent_encoding
+              out.append(f'{k}={r.status_code} {len(r.text)} クッション={"クッション" in r.text} 含水={"含水" in r.text}')
+            except Exception as e:
+              out.append(f'{k}=ERR {type(e).__name__}')
+          try:
+            r = requests.get('https://race.netkeiba.com/top/race_list.html?kaisai_date=20261219', headers=h, timeout=15)
+            r.encoding = r.apparent_encoding
+            s = BeautifulSoup(r.text, 'lxml')
+            links = [a.get('href','') for a in s.select('a') if 'baba' in (a.get('href','')+a.get_text()) or '馬場' in a.get_text()]
+            out.append('links=' + ','.join(links[:5]))
+          except Exception as e:
+            out.append(f'links=ERR {type(e).__name__}')
+          open('data/probe.txt', 'w').write('\n'.join(out) + '\n')
+          EOF
+            python -u /tmp/probe.py
           else
             python -u scripts/fetch_keiba.py
           fi
