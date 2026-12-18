@@ -1,0 +1,3 @@
+jra_top=403 390 クッション=False 含水=False
+nk_baba=404 0 クッション=False 含水=False
+nk_sub=404 0 クッション=False 含水=False
