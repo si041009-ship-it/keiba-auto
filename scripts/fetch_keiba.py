@@ -257,9 +257,9 @@ def _clean_measured_at(raw: str | None) -> str | None:
     if not raw:
         return None
     s = raw.strip()
-    # 「（金曜）)」のような余分な閉じカッコを除去
-    if s.count(")") > s.count("("):
-        s = re.sub(r"\)+$", "", s)
+    # 「（金曜）)」のような余分な半角閉じカッコを除去
+    s = re.sub(r"[）\)]\s*\)+$", "）", s)
+    s = re.sub(r"\)+$", "", s)
     return s.strip() or None
 
 
@@ -309,19 +309,17 @@ def parse_jra_sp_baba_page(html: str, url: str, fallback_place: str = "") -> dic
                     dirt_4c = _parse_float(window[j + 2])
             break
 
-    # クッション値（cushion_data / cushion_num 優先）
+    # クッション値（JS描画のためHTML静態値が存在する場合のみ数値化）
     cushion_value = None
-    cush_el = soup.select_one(".cushion_num, .cushion_data")
+    cush_el = soup.select_one(".cushion_num")
     if cush_el:
-        cushion_value = _parse_float(cush_el.get_text(" ", strip=True))
-    if cushion_value is None:
-        m_cush = re.search(r"クッション値[^\d]{0,20}(\d+\.\d+)", joined)
-        if m_cush:
-            cushion_value = float(m_cush.group(1))
+        cand = _parse_float(cush_el.get_text(" ", strip=True))
+        if cand is not None and cand not in {12.0, 10.0, 8.0, 7.0}:
+            cushion_value = cand
 
     # 測定日時
     measured_at = None
-    m_dt = re.search(r"(\d{4}年\d{1,2}月\d{1,2}日[^\n]{0,25})", joined)
+    m_dt = re.search(r"(\d{4}年\d{1,2}月\d{1,2}日[（(][^）)\n]{1,6}[）)])", joined)
     if m_dt:
         measured_at = _clean_measured_at(m_dt.group(1))
 
