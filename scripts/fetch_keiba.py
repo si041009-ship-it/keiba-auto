@@ -84,18 +84,29 @@ def parse_shutuba_past(
     kai_info = data02_spans[0] if len(data02_spans) > 0 else ""
     kai_day = data02_spans[2] if len(data02_spans) > 2 else ""
     kaisai_str = f"{kai_info}{kai_day}" if kai_info else ""
-    race_class = " ".join(s for s in data02_spans[3:] if s) if len(data02_spans) > 3 else ""
+
+    # 頭数・本賞金を除外してクラス文字列を作成
+    class_parts = []
+    for s in data02_spans[3:]:
+        if not s:
+            continue
+        if re.fullmatch(r"\d+頭", s) or "本賞金" in s:
+            continue
+        class_parts.append(s)
+    race_class = " ".join(class_parts)
 
     place_code = race_id[4:6]
     place = PLACE_MAP.get(place_code, "")
     race_no = int(race_id[10:12]) if race_id[10:12].isdigit() else None
 
     horses = []
+    seen_horse_ids = set()
     for row in soup.select("tr.HorseList"):
+        # 馬名リンク取得（本馬のセルを優先）
         name_el = (
             row.select_one(".Horse02 a")
             or row.select_one(".HorseName a")
-            or row.select_one("a[href*='/horse/']")
+            or row.select_one("td.Horse_Info a[href*='/horse/']")
         )
         if not name_el:
             continue
@@ -104,6 +115,23 @@ def parse_shutuba_past(
         hid_m = re.search(r"/horse/(\d+)", horse_href)
         horse_id = hid_m.group(1) if hid_m else ""
         hname = name_el.get_text(strip=True)
+
+        row_text = " ".join(row.stripped_strings)
+        sex_age_m = re.search(r"(牡|牝|セ)\d+", row_text)
+        sex_age = sex_age_m.group(0) if sex_age_m else ""
+
+        jockey_el = row.select_one(".Jockey a") or row.select_one("a[href*='/jockey/']")
+        trainer_el = row.select_one(".Trainer a") or row.select_one("a[href*='/trainer/']")
+        jockey = jockey_el.get_text(strip=True) if jockey_el else ""
+        trainer = trainer_el.get_text(strip=True) if trainer_el else ""
+
+        # 余分な行（性齢・騎手・調教師がすべて空）や重複馬を除外
+        if not sex_age and not jockey and not trainer:
+            continue
+        if horse_id and horse_id in seen_horse_ids:
+            continue
+        if horse_id:
+            seen_horse_ids.add(horse_id)
 
         tds = row.select("td")
         waku_el = row.select_one("td[class^='Waku']")
@@ -115,9 +143,6 @@ def parse_shutuba_past(
             cand = tds[1].get_text(strip=True)
             if cand.isdigit():
                 umaban = cand
-
-        jockey_el = row.select_one(".Jockey a") or row.select_one("a[href*='/jockey/']")
-        trainer_el = row.select_one(".Trainer a") or row.select_one("a[href*='/trainer/']")
 
         # 血統 (父 / 母 / 母父)
         sire = dam = bms = ""
@@ -139,10 +164,6 @@ def parse_shutuba_past(
                         break
                     if not dam:
                         dam = after
-
-        row_text = " ".join(row.stripped_strings)
-        sex_age_m = re.search(r"(牡|牝|セ)\d+", row_text)
-        sex_age = sex_age_m.group(0) if sex_age_m else ""
 
         weight_text = ""
         jockey_td = row.select_one("td.Jockey")
@@ -166,8 +187,8 @@ def parse_shutuba_past(
                 "horse_name": hname,
                 "sex_age": sex_age,
                 "weight": weight_text,
-                "jockey": jockey_el.get_text(strip=True) if jockey_el else "",
-                "trainer": trainer_el.get_text(strip=True) if trainer_el else "",
+                "jockey": jockey,
+                "trainer": trainer,
                 "interval": interval,
                 "sire": sire,
                 "dam": dam,
@@ -179,7 +200,7 @@ def parse_shutuba_past(
     if not race_name and not horses:
         return None
 
-    waku_confirmed = all(h["waku"].isdigit() for h in horses) if horses else False
+    waku_confirmed = bool(horses) and all(h["waku"].isdigit() for h in horses)
     return {
         "race_id": race_id,
         "date": race_date,
