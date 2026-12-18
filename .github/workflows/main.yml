@@ -38,7 +38,7 @@ jobs:
           MANUAL_MODE: ${{ github.event.inputs.mode }}
         run: |
           if [ "$MANUAL_MODE" = "probe" ]; then
-            python -u -c "import re, requests; r=requests.get('https://race.netkeiba.com/top/race_list.html?kaisai_date=20261219', headers={'User-Agent':'Mozilla/5.0'}, timeout=15); r.encoding=r.apparent_encoding; ids=sorted(set(re.findall(r'race_id=(\d{12})', r.text))); open('data/probe.txt','w').write(f'{r.status_code} count={len(ids)} sample={ids[:5]}\n')"
+            python -u -c "import re, requests; r=requests.get('https://race.netkeiba.com/top/race_list.html?kaisai_date=20261219', headers={'User-Agent':'Mozilla/5.0'}, timeout=15); r.encoding=r.apparent_encoding; t=r.text; hits=sorted(set(re.findall(r'.{0,25}race_id.{0,25}', t))); ids12=sorted(set(re.findall(r'(?<!\d)2026\d{8}(?!\d)', t))); open('data/probe.txt','w').write('HITS:\n'+'\n'.join(hits[:15])+'\nIDS12:\n'+str(ids12[:10])+'\n')"
           else
             python -u scripts/fetch_keiba.py
           fi
