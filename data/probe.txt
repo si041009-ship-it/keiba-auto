@@ -1,69 +1,83 @@
-=== LINKS ===
-馬場情報（中山競馬場）=/keiba/baba/
-第5回中山競馬 馬場概要=/keiba/baba/overview/2026_5_nakayama.html
-=== BODY ===
-芝
-稍重
-ダート
-重
-馬場状態に関する基礎知識
-芝のクッション値
+=== BABA/COURSE LINKS ===
+馬場情報 -> /keiba/baba/
+中山競馬場 -> /facilities/race/nakayama/
+中京競馬場 -> /facilities/race/chukyo/
+阪神競馬場 -> /facilities/race/hanshin/
+馬場情報（中山競馬場） -> /keiba/baba/
+馬場情報 -> /keiba/baba/
+中山競馬場 -> index.html
+阪神競馬場 -> index2.html
+中京競馬場 -> index3.html
+馬場状態に関する基礎知識 -> /keiba/baba/condition/
+馬場状態に関する基礎知識 -> /keiba/baba/condition/
+クッション値の基礎知識 -> /keiba/baba/cushion/
+クッション値に関する基礎知識 -> /keiba/baba/cushion/
+含水率に関する基礎知識 -> /keiba/baba/moist/
+含水率に関する基礎知識 -> /keiba/baba/moist/
+第5回中山競馬 馬場概要 -> /keiba/baba/overview/2026_5_nakayama.html
+馬場状態に関する基礎知識 -> /keiba/baba/condition/
+含水率に関する基礎知識 -> /keiba/baba/moist/
+クッション値に関する基礎知識 -> /keiba/baba/cushion/
+ダートコースのクッション砂について -> /keiba/baba/dirt/
+過去の含水率・クッション値 -> /keiba/baba/archive/
+=== CUSHION / IMG MATCHES ===
+baba/_css/common.css?version=20201016
+baba/_css/baba.css?version=2024
+baba/_css/baba_moist2025.css
+baba/_js/common.js
+baba/_js/slick.min.js
+baba/_js/baba2025.js
+baba
+baba/
+baba/
+baba.png
+baba
+baba/
+baba
+baba/condition/
+baba/_img/weather/icon_weather_sunny.png
+baba/condition/
+cushion
+cushion_data
+クッション値
+baba/cushion/
 クッション値の基礎知識
-測定時刻
-変更
+cushion_list
+cushion_list
+cushion_list
+cushion
+cushion_data
 クッション値
-12
-10
-8
-7
-硬め
-やや硬め
-標準
-やや軟らか
-軟らか
+cushion_num
+cushion_unit
+クッション値
+cushion_type
+cushion_unit]
+cushion_relation
 クッション値とクッション性との関係性（参考）
-芝馬場の
 クッション値
-馬場表層の
 クッション性
-12
-以上
-硬め
-10
-から
-12
-やや硬め
-8
-から
-10
-標準
-7
-から
-8
-やや軟らかめ
-7
-以下
-軟らかめ
+baba/cushion/
 クッション値に関する基礎知識
-含水率
-含水率に関する基礎知識
-測定時刻
-変更
-ゴール前と4コーナーの含水率
-ゴール前
-4コーナー
-芝
-11.1
-13.1
-ダート
-10.1
-11.9
-含水率表
-芝コース
-含水率
-馬場状態
-良
-稍重
-重
-不良
-ダートコース
+baba/moist/
+baba/moist/
+クッション砂の砂厚を調整（9.0センチメートル）しました。
+baba/img/202605nakayama/1218_1.jpg
+baba/img/202605nakayama/1218_2.jpg
+baba/img/202605nakayama/1218_3.jpg
+baba]
+baba/overview/2026_5_nakayama.html
+baba/condition/
+baba/moist/
+cushion
+baba/cushion/
+クッション値に関する基礎知識
+baba/dirt/
+クッション砂について
+baba/archive/
+クッション値
+IMG alt= src=/keiba/_img/icon_baba.png
+IMG alt= src=/keiba/baba/_img/weather/icon_weather_sunny.png
+IMG alt=3コーナー src=/keiba/baba/img/202605nakayama/1218_1.jpg
+IMG alt=4コーナー src=/keiba/baba/img/202605nakayama/1218_2.jpg
+IMG alt=正面直線 src=/keiba/baba/img/202605nakayama/1218_3.jpg
