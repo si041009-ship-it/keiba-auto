@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: '実行モード (shutuba / baba / odds / results / evening / probe)'
+        description: '実行モード (shutuba / baba / odds / results / evening)'
         required: true
-        default: 'probe'
+        default: 'shutuba'
 
   schedule:
     - cron: '0 8 * * 5,6,0,1'
@@ -37,11 +37,7 @@ jobs:
           EVENT_SCHEDULE: ${{ github.event.schedule }}
           MANUAL_MODE: ${{ github.event.inputs.mode }}
         run: |
-          if [ "$MANUAL_MODE" = "probe" ]; then
-            python -u -c "import re, requests; h={'User-Agent':'Mozilla/5.0','Referer':'https://race.netkeiba.com/'}; r=requests.get('https://race.netkeiba.com/top/race_list.html?kaisai_date=20261219',headers=h,timeout=15); r.encoding=r.apparent_encoding; urls=sorted(set(re.findall(r'https?://[^\"\' ]+race_list[^\"\' ]*|\.\/[^\"\' ]+race_list[^\"\' ]*|/[^\"\' ]*race_list[^\"\' ]*',r.text))); sub=requests.get('https://race.netkeiba.com/top/race_list_sub.html?kaisai_date=20261219',headers=h,timeout=15); sub.encoding=sub.apparent_encoding; ids=sorted(set(re.findall(r'\d{12}',sub.text))); open('data/probe.txt','w').write('URLS:\n'+'\n'.join(urls[:15])+'\nSUB:'+str(sub.status_code)+' '+str(len(sub.text))+'\nIDS:'+str(ids[:10])+'\n')"
-          else
-            python -u scripts/fetch_keiba.py
-          fi
+          python -u scripts/fetch_keiba.py
 
       - name: Commit and push updated JSONs
         run: |
