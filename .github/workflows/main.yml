@@ -45,8 +45,14 @@ jobs:
           r = requests.get('https://sp.jra.jp/keiba/baba/', headers=h, timeout=15)
           r.encoding = r.apparent_encoding
           s = BeautifulSoup(r.text, 'lxml')
-          lines = [x.strip() for x in s.stripped_strings if x.strip()]
-          open('data/probe.txt', 'w').write('\n'.join(lines[:180]) + '\n')
+          # 各競馬場へのリンクを確認
+          links = [f"{a.get_text(strip=True)}={a.get('href','')}" for a in s.select('a') if 'baba' in (a.get('href','') or '') and any(p in a.get_text() for p in ['中山','阪神','中京','京都','東京','札幌','函館','福島','新潟','小倉'])]
+          # 本文（クッション・含水率の周辺）を抜粋
+          main = s.select_one('main') or s.select_one('#contents') or s
+          lines = [x.strip() for x in main.stripped_strings if x.strip()]
+          idx = next((i for i, t in enumerate(lines) if 'クッション' in t or '含水' in t), 0)
+          out = ['=== LINKS ==='] + links[:10] + ['=== BODY ==='] + lines[max(0, idx-5):idx+60]
+          open('data/probe.txt', 'w').write('\n'.join(out) + '\n')
           EOF
             python -u /tmp/probe.py
           else
