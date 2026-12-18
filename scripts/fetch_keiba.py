@@ -92,7 +92,6 @@ def parse_shutuba_past(
 
     horses = []
     for row in soup.select("tr.HorseList"):
-        # 馬名リンクを柔軟に取得
         name_el = (
             row.select_one(".Horse02 a")
             or row.select_one(".HorseName a")
@@ -106,8 +105,17 @@ def parse_shutuba_past(
         horse_id = hid_m.group(1) if hid_m else ""
         hname = name_el.get_text(strip=True)
 
+        tds = row.select("td")
         waku_el = row.select_one("td[class^='Waku']")
+        waku = waku_el.get_text(strip=True) if waku_el else (tds[0].get_text(strip=True) if len(tds) > 0 else "")
+
         umaban_el = row.select_one("td[class^='Umaban']")
+        umaban = umaban_el.get_text(strip=True) if umaban_el else ""
+        if not umaban and len(tds) > 1:
+            cand = tds[1].get_text(strip=True)
+            if cand.isdigit():
+                umaban = cand
+
         jockey_el = row.select_one(".Jockey a") or row.select_one("a[href*='/jockey/']")
         trainer_el = row.select_one(".Trainer a") or row.select_one("a[href*='/trainer/']")
 
@@ -153,8 +161,8 @@ def parse_shutuba_past(
         horses.append(
             {
                 "horse_id": horse_id,
-                "waku": waku_el.get_text(strip=True) if waku_el else "",
-                "umaban": umaban_el.get_text(strip=True) if umaban_el else "",
+                "waku": waku,
+                "umaban": umaban,
                 "horse_name": hname,
                 "sex_age": sex_age,
                 "weight": weight_text,
