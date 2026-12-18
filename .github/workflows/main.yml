@@ -38,8 +38,7 @@ jobs:
           MANUAL_MODE: ${{ github.event.inputs.mode }}
         run: |
           if [ "$MANUAL_MODE" = "probe" ]; then
-            python -u -c "import requests; from bs4 import BeautifulSoup; h={'User-Agent':'Mozilla/5.0','Referer':'https://race.netkeiba.com/'}; r=requests.get('https://race.netkeiba.com/race/shutuba_past.html?race_id=202606050501',headers=h,timeout=15); r.encoding=r.apparent_encoding; s=BeautifulSoup(r.text,'lxml'); tr=s.select_one('tr.HorseList'); txt='\n'.join([x.strip() for x in tr.stripped_strings]) if tr else 'NO_ROW'; open('data/probe.txt','w').write(txt[:1500]+'\n')"
-          else
+            python -u -c "import requests; h={'User-Agent':'Mozilla/5.0','Referer':'https://race.netkeiba.com/'}; urls={'jra_top':'https://www.jra.go.jp/keiba/baba/','nk_baba':'https://race.netkeiba.com/top/baba_info.html','nk_sub':'https://race.netkeiba.com/race/baba_info.html'}; out=[]; [out.append(f'{k}={r.status_code} {len(r.text)} クッション={\"クッション\" in r.text} 含水={\"含水\" in r.text}') for k,u in urls.items() for r in [requests.get(u,headers=h,timeout=15)] if (setattr(r,'encoding',r.apparent_encoding) or True)]; open('data/probe.txt','w').write('\n'.join(out)+'\n')"
             python -u scripts/fetch_keiba.py
           fi
 
