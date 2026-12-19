@@ -36,6 +36,7 @@ jobs:
         env:
           EVENT_SCHEDULE: ${{ github.event.schedule }}
           MANUAL_MODE: ${{ github.event.inputs.mode }}
+          ENABLE_CUSHION: '1'
         run: |
           python -u scripts/fetch_keiba.py
 
