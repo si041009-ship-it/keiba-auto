@@ -60,6 +60,8 @@ BABA_COURSE_PAGES = [
     ("index3.html", "中京"),
 ]
 
+_DEBUG_META_PRINTED = False
+
 
 def now_jst_str() -> str:
     return datetime.datetime.now(JST).strftime("%Y-%m-%d %H:%M:%S JST")
@@ -476,6 +478,79 @@ def fetch_jra_sp_baba_list(session: requests.Session) -> list[dict]:
     return items
 
 
+def _normalize_cond_token(raw: str) -> str:
+    s = raw.strip()
+    mapping = {"稍": "稍重", "不": "不良"}
+    return mapping.get(s, s)
+
+
+def _extract_weather_and_conditions(soup: BeautifulSoup, race_id: str) -> tuple[str, str, dict[str, str]]:
+    global _DEBUG_META_PRINTED
+
+    candidates = []
+    for sel in [
+        ".RaceData01",
+        ".RaceData01 span",
+        ".RaceList_Item02",
+        ".RaceHeader",
+        ".RaceMainColumn .RaceData",
+    ]:
+        for el in soup.select(sel):
+            t = " ".join(el.get_text(" ", strip=True).split())
+            if t:
+                candidates.append(t)
+
+    # クラス名に Weather / Baba / Turf / Dirt が付く要素も拾う
+    for el in soup.select("[class*='Weather'], [class*='Baba'], [class*='Turf'], [class*='Dirt']"):
+        t = " ".join(el.get_text(" ", strip=True).split())
+        if t:
+            candidates.append(t)
+
+    meta_text = " / ".join(dict.fromkeys(candidates))
+
+    if not _DEBUG_META_PRINTED and meta_text:
+        print(f"[DEBUG_META] race_id={race_id} meta={meta_text[:240]}")
+        _DEBUG_META_PRINTED = True
+
+    weather = ""
+    weather_patterns = [
+        r"天候\s*[:：/／\-]?\s*(晴|曇|小雨|雨|小雪|雪)(?:のち(晴|曇|小雨|雨|小雪|雪))?",
+        r"(?:天気|天候)\s*[:：]?\s*([^\s/／|｜]+)",
+        r"\b(晴|曇|小雨|雨|小雪|雪)\b",
+    ]
+    for pat in weather_patterns:
+        m = re.search(pat, meta_text)
+        if m:
+            weather = "".join(g for g in m.groups() if g) if m.lastindex and m.lastindex >= 2 and "のち" in m.group(0) else m.group(1)
+            break
+
+    surface_conds: dict[str, str] = {}
+    cond_patterns = [
+        (r"芝\s*[:：/／(（\-]?\s*(良|稍重|稍|重|不良|不)", "芝"),
+        (r"ダート\s*[:：/／(（\-]?\s*(良|稍重|稍|重|不良|不)", "ダ"),
+        (r"(?<!\S)ダ\s*[:：/／(（\-]?\s*(良|稍重|稍|重|不良|不)", "ダ"),
+        (r"障害\s*[:：/／(（\-]?\s*(良|稍重|稍|重|不良|不)", "障"),
+        (r"馬場(?:状態)?\s*[:：/／(（\-]?\s*(良|稍重|稍|重|不良|不)", "_default"),
+    ]
+    for pat, key in cond_patterns:
+        m = re.search(pat, meta_text)
+        if m and key not in surface_conds:
+            surface_conds[key] = _normalize_cond_token(m.group(1))
+
+    track_m = re.search(r"(芝|ダート|ダ|障)\s*\d{3,4}m", meta_text)
+    surface = "ダ" if (track_m and track_m.group(1) in {"ダ", "ダート"}) else (track_m.group(1) if track_m else "")
+
+    track_condition = (
+        surface_conds.get(surface)
+        or surface_conds.get("_default")
+        or surface_conds.get("芝")
+        or surface_conds.get("ダ")
+        or surface_conds.get("障")
+        or ""
+    )
+    return weather, track_condition, surface_conds
+
+
 def _extract_corner_passing_map(soup: BeautifulSoup) -> dict[str, str]:
     """結果ページ下部の Corner_Num テーブルから {馬番: '3-3-2-1'} を組み立てる"""
     corner_orders: dict[str, list[str]] = {}
@@ -487,7 +562,6 @@ def _extract_corner_passing_map(soup: BeautifulSoup) -> dict[str, str]:
         if not td:
             continue
         txt = td.get_text(" ", strip=True)
-        # 括弧や記号を区切り扱いにして馬番の出現順を取る
         tokens = re.findall(r"\d+", txt)
         if not tokens:
             continue
@@ -510,20 +584,13 @@ def parse_result_only(session: requests.Session, race_id: str, race_date: str = 
 
     data01_el = soup.select_one(".RaceData01")
     data01_text = " ".join(data01_el.get_text(" ", strip=True).split()) if data01_el else ""
-    header_box = soup.select_one(".RaceList_Item02") or soup.select_one(".RaceHeader")
-    header_text = " ".join(header_box.get_text(" ", strip=True).split()) if header_box else data01_text
-    meta_text = f"{data01_text} {header_text}"
 
-    track_m = re.search(r"(芝|ダ|障)\s*(\d{3,4})m", meta_text)
-    surface = track_m.group(1) if track_m else ""
+    track_m = re.search(r"(芝|ダート|ダ|障)\s*(\d{3,4})m", data01_text)
+    raw_surface = track_m.group(1) if track_m else ""
+    surface = "ダ" if raw_surface in {"ダ", "ダート"} else raw_surface
     distance = int(track_m.group(2)) if track_m else None
 
-    weather_m = re.search(r"天候\s*[:：]?\s*(晴|曇|小雨|雨|小雪|雪)", meta_text)
-    weather = weather_m.group(1) if weather_m else ""
-    cond_m = re.search(r"(?:馬場|芝|ダート|ダ)\s*[:：]\s*(良|稍重|稍|重|不良|不)", meta_text)
-    if not cond_m:
-        cond_m = re.search(r"馬場\s*(良|稍重|稍|重|不良|不)", meta_text)
-    track_condition = cond_m.group(1) if cond_m else ""
+    weather, track_condition, surface_conds = _extract_weather_and_conditions(soup, race_id)
 
     place_code = race_id[4:6]
     place = PLACE_MAP.get(place_code, "")
@@ -567,7 +634,6 @@ def parse_result_only(session: requests.Session, race_id: str, race_date: str = 
             umaban = find_col(tds, ["馬番"], 2)
             passing = find_col(tds, ["コーナー", "通過"], 12)
             if not passing or not re.search(r"\d", passing):
-                # テーブル内に '1-1-1-1' 形式のセルがあれば拾う
                 for td in tds:
                     cand = td.get_text(" ", strip=True)
                     if re.fullmatch(r"\d{1,2}(?:-\d{1,2}){1,3}", cand):
@@ -665,6 +731,7 @@ def parse_result_only(session: requests.Session, race_id: str, race_date: str = 
         "distance": distance,
         "weather": weather,
         "track_condition": track_condition,
+        "surface_conditions": surface_conds,
         "laps": laps,
         "ranking": ranking,
         "payouts": payouts,
