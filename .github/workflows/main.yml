@@ -67,6 +67,8 @@ jobs:
           echo "MODE=$MODE" >> "$GITHUB_ENV"
 
       - name: Run collector script
+        id: collect
+        continue-on-error: true   # 失敗でも、取れた分の保存・コミットを先に行う
         env:
           MANUAL_MODE: ${{ env.MODE }}
           ENABLE_CUSHION: '1'
@@ -117,4 +119,10 @@ jobs:
             sleep $((i * 10))
           done
           echo "::error::push に3回失敗しました"
+          exit 1
+
+      - name: Mark run as failed if collector reported problems
+        if: steps.collect.outcome == 'failure'
+        run: |
+          echo "::error::収集で問題がありました。上の [FAIL] 行と data/status.json を確認してください"
           exit 1
