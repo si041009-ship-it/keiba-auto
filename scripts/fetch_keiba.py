@@ -60,7 +60,15 @@ BABA_COURSE_PAGES = [
     ("index3.html", "中京"),
 ]
 
-_DEBUG_META_PRINTED = False
+# netkeibaの天気アイコン番号マップ
+WEATHER_ICON_MAP = {
+    "01": "晴",
+    "02": "曇",
+    "03": "雨",
+    "04": "小雨",
+    "05": "雪",
+    "06": "小雪",
+}
 
 
 def now_jst_str() -> str:
@@ -485,69 +493,53 @@ def _normalize_cond_token(raw: str) -> str:
 
 
 def _extract_weather_and_conditions(soup: BeautifulSoup, race_id: str) -> tuple[str, str, dict[str, str]]:
-    global _DEBUG_META_PRINTED
+    data01_el = soup.select_one(".RaceData01")
+    data01_text = " ".join(data01_el.get_text(" ", strip=True).split()) if data01_el else ""
 
-    candidates = []
-    for sel in [
-        ".RaceData01",
-        ".RaceData01 span",
-        ".RaceList_Item02",
-        ".RaceHeader",
-        ".RaceMainColumn .RaceData",
-    ]:
-        for el in soup.select(sel):
-            t = " ".join(el.get_text(" ", strip=True).split())
-            if t:
-                candidates.append(t)
-
-    # クラス名に Weather / Baba / Turf / Dirt が付く要素も拾う
-    for el in soup.select("[class*='Weather'], [class*='Baba'], [class*='Turf'], [class*='Dirt']"):
-        t = " ".join(el.get_text(" ", strip=True).split())
-        if t:
-            candidates.append(t)
-
-    meta_text = " / ".join(dict.fromkeys(candidates))
-
-    if not _DEBUG_META_PRINTED and meta_text:
-        print(f"[DEBUG_META] race_id={race_id} meta={meta_text[:240]}")
-        _DEBUG_META_PRINTED = True
-
+    # 1. 天気：テキスト -> アイコンのクラス名(Icon_Weather01等) -> alt/title の順で取得
     weather = ""
-    weather_patterns = [
-        r"天候\s*[:：/／\-]?\s*(晴|曇|小雨|雨|小雪|雪)(?:のち(晴|曇|小雨|雨|小雪|雪))?",
-        r"(?:天気|天候)\s*[:：]?\s*([^\s/／|｜]+)",
-        r"\b(晴|曇|小雨|雨|小雪|雪)\b",
-    ]
-    for pat in weather_patterns:
-        m = re.search(pat, meta_text)
-        if m:
-            weather = "".join(g for g in m.groups() if g) if m.lastindex and m.lastindex >= 2 and "のち" in m.group(0) else m.group(1)
+    m_w = re.search(r"天候\s*[:：]?\s*(晴|曇|小雨|雨|小雪|雪)", data01_text)
+    if m_w:
+        weather = m_w.group(1)
+
+    if not weather and data01_el:
+        for el in data01_el.select("[class*='Weather'], [class*='weather'], img"):
+            cls_str = " ".join(el.get("class", []))
+            m_icon = re.search(r"Icon_Weather(\d{2})", cls_str)
+            if m_icon and m_icon.group(1) in WEATHER_ICON_MAP:
+                weather = WEATHER_ICON_MAP[m_icon.group(1)]
+                break
+            alt_title = f"{el.get('alt', '')} {el.get('title', '')}"
+            m_alt = re.search(r"(晴|曇|小雨|雨|小雪|雪)", alt_title)
+            if m_alt:
+                weather = m_alt.group(1)
+                break
+
+    if not weather:
+        for tok in [t.strip() for t in re.split(r"[/／|｜]", data01_text)]:
+            if tok in {"晴", "曇", "小雨", "雨", "小雪", "雪"}:
+                weather = tok
+                break
+
+    # 2. 馬場状態：スラッシュ区切りの単独表記（「良 / 重 / 稍 / 不」など）に対応
+    surface_conds: dict[str, str] = {}
+    track_condition = ""
+    tokens = [t.strip() for t in re.split(r"[/／|｜]", data01_text)]
+    for tok in tokens:
+        if tok in {"良", "稍重", "稍", "重", "不良", "不"}:
+            track_condition = _normalize_cond_token(tok)
             break
 
-    surface_conds: dict[str, str] = {}
-    cond_patterns = [
-        (r"芝\s*[:：/／(（\-]?\s*(良|稍重|稍|重|不良|不)", "芝"),
-        (r"ダート\s*[:：/／(（\-]?\s*(良|稍重|稍|重|不良|不)", "ダ"),
-        (r"(?<!\S)ダ\s*[:：/／(（\-]?\s*(良|稍重|稍|重|不良|不)", "ダ"),
-        (r"障害\s*[:：/／(（\-]?\s*(良|稍重|稍|重|不良|不)", "障"),
-        (r"馬場(?:状態)?\s*[:：/／(（\-]?\s*(良|稍重|稍|重|不良|不)", "_default"),
-    ]
-    for pat, key in cond_patterns:
-        m = re.search(pat, meta_text)
-        if m and key not in surface_conds:
-            surface_conds[key] = _normalize_cond_token(m.group(1))
+    if not track_condition:
+        m_c = re.search(r"(?:馬場|芝|ダート|ダ)\s*[:：]?\s*(良|稍重|稍|重|不良|不)", data01_text)
+        if m_c:
+            track_condition = _normalize_cond_token(m_c.group(1))
 
-    track_m = re.search(r"(芝|ダート|ダ|障)\s*\d{3,4}m", meta_text)
+    track_m = re.search(r"(芝|ダート|ダ|障)\s*\d{3,4}m", data01_text)
     surface = "ダ" if (track_m and track_m.group(1) in {"ダ", "ダート"}) else (track_m.group(1) if track_m else "")
+    if surface and track_condition:
+        surface_conds[surface] = track_condition
 
-    track_condition = (
-        surface_conds.get(surface)
-        or surface_conds.get("_default")
-        or surface_conds.get("芝")
-        or surface_conds.get("ダ")
-        or surface_conds.get("障")
-        or ""
-    )
     return weather, track_condition, surface_conds
 
 
