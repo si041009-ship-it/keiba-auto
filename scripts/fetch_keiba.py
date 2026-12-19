@@ -760,18 +760,62 @@ def parse_result_only(session: requests.Session, race_id: str, race_date: str = 
     }
 
 
-def save_or_fail(path: Path, payload_key: str, items: list, strict: bool = True) -> bool:
-    if not items:
-        msg = f"[FAIL] {path.name}: 0 items"
-        print(msg)
-        if strict:
-            return False
-        return True
+# ---- 保存まわりの設定 ----
+RETAIN_SHUTUBA_DAYS = 2   # 出馬表: 何日前のレースまで残すか
+RETAIN_RESULTS_DAYS = 7   # 結果:   何日前のレースまで残すか
+MAX_RACES = 200           # 1回の実行で取得するレース数の上限
+RESULT_READY_HOUR = 17    # 当日の結果が出揃っているはずの時刻（JST）
+
+
+def write_json_atomic(path: Path, doc: dict) -> None:
+    """書きかけのファイルが残らないよう、一時ファイル経由で保存する"""
     DATA_DIR.mkdir(parents=True, exist_ok=True)
-    doc = {"updated_at": now_jst_str(), payload_key: items}
-    path.write_text(json.dumps(doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(json.dumps(doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    tmp.replace(path)
+
+
+def save_or_fail(path: Path, payload_key: str, items: list, strict: bool = True) -> bool:
+    """baba.json 用（そのまま上書き。0件なら保存せず失敗扱い）"""
+    if not items:
+        print(f"[FAIL] {path.name}: 0 items")
+        return not strict
+    write_json_atomic(path, {"updated_at": now_jst_str(), payload_key: items})
     print(f"[SAVED] {path.name}: {len(items)} items")
     return True
+
+
+def load_existing_races(path: Path) -> dict[str, dict]:
+    try:
+        doc = json.loads(path.read_text(encoding="utf-8"))
+        races = doc.get("races", [])
+        return {r["race_id"]: r for r in races if isinstance(r, dict) and r.get("race_id")}
+    except Exception:
+        return {}
+
+
+def merge_save_races(path: Path, new_items: list[dict], retain_days: int) -> int:
+    """今回取れたレースだけを差し替え、取れなかったレースは前回の内容を残して保存する"""
+    existing = load_existing_races(path)
+    stamp = now_jst_str()
+    for item in new_items:
+        item["fetched_at"] = stamp
+        existing[item["race_id"]] = item
+    cutoff = (datetime.datetime.now(JST) - datetime.timedelta(days=retain_days)).strftime("%Y%m%d")
+    merged = [r for r in existing.values() if str(r.get("date", "")) >= cutoff]
+    merged.sort(key=lambda r: (str(r.get("date", "")), str(r.get("race_id", ""))))
+    write_json_atomic(path, {"updated_at": now_jst_str(), "races": merged})
+    print(f"[SAVED] {path.name}: {len(merged)} races total ({len(new_items)} updated now)")
+    return len(merged)
+
+
+def result_should_be_ready(ymd: str) -> bool:
+    """このレースの結果が、もう出ているはずかどうか"""
+    now = datetime.datetime.now(JST)
+    today = now.strftime("%Y%m%d")
+    if ymd < today:
+        return True
+    return ymd == today and now.hour >= RESULT_READY_HOUR
 
 
 def resolve_mode() -> str:
@@ -795,13 +839,24 @@ def main() -> None:
     print(f"[START] mode={mode}")
 
     session = requests.Session()
-    ok = True
+    problems: list[str] = []   # 1つでもあれば最後に「失敗」で終了（保存は先に済ませる）
+    notes: list[str] = []      # 参考情報（失敗扱いにはしない）
+    counts: dict[str, int] = {}
 
     if mode in {"baba", "evening"}:
         baba_list = fetch_jra_sp_baba_list(session)
-        ok = save_or_fail(DATA_DIR / "baba.json", "courses", baba_list, strict=True) and ok
+        if not save_or_fail(DATA_DIR / "baba.json", "courses", baba_list, strict=True):
+            problems.append("baba: 馬場データが0件でした")
+        else:
+            counts["baba_courses"] = len(baba_list)
+            for c in baba_list:
+                if c.get("cushion_value") is None:
+                    notes.append(f"baba: {c.get('place')} のクッション値が未取得")
 
     if mode in {"shutuba", "odds", "results", "evening"}:
+        want_shutuba = mode in {"shutuba", "odds", "evening"}
+        want_results = mode in {"results", "evening"}
+
         race_entries: list[tuple[str, str]] = []
         seen = set()
         for ymd in get_target_dates(mode):
@@ -815,33 +870,81 @@ def main() -> None:
                 polite_sleep(1.2, 0.8)
             except Exception as e:
                 print(f"[WARN] date {ymd}: {e}")
+                problems.append(f"日付 {ymd} のレース一覧を取得できませんでした: {e}")
 
+        counts["race_ids_found"] = len(race_entries)
         if not race_entries:
-            print("[FAIL] No race_ids found across target dates")
-            sys.exit(1)
+            problems.append("対象日のrace_idが1件も見つかりませんでした")
+        if len(race_entries) > MAX_RACES:
+            problems.append(f"レース数が上限 {MAX_RACES} を超えています（{len(race_entries)}件）")
 
-        shutuba_list = []
-        results_list = []
-        for ymd, rid in race_entries[:120]:
-            try:
-                if mode in {"shutuba", "odds", "evening"}:
+        shutuba_list: list[dict] = []
+        results_list: list[dict] = []
+        shutuba_failed: list[str] = []
+        results_failed: list[str] = []
+        results_empty: list[tuple[str, str]] = []
+
+        today_str = datetime.datetime.now(JST).strftime("%Y%m%d")
+        for ymd, rid in race_entries[:MAX_RACES]:
+            if want_shutuba:
+                try:
                     s = parse_shutuba_past(session, rid, ymd)
                     if s:
                         shutuba_list.append(s)
-                if mode in {"results", "evening"}:
+                    else:
+                        notes.append(f"出馬表が空: {rid}")
+                except Exception as e:
+                    print(f"[WARN] shutuba {rid}: {e}")
+                    shutuba_failed.append(rid)
+                polite_sleep(0.7, 0.5)
+            if want_results and ymd <= today_str:   # 未来日の結果は取りに行かない
+                try:
                     r = parse_result_only(session, rid, ymd)
                     if r:
                         results_list.append(r)
+                    else:
+                        results_empty.append((ymd, rid))
+                except Exception as e:
+                    print(f"[WARN] result {rid}: {e}")
+                    results_failed.append(rid)
+                    results_empty.append((ymd, rid))
                 polite_sleep(0.7, 0.5)
-            except Exception as e:
-                print(f"[WARN] race {rid}: {e}")
 
-        if mode in {"shutuba", "odds", "evening"}:
-            ok = save_or_fail(DATA_DIR / "shutuba.json", "races", shutuba_list, strict=True) and ok
-        if mode in {"results", "evening"}:
-            ok = save_or_fail(DATA_DIR / "results.json", "races", results_list, strict=False) and ok
+        # 取れた分だけ差し替え、取れなかった分は前回の内容を残して保存
+        if want_shutuba and shutuba_list:
+            merge_save_races(DATA_DIR / "shutuba.json", shutuba_list, RETAIN_SHUTUBA_DAYS)
+        if want_results and results_list:
+            merge_save_races(DATA_DIR / "results.json", results_list, RETAIN_RESULTS_DAYS)
 
-    if not ok:
+        if want_shutuba:
+            counts["shutuba_fetched"] = len(shutuba_list)
+            if shutuba_failed:
+                problems.append(f"出馬表の取得エラー {len(shutuba_failed)}件: {shutuba_failed[:5]}")
+            if not shutuba_list:
+                problems.append("出馬表が1件も取得できませんでした")
+        if want_results:
+            counts["results_fetched"] = len(results_list)
+            missing = [rid for ymd, rid in results_empty if result_should_be_ready(ymd)]
+            if results_failed:
+                problems.append(f"結果の取得エラー {len(results_failed)}件: {results_failed[:5]}")
+            if missing:
+                problems.append(f"結果が未取得のレース {len(missing)}件: {missing[:5]}")
+
+    # 実行結果の記録（空振り・一部欠けの検知用）
+    status = {
+        "updated_at": now_jst_str(),
+        "mode": mode,
+        "ok": not problems,
+        "counts": counts,
+        "problems": problems,
+        "notes": notes[:20],
+    }
+    write_json_atomic(DATA_DIR / "status.json", status)
+    print("[SUMMARY] " + json.dumps(status, ensure_ascii=False))
+
+    if problems:
+        for p in problems:
+            print(f"[FAIL] {p}")
         sys.exit(1)
 
 
