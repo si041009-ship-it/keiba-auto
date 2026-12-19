@@ -441,17 +441,14 @@ def parse_result_only(session: requests.Session, race_id: str, race_date: str = 
     if not ranking:
         return None
 
-    # ラップタイム
     laps = []
     lap_table = soup.select_one("table.Race_HaronTime")
     if lap_table:
         for tr in lap_table.select("tr.HaronTime"):
-            # 最初の行（累積）ではなく区間ラップがある行を拾う
             vals = [td.get_text(strip=True) for td in tr.select("td") if td.get_text(strip=True)]
             if vals:
                 laps = vals
 
-    # 払戻金（全券種）
     payouts = {}
     for pt in soup.select("table.Payout_Detail_Table"):
         for tr in pt.select("tr"):
@@ -511,6 +508,15 @@ def resolve_mode() -> str:
     manual = (os.environ.get("MANUAL_MODE") or "").strip().lower()
     if manual in {"shutuba", "baba", "odds", "results", "evening"}:
         return manual
+
+    sched = (os.environ.get("EVENT_SCHEDULE") or "").strip()
+    if sched == "30 23 * * 5,6,0":
+        return "baba"
+    if sched == "0 8 * * 5,6,0,1":
+        return "evening"
+    if sched == "*/15 0-7 * * 6,0,1":
+        return "shutuba"
+
     return "shutuba"
 
 
