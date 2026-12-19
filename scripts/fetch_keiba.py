@@ -356,7 +356,6 @@ def fetch_jra_cushion_data(session: requests.Session) -> dict[str, dict]:
         html = fetch_html(session, url, headers=JRA_PC_HEADERS, timeout=15, retries=0)
         soup = BeautifulSoup(html, "lxml")
 
-        # まず表・行単位で「競馬場名 + 数値 + 時刻」を優先抽出する
         for tr in soup.select("tr"):
             cells = [" ".join(td.get_text(" ", strip=True).split()) for td in tr.select("th, td")]
             row_txt = " ".join(cells)
@@ -385,7 +384,6 @@ def fetch_jra_cushion_data(session: requests.Session) -> dict[str, dict]:
         latest_val = float(matches[0][1]) if matches else None
         latest_at = matches[0][0].strip() if matches else None
 
-        # 表で取れなかった場だけ近傍一致で補完（既存挙動を維持しつつ上書きしない）
         for place in ALL_PLACES:
             if place in result:
                 continue
@@ -510,25 +508,22 @@ def fetch_jra_sp_baba_list(session: requests.Session) -> list[dict]:
     cushion_map = fetch_jra_cushion_data(session)
     items = []
     seen_places = set()
-    consecutive_empty = 0
 
     for filename in BABA_CANDIDATE_PAGES:
         url = urljoin(base_url, filename)
         try:
-            html = fetch_html(session, url, headers=JRA_SP_HEADERS, retries=1)
+            html = fetch_html(session, url, headers=JRA_SP_HEADERS, retries=0)
             parsed = parse_jra_sp_baba_page(html, url, cushion_map=cushion_map)
             if parsed and parsed["place"] and parsed["place"] not in seen_places:
                 seen_places.add(parsed["place"])
                 items.append(parsed)
-                consecutive_empty = 0
             else:
-                consecutive_empty += 1
+                break
             polite_sleep(0.8, 0.4)
         except Exception as e:
             print(f"[WARN] baba url {url}: {e}")
-            consecutive_empty += 1
-            # 開催場がない番号ページ（index4.html 等）で無駄な待機・連続失敗を避ける
-            if consecutive_empty >= 2 and items:
+            # 1件以上取得済みの状態で 403/非存在ページに当たったら後続番号も打ち切る
+            if items and "403" in str(e):
                 break
     return items
 
