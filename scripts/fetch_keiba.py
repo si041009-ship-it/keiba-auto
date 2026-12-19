@@ -486,12 +486,14 @@ def parse_result_only(session: requests.Session, race_id: str, race_date: str = 
 
     data01_el = soup.select_one(".RaceData01")
     data01_text = " ".join(data01_el.get_text(" ", strip=True).split()) if data01_el else ""
+
     track_m = re.search(r"(芝|ダ|障)\s*(\d{3,4})m", data01_text)
     surface = track_m.group(1) if track_m else ""
     distance = int(track_m.group(2)) if track_m else None
-    weather_m = re.search(r"天候\s*:\s*([^\s/]+)", data01_text)
+
+    weather_m = re.search(r"天候\s*[:：]\s*([^\s/]+)", data01_text)
     weather = weather_m.group(1) if weather_m else ""
-    cond_m = re.search(r"馬場\s*:\s*([^\s/]+)", data01_text)
+    cond_m = re.search(r"(?:馬場|芝|ダート|ダ)\s*[:：]\s*(良|稍重|稍|重|不良|不)", data01_text)
     track_condition = cond_m.group(1) if cond_m else ""
 
     place_code = race_id[4:6]
@@ -501,14 +503,27 @@ def parse_result_only(session: requests.Session, race_id: str, race_date: str = 
     ranking = []
     table = soup.select_one("table#All_Result_Table") or soup.select_one("table.race_table_01")
     if table:
+        header_idx: dict[str, int] = {}
+        header_tr = table.select_one("tr.Header") or table.select_one("tr")
+        if header_tr:
+            for idx, th in enumerate(header_tr.select("th")):
+                htxt = "".join(th.get_text(strip=True).split())
+                if htxt:
+                    header_idx[htxt] = idx
+
+        def find_col(tds: list, keywords: list[str], fallback: int) -> str:
+            for kw in keywords:
+                for hname, idx in header_idx.items():
+                    if kw in hname and idx < len(tds):
+                        return " ".join(tds[idx].get_text(" ", strip=True).split())
+            return " ".join(tds[fallback].get_text(" ", strip=True).split()) if fallback < len(tds) else ""
+
         for tr in table.select("tr"):
             tds = tr.select("td")
             if len(tds) < 8:
                 continue
             rank_txt = tds[0].get_text(strip=True)
-            if not rank_txt:
-                continue
-            if not (rank_txt.isdigit() or rank_txt in {"取", "除", "中", "降", "失"}):
+            if not rank_txt or not (rank_txt.isdigit() or rank_txt in {"取", "除", "中", "降", "失"}):
                 continue
 
             horse_link = tr.select_one("a[href*='/horse/']")
@@ -518,27 +533,24 @@ def parse_result_only(session: requests.Session, race_id: str, race_date: str = 
                 if hm:
                     horse_id = hm.group(1)
 
-            def col(idx: int) -> str:
-                return " ".join(tds[idx].get_text(" ", strip=True).split()) if idx < len(tds) else ""
-
             ranking.append(
                 {
                     "rank": rank_txt,
-                    "waku": col(1),
-                    "umaban": col(2),
+                    "waku": find_col(tds, ["枠"], 1),
+                    "umaban": find_col(tds, ["馬番"], 2),
                     "horse_id": horse_id,
-                    "horse_name": col(3),
-                    "sex_age": col(4),
-                    "weight": col(5),
-                    "jockey": col(6),
-                    "time": col(7),
-                    "margin": col(8),
-                    "popularity": col(9),
-                    "odds": col(10),
-                    "last_3f": col(11),
-                    "passing": col(12),
-                    "trainer": col(13),
-                    "horse_weight": col(14),
+                    "horse_name": find_col(tds, ["馬名"], 3),
+                    "sex_age": find_col(tds, ["性齢"], 4),
+                    "weight": find_col(tds, ["斤量"], 5),
+                    "jockey": find_col(tds, ["騎手"], 6),
+                    "time": find_col(tds, ["タイム"], 7),
+                    "margin": find_col(tds, ["着差"], 8),
+                    "popularity": find_col(tds, ["人気"], 9),
+                    "odds": find_col(tds, ["オッズ", "単勝"], 10),
+                    "last_3f": find_col(tds, ["上り", "上がり", "後3F"], 11),
+                    "passing": find_col(tds, ["コーナー", "通過"], 12),
+                    "trainer": find_col(tds, ["厩舎", "調教師"], 13),
+                    "horse_weight": find_col(tds, ["馬体重"], 14),
                 }
             )
 
@@ -553,6 +565,27 @@ def parse_result_only(session: requests.Session, race_id: str, race_date: str = 
             if vals:
                 laps = vals
 
+    def parse_payout_cell(td) -> list[str]:
+        if td is None:
+            return []
+        uls = td.select("ul")
+        if uls:
+            out = []
+            for ul in uls:
+                nums = [li.get_text(" ", strip=True) for li in ul.select("li") if li.get_text(strip=True)]
+                if nums:
+                    out.append("-".join(nums))
+            if out:
+                return out
+        raw_html = td.decode_contents()
+        parts = re.split(r"<br\s*/?>", raw_html, flags=re.IGNORECASE)
+        res = []
+        for p in parts:
+            txt = " ".join(BeautifulSoup(p, "lxml").get_text(" ", strip=True).split())
+            if txt:
+                res.append(txt)
+        return res
+
     payouts = {}
     for pt in soup.select("table.Payout_Detail_Table"):
         for tr in pt.select("tr"):
@@ -563,9 +596,10 @@ def parse_result_only(session: requests.Session, race_id: str, race_date: str = 
             tds = tr.select("td")
             if len(tds) < 2:
                 continue
-            combos = [x.strip() for x in tds[0].stripped_strings if x.strip()]
-            yen_list = [x.strip() for x in tds[1].stripped_strings if x.strip()]
-            pop_list = [x.strip() for x in tds[2].stripped_strings if x.strip()] if len(tds) >= 3 else []
+            combos = parse_payout_cell(tds[0])
+            yen_list = parse_payout_cell(tds[1])
+            pop_list = parse_payout_cell(tds[2]) if len(tds) >= 3 else []
+
             entries = []
             for idx, y in enumerate(yen_list):
                 entries.append(
