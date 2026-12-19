@@ -4,9 +4,14 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: '実行モード (probe)'
+        description: '実行モード (shutuba / baba / odds / results / evening)'
         required: true
-        default: 'probe'
+        default: 'results'
+
+  schedule:
+    - cron: '0 8 * * 5,6,0,1'
+    - cron: '30 23 * * 5,6,0'
+    - cron: '*/15 0-7 * * 6,0,1'
 
 permissions:
   contents: write
@@ -27,37 +32,16 @@ jobs:
         run: |
           pip install requests beautifulsoup4 lxml
 
-      - name: Probe Yahoo Keiba
+      - name: Run collector script
+        env:
+          EVENT_SCHEDULE: ${{ github.event.schedule }}
+          MANUAL_MODE: ${{ github.event.inputs.mode }}
         run: |
-          cat << 'EOF' > /tmp/probe_yahoo.py
-          import re
-          import requests
-          from bs4 import BeautifulSoup
+          python -u scripts/fetch_keiba.py
 
-          headers = {
-              'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
-          }
-          urls = [
-              'https://sports.yahoo.co.jp/keiba/',
-              'https://sports.yahoo.co.jp/keiba/race/',
-              'https://sports.yahoo.co.jp/keiba/baba/',
-          ]
-          for u in urls:
-              try:
-                  r = requests.get(u, headers=headers, timeout=15)
-                  print(f'=== {u} (status={r.status_code}) ===')
-                  if r.status_code == 200:
-                      r.encoding = r.apparent_encoding or 'utf-8'
-                      soup = BeautifulSoup(r.text, 'lxml')
-                      txt = ' '.join(soup.get_text(' ', strip=True).split())
-                      for kw in ['クッション値', '含水率', '中山', '阪神', '中京']:
-                          if kw in txt:
-                              m = re.search(rf'.{{0,20}}{kw}.{{0,40}}', txt)
-                              print(f'  HIT [{kw}]: {m.group(0) if m else ""}')
-                      links = [a.get('href', '') for a in soup.select('a[href]') if 'baba' in a.get('href', '') or 'cushion' in a.get('href', '')]
-                      if links:
-                          print('  LINKS:', sorted(set(links))[:10])
-              except Exception as e:
-                  print(f'=== {u} (ERR: {e}) ===')
-          EOF
-          python -u /tmp/probe_yahoo.py
+      - name: Commit and push updated JSONs
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add data/*.json
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Update keiba data [skip ci]" && git pull --rebase --autostash && git push)
