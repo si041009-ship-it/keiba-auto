@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19 11:24:26 JST",
+  "updated_at": "2026-12-19 12:09:28 JST",
   "races": [
     {
       "race_id": "202606050501",
@@ -836,7 +836,7 @@
       "surface": "ダ",
       "distance": 1800,
       "start_time": "11:35",
-      "condition": "11:35発走 / ダ1800m 右 / 予報 重 / 直線：弱横風",
+      "condition": "11:35発走 / ダ1800m 右 / 重 / 直線：弱向風",
       "waku_confirmed": true,
       "horses": [
         {
@@ -3852,7 +3852,7 @@
       "surface": "障",
       "distance": 3110,
       "start_time": "11:25",
-      "condition": "11:25発走 / 障3110m 芝 ダート / 予報 良 / 直線：弱横風",
+      "condition": "11:25発走 / 障3110m 芝 ダート / 良 稍 / 直線：無風",
       "waku_confirmed": true,
       "horses": [
         {
@@ -6772,7 +6772,7 @@
       "surface": "芝",
       "distance": 1600,
       "start_time": "11:15",
-      "condition": "11:15発走 / 芝1600m 左 B / 予報 良 / 直線：弱横風",
+      "condition": "11:15発走 / 芝1600m 左 B / 良 / 直線：弱追風",
       "waku_confirmed": true,
       "horses": [
         {
@@ -7263,8 +7263,8 @@
           "umaban": "14",
           "horse_name": "グレートディール",
           "sex_age": "牡2",
-          "weight": "",
-          "jockey": "未定",
+          "weight": "55.0",
+          "jockey": "田山",
           "trainer": "栗東・高橋一",
           "interval": "",
           "gear": "",
@@ -7489,8 +7489,8 @@
           "umaban": "11",
           "horse_name": "プリームスリール",
           "sex_age": "牝2",
-          "weight": "",
-          "jockey": "未定",
+          "weight": "54.0",
+          "jockey": "田山",
           "trainer": "栗東・東田",
           "interval": "中1週",
           "gear": "",
@@ -7667,8 +7667,8 @@
           "umaban": "3",
           "horse_name": "エコロストーム",
           "sex_age": "牝3",
-          "weight": "",
-          "jockey": "未定",
+          "weight": "55.0",
+          "jockey": "酒井",
           "trainer": "美浦・千葉",
           "interval": "中1週",
           "gear": "B",
@@ -8279,8 +8279,8 @@
           "umaban": "7",
           "horse_name": "ダイシンドラゴン",
           "sex_age": "牡2",
-          "weight": "",
-          "jockey": "未定",
+          "weight": "56.0",
+          "jockey": "富田",
           "trainer": "栗東・高橋一",
           "interval": "中4週",
           "gear": "",
@@ -8715,8 +8715,8 @@
           "umaban": "5",
           "horse_name": "タマモキャリコ",
           "sex_age": "セ5",
-          "weight": "",
-          "jockey": "未定",
+          "weight": "58.0",
+          "jockey": "秋山",
           "trainer": "栗東・宮地",
           "interval": "中1週",
           "gear": "",
@@ -9133,8 +9133,8 @@
           "umaban": "18",
           "horse_name": "モンシーク",
           "sex_age": "牡3",
-          "weight": "",
-          "jockey": "未定",
+          "weight": "57.0",
+          "jockey": "秋山",
           "trainer": "栗東・橋口",
           "interval": "中17週",
           "gear": "",
@@ -12061,7 +12061,7 @@
           "sire": "アドマイヤマーズ",
           "dam": "プティフォリー",
           "broodmare_sire": "Australia",
-          "scratched": false
+          "scratched": true
         },
         {
           "horse_id": "2023103086",
