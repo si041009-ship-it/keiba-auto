@@ -64,7 +64,9 @@ jobs:
                           lines.append('TEXT: ' + txt[:300])
               except Exception as e:
                   lines.append(f'=== {u} (ERR: {e}) ===')
-          open('data/cushion_all_probe.txt', 'w', encoding='utf-8').write('\n\n'.join(lines) + '\n')
+          out = '\n\n'.join(lines) + '\n'
+          print(out)
+          open('data/cushion_all_probe.txt', 'w', encoding='utf-8').write(out)
           EOF
           python -u /tmp/probe_cushion_all.py
 
@@ -78,4 +80,6 @@ jobs:
       - name: Commit and push updated JSONs
         run: |
           git config --local user.email "action@github.com"
-          git config --local user.name "GitHub
+          git config --local user.name "GitHub Action"
+          git add -f data/cushion_all_probe.txt data/*.json
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Update keiba data and probe cushion [skip ci]" && git pull --rebase --autostash && git push)
