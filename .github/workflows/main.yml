@@ -4,9 +4,14 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: '実行モード (probe)'
+        description: '実行モード (shutuba / baba / odds / results / evening)'
         required: true
-        default: 'probe'
+        default: 'baba'
+
+  schedule:
+    - cron: '0 8 * * 5,6,0,1'
+    - cron: '30 23 * * 5,6,0'
+    - cron: '*/15 0-7 * * 6,0,1'
 
 permissions:
   contents: write
@@ -27,41 +32,16 @@ jobs:
         run: |
           pip install requests beautifulsoup4 lxml
 
-      - name: Probe JRA cushion endpoints
+      - name: Run collector script
+        env:
+          EVENT_SCHEDULE: ${{ github.event.schedule }}
+          MANUAL_MODE: ${{ github.event.inputs.mode }}
         run: |
-          cat << 'EOF' > /tmp/probe_cushion.py
-          import requests
-          from bs4 import BeautifulSoup
+          python -u scripts/fetch_keiba.py
 
-          headers = {
-              'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
-              'Referer': 'https://www.jra.go.jp/keiba/baba/',
-          }
-          urls = [
-              'https://www.jra.go.jp/keiba/baba/_data_cushion.html',
-              'https://www.jra.go.jp/keiba/baba/index.html',
-              'https://www.jra.go.jp/keiba/baba/index2.html',
-              'https://www.jra.go.jp/keiba/baba/index3.html',
-          ]
-          lines = []
-          for u in urls:
-              try:
-                  r = requests.get(u, headers=headers, timeout=15)
-                  lines.append(f'=== {u} (status={r.status_code}) ===')
-                  if r.status_code == 200:
-                      r.encoding = r.apparent_encoding or 'utf-8'
-                      s = BeautifulSoup(r.text, 'lxml')
-                      txt = ' '.join(s.get_text(' ', strip=True).split())
-                      lines.append(txt[:800])
-              except Exception as e:
-                  lines.append(f'=== {u} (ERR: {e}) ===')
-          open('data/cushion_probe.txt', 'w', encoding='utf-8').write('\n\n'.join(lines) + '\n')
-          EOF
-          python -u /tmp/probe_cushion.py
-
-      - name: Commit probe result
+      - name: Commit and push updated JSONs
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
-          git add data/cushion_probe.txt
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Probe cushion data [skip ci]" && git push)
+          git add data/
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Update keiba data [skip ci]" && git push)
