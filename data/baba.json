@@ -1,20 +1,20 @@
 {
-  "updated_at": "2026-12-18 23:10:55 JST",
+  "updated_at": "2026-12-19 13:40:07 JST",
   "courses": [
     {
       "place": "中山",
       "kaisai_num": 5,
       "kaisai_day": null,
       "kaisai": "5回",
-      "measured_at": "2026年12月18日（金曜）",
+      "measured_at": "2026年12月19日（土曜）",
       "cushion_value": null,
       "turf_condition": "稍重",
       "dirt_condition": "重",
       "moisture": {
-        "turf_goal": 11.1,
+        "turf_goal": 11.8,
         "turf_4corner": 13.1,
-        "dirt_goal": 10.1,
-        "dirt_4corner": 11.9
+        "dirt_goal": 10.6,
+        "dirt_4corner": 12.5
       },
       "source_url": "https://sp.jra.jp/keiba/baba/index.html"
     },
@@ -23,15 +23,15 @@
       "kaisai_num": 5,
       "kaisai_day": null,
       "kaisai": "5回",
-      "measured_at": "2026年12月18日（金曜）",
+      "measured_at": "2026年12月19日（土曜）",
       "cushion_value": null,
       "turf_condition": "稍重",
       "dirt_condition": "稍重",
       "moisture": {
-        "turf_goal": 14.2,
-        "turf_4corner": 13.6,
-        "dirt_goal": 7.2,
-        "dirt_4corner": 7.6
+        "turf_goal": 14.0,
+        "turf_4corner": 15.0,
+        "dirt_goal": 9.8,
+        "dirt_4corner": 8.1
       },
       "source_url": "https://sp.jra.jp/keiba/baba/index2.html"
     },
@@ -40,15 +40,15 @@
       "kaisai_num": 4,
       "kaisai_day": null,
       "kaisai": "4回",
-      "measured_at": "2026年12月18日（金曜）",
+      "measured_at": "2026年12月19日（土曜）",
       "cushion_value": null,
       "turf_condition": "稍重",
       "dirt_condition": "重",
       "moisture": {
-        "turf_goal": 13.6,
-        "turf_4corner": 14.8,
-        "dirt_goal": 11.2,
-        "dirt_4corner": 11.8
+        "turf_goal": 13.7,
+        "turf_4corner": 12.3,
+        "dirt_goal": 8.9,
+        "dirt_4corner": 9.3
       },
       "source_url": "https://sp.jra.jp/keiba/baba/index3.html"
     }
