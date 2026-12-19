@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19 20:22:50 JST",
+  "updated_at": "2026-12-19 20:28:46 JST",
   "races": [
     {
       "race_id": "202606050501",
@@ -9,9 +9,11 @@
       "race_name": "2歳未勝利",
       "surface": "ダ",
       "distance": 1200,
-      "weather": "",
-      "track_condition": "",
-      "surface_conditions": {},
+      "weather": "曇",
+      "track_condition": "重",
+      "surface_conditions": {
+        "ダ": "重"
+      },
       "laps": [
         "12.2",
         "11.0",
@@ -397,9 +399,11 @@
       "race_name": "2歳未勝利",
       "surface": "ダ",
       "distance": 1800,
-      "weather": "",
-      "track_condition": "",
-      "surface_conditions": {},
+      "weather": "曇",
+      "track_condition": "重",
+      "surface_conditions": {
+        "ダ": "重"
+      },
       "laps": [
         "12.7",
         "11.7",
@@ -788,9 +792,11 @@
       "race_name": "2歳未勝利",
       "surface": "芝",
       "distance": 1800,
-      "weather": "",
-      "track_condition": "",
-      "surface_conditions": {},
+      "weather": "曇",
+      "track_condition": "良",
+      "surface_conditions": {
+        "芝": "良"
+      },
       "laps": [
         "12.5",
         "11.4",
@@ -1161,9 +1167,11 @@
       "race_name": "2歳新馬",
       "surface": "ダ",
       "distance": 1800,
-      "weather": "",
-      "track_condition": "",
-      "surface_conditions": {},
+      "weather": "曇",
+      "track_condition": "重",
+      "surface_conditions": {
+        "ダ": "重"
+      },
       "laps": [
         "12.6",
         "11.7",
@@ -1552,9 +1560,11 @@
       "race_name": "2歳新馬",
       "surface": "芝",
       "distance": 2000,
-      "weather": "",
-      "track_condition": "",
-      "surface_conditions": {},
+      "weather": "曇",
+      "track_condition": "良",
+      "surface_conditions": {
+        "芝": "良"
+      },
       "laps": [
         "12.8",
         "11.2",
@@ -1926,9 +1936,11 @@
       "race_name": "2歳新馬",
       "surface": "芝",
       "distance": 1800,
-      "weather": "",
-      "track_condition": "",
-      "surface_conditions": {},
+      "weather": "曇",
+      "track_condition": "良",
+      "surface_conditions": {
+        "芝": "良"
+      },
       "laps": [
         "12.9",
         "12.4",
@@ -2317,9 +2329,11 @@
       "race_name": "2歳未勝利",
       "surface": "ダ",
       "distance": 1800,
-      "weather": "",
-      "track_condition": "",
-      "surface_conditions": {},
+      "weather": "曇",
+      "track_condition": "稍重",
+      "surface_conditions": {
+        "ダ": "稍重"
+      },
       "laps": [
         "12.8",
         "11.4",
@@ -2708,9 +2722,11 @@
       "race_name": "3歳以上1勝クラス",
       "surface": "ダ",
       "distance": 1200,
-      "weather": "",
-      "track_condition": "",
-      "surface_conditions": {},
+      "weather": "曇",
+      "track_condition": "稍重",
+      "surface_conditions": {
+        "ダ": "稍重"
+      },
       "laps": [
         "11.9",
         "10.4",
@@ -3096,9 +3112,11 @@
       "race_name": "ひいらぎ賞",
       "surface": "芝",
       "distance": 1600,
-      "weather": "",
-      "track_condition": "",
-      "surface_conditions": {},
+      "weather": "曇",
+      "track_condition": "良",
+      "surface_conditions": {
+        "芝": "良"
+      },
       "laps": [
         "12.7",
         "11.3",
@@ -3335,9 +3353,11 @@
       "race_name": "香取特別",
       "surface": "ダ",
       "distance": 2400,
-      "weather": "",
-      "track_condition": "",
-      "surface_conditions": {},
+      "weather": "曇",
+      "track_condition": "稍重",
+      "surface_conditions": {
+        "ダ": "稍重"
+      },
       "laps": [
         "13.0",
         "11.4",
@@ -3603,9 +3623,11 @@
       "race_name": "ターコイズS",
       "surface": "芝",
       "distance": 1600,
-      "weather": "",
-      "track_condition": "",
-      "surface_conditions": {},
+      "weather": "曇",
+      "track_condition": "良",
+      "surface_conditions": {
+        "芝": "良"
+      },
       "laps": [
         "12.5",
         "11.2",
@@ -3993,9 +4015,11 @@
       "race_name": "3歳以上2勝クラス",
       "surface": "ダ",
       "distance": 1200,
-      "weather": "",
-      "track_condition": "",
-      "surface_conditions": {},
+      "weather": "曇",
+      "track_condition": "稍重",
+      "surface_conditions": {
+        "ダ": "稍重"
+      },
       "laps": [
         "11.9",
         "10.3",
@@ -4381,9 +4405,11 @@
       "race_name": "2歳未勝利",
       "surface": "ダ",
       "distance": 1400,
-      "weather": "",
-      "track_condition": "",
-      "surface_conditions": {},
+      "weather": "曇",
+      "track_condition": "稍重",
+      "surface_conditions": {
+        "ダ": "稍重"
+      },
       "laps": [
         "12.0",
         "10.8",
@@ -4770,9 +4796,11 @@
       "race_name": "2歳未勝利",
       "surface": "芝",
       "distance": 1200,
-      "weather": "",
-      "track_condition": "",
-      "surface_conditions": {},
+      "weather": "曇",
+      "track_condition": "良",
+      "surface_conditions": {
+        "芝": "良"
+      },
       "laps": [
         "12.3",
         "11.0",
@@ -5158,9 +5186,11 @@
       "race_name": "2歳未勝利",
       "surface": "ダ",
       "distance": 1800,
-      "weather": "",
-      "track_condition": "",
-      "surface_conditions": {},
+      "weather": "曇",
+      "track_condition": "稍重",
+      "surface_conditions": {
+        "ダ": "稍重"
+      },
       "laps": [
         "13.0",
         "11.5",
@@ -5531,11 +5561,9 @@
       "race_name": "3歳以上障害OP",
       "surface": "障",
       "distance": 3110,
-      "weather": "",
-      "track_condition": "良",
-      "surface_conditions": {
-        "ダ": "良"
-      },
+      "weather": "曇",
+      "track_condition": "",
+      "surface_conditions": {},
       "laps": [],
       "ranking": [
         {
@@ -5860,9 +5888,11 @@
       "race_name": "2歳新馬",
       "surface": "芝",
       "distance": 1600,
-      "weather": "",
-      "track_condition": "",
-      "surface_conditions": {},
+      "weather": "曇",
+      "track_condition": "良",
+      "surface_conditions": {
+        "芝": "良"
+      },
       "laps": [
         "12.9",
         "11.1",
@@ -6214,9 +6244,11 @@
       "race_name": "2歳新馬",
       "surface": "ダ",
       "distance": 1800,
-      "weather": "",
-      "track_condition": "",
-      "surface_conditions": {},
+      "weather": "曇",
+      "track_condition": "稍重",
+      "surface_conditions": {
+        "ダ": "稍重"
+      },
       "laps": [
         "12.8",
         "11.7",
@@ -6533,9 +6565,11 @@
       "race_name": "2歳未勝利",
       "surface": "芝",
       "distance": 1800,
-      "weather": "",
-      "track_condition": "",
-      "surface_conditions": {},
+      "weather": "曇",
+      "track_condition": "良",
+      "surface_conditions": {
+        "芝": "良"
+      },
       "laps": [
         "12.4",
         "11.1",
@@ -6960,9 +6994,11 @@
       "race_name": "3歳以上1勝クラス",
       "surface": "ダ",
       "distance": 1800,
-      "weather": "",
-      "track_condition": "",
-      "surface_conditions": {},
+      "weather": "曇",
+      "track_condition": "稍重",
+      "surface_conditions": {
+        "ダ": "稍重"
+      },
       "laps": [
         "12.6",
         "11.8",
@@ -7243,9 +7279,11 @@
       "race_name": "ポインセチアS",
       "surface": "ダ",
       "distance": 1800,
-      "weather": "",
-      "track_condition": "",
-      "surface_conditions": {},
+      "weather": "曇",
+      "track_condition": "稍重",
+      "surface_conditions": {
+        "ダ": "稍重"
+      },
       "laps": [
         "12.5",
         "10.9",
@@ -7562,9 +7600,11 @@
       "race_name": "境港特別",
       "surface": "芝",
       "distance": 2400,
-      "weather": "",
-      "track_condition": "",
-      "surface_conditions": {},
+      "weather": "曇",
+      "track_condition": "良",
+      "surface_conditions": {
+        "芝": "良"
+      },
       "laps": [
         "12.7",
         "11.4",
@@ -7830,9 +7870,11 @@
       "race_name": "タンザナイトS",
       "surface": "芝",
       "distance": 1200,
-      "weather": "",
-      "track_condition": "",
-      "surface_conditions": {},
+      "weather": "曇",
+      "track_condition": "良",
+      "surface_conditions": {
+        "芝": "良"
+      },
       "laps": [
         "12.0",
         "10.6",
@@ -8218,9 +8260,11 @@
       "race_name": "3歳以上2勝クラス",
       "surface": "芝",
       "distance": 1200,
-      "weather": "",
-      "track_condition": "",
-      "surface_conditions": {},
+      "weather": "曇",
+      "track_condition": "良",
+      "surface_conditions": {
+        "芝": "良"
+      },
       "laps": [
         "12.2",
         "10.5",
@@ -8606,9 +8650,11 @@
       "race_name": "2歳未勝利",
       "surface": "ダ",
       "distance": 1400,
-      "weather": "",
-      "track_condition": "",
-      "surface_conditions": {},
+      "weather": "曇",
+      "track_condition": "稍重",
+      "surface_conditions": {
+        "ダ": "稍重"
+      },
       "laps": [
         "12.1",
         "10.8",
@@ -8995,9 +9041,11 @@
       "race_name": "3歳以上1勝クラス",
       "surface": "ダ",
       "distance": 1800,
-      "weather": "",
-      "track_condition": "",
-      "surface_conditions": {},
+      "weather": "曇",
+      "track_condition": "稍重",
+      "surface_conditions": {
+        "ダ": "稍重"
+      },
       "laps": [
         "13.0",
         "11.6",
@@ -9386,9 +9434,11 @@
       "race_name": "3歳以上1勝クラス",
       "surface": "ダ",
       "distance": 1200,
-      "weather": "",
-      "track_condition": "",
-      "surface_conditions": {},
+      "weather": "曇",
+      "track_condition": "稍重",
+      "surface_conditions": {
+        "ダ": "稍重"
+      },
       "laps": [
         "12.9",
         "10.9",
@@ -9774,9 +9824,11 @@
       "race_name": "2歳未勝利",
       "surface": "芝",
       "distance": 1600,
-      "weather": "",
-      "track_condition": "",
-      "surface_conditions": {},
+      "weather": "曇",
+      "track_condition": "良",
+      "surface_conditions": {
+        "芝": "良"
+      },
       "laps": [
         "12.3",
         "11.1",
@@ -10164,9 +10216,11 @@
       "race_name": "2歳新馬",
       "surface": "ダ",
       "distance": 1400,
-      "weather": "",
-      "track_condition": "",
-      "surface_conditions": {},
+      "weather": "曇",
+      "track_condition": "稍重",
+      "surface_conditions": {
+        "ダ": "稍重"
+      },
       "laps": [
         "12.2",
         "11.1",
@@ -10535,9 +10589,11 @@
       "race_name": "2歳未勝利",
       "surface": "芝",
       "distance": 2000,
-      "weather": "",
-      "track_condition": "",
-      "surface_conditions": {},
+      "weather": "曇",
+      "track_condition": "良",
+      "surface_conditions": {
+        "芝": "良"
+      },
       "laps": [
         "12.7",
         "11.0",
@@ -10963,9 +11019,11 @@
       "race_name": "3歳以上1勝クラス",
       "surface": "ダ",
       "distance": 1800,
-      "weather": "",
-      "track_condition": "",
-      "surface_conditions": {},
+      "weather": "曇",
+      "track_condition": "稍重",
+      "surface_conditions": {
+        "ダ": "稍重"
+      },
       "laps": [
         "13.0",
         "11.6",
@@ -11354,9 +11412,11 @@
       "race_name": "ヤングJSFR中京第1戦",
       "surface": "芝",
       "distance": 2000,
-      "weather": "",
-      "track_condition": "",
-      "surface_conditions": {},
+      "weather": "曇",
+      "track_condition": "良",
+      "surface_conditions": {
+        "芝": "良"
+      },
       "laps": [
         "12.9",
         "11.6",
@@ -11746,9 +11806,11 @@
       "race_name": "クリスマスローズS",
       "surface": "芝",
       "distance": 1200,
-      "weather": "",
-      "track_condition": "",
-      "surface_conditions": {},
+      "weather": "曇",
+      "track_condition": "良",
+      "surface_conditions": {
+        "芝": "良"
+      },
       "laps": [
         "12.4",
         "10.9",
@@ -12044,9 +12106,11 @@
       "race_name": "ヤングJSFR中京第2戦",
       "surface": "ダ",
       "distance": 1400,
-      "weather": "",
-      "track_condition": "",
-      "surface_conditions": {},
+      "weather": "曇",
+      "track_condition": "稍重",
+      "surface_conditions": {
+        "ダ": "稍重"
+      },
       "laps": [
         "12.5",
         "11.4",
@@ -12433,9 +12497,11 @@
       "race_name": "尾頭橋S",
       "surface": "ダ",
       "distance": 1800,
-      "weather": "",
-      "track_condition": "",
-      "surface_conditions": {},
+      "weather": "曇",
+      "track_condition": "稍重",
+      "surface_conditions": {
+        "ダ": "稍重"
+      },
       "laps": [
         "12.7",
         "11.1",
@@ -12752,9 +12818,11 @@
       "race_name": "3歳以上1勝クラス",
       "surface": "芝",
       "distance": 1400,
-      "weather": "",
-      "track_condition": "",
-      "surface_conditions": {},
+      "weather": "曇",
+      "track_condition": "良",
+      "surface_conditions": {
+        "芝": "良"
+      },
       "laps": [
         "12.4",
         "11.3",
