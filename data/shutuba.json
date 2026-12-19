@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19 15:37:50 JST",
+  "updated_at": "2026-12-19 16:33:16 JST",
   "races": [
     {
       "race_id": "202606050501",
@@ -2498,7 +2498,7 @@
       "surface": "芝",
       "distance": 1600,
       "start_time": "15:45",
-      "condition": "15:45発走 / 芝1600m 右 外 A / 予報 良 / 直線：弱横風",
+      "condition": "15:45発走 / 芝1600m 右 外 A / 良 / 直線：弱横風",
       "waku_confirmed": true,
       "horses": [
         {
@@ -2772,7 +2772,7 @@
       "surface": "ダ",
       "distance": 1200,
       "start_time": "16:20",
-      "condition": "16:20発走 / ダ1200m 右 / 予報 稍 / 直線：弱横風",
+      "condition": "16:20発走 / ダ1200m 右 / 稍 / 直線：弱横風",
       "waku_confirmed": true,
       "horses": [
         {
@@ -5676,7 +5676,7 @@
       "surface": "芝",
       "distance": 1200,
       "start_time": "16:10",
-      "condition": "16:10発走 / 芝1200m 右 A / 予報 良 / 直線：弱向風",
+      "condition": "16:10発走 / 芝1200m 右 A / 良 / 直線：弱横風",
       "waku_confirmed": true,
       "horses": [
         {
@@ -8852,7 +8852,7 @@
       "surface": "芝",
       "distance": 1400,
       "start_time": "16:01",
-      "condition": "16:01発走 / 芝1400m 左 B / 予報 良 / 直線：弱横風",
+      "condition": "16:01発走 / 芝1400m 左 B / 良 / 直線：弱横風",
       "waku_confirmed": true,
       "horses": [
         {
