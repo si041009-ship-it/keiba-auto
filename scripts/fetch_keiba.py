@@ -30,6 +30,15 @@ JRA_SP_HEADERS = {
     "Referer": "https://sp.jra.jp/keiba/baba/",
 }
 
+JRA_PC_HEADERS = {
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) "
+        "Chrome/124.0.0.0 Safari/537.36"
+    ),
+    "Referer": "https://www.jra.go.jp/keiba/baba/",
+}
+
 JST = datetime.timezone(datetime.timedelta(hours=9))
 
 PLACE_MAP = {
@@ -90,7 +99,6 @@ def parse_kaisai_info(text: str) -> tuple[int | None, int | None, str]:
 
 
 def _clean_race_class(spans: list[str]) -> str:
-    """RaceData02 の span 群から頭数・賞金・開催表記を除外してクラス文字列を整形"""
     skip_exact = {"", " "}
     parts = []
     for s in spans:
@@ -275,7 +283,50 @@ def _clean_measured_at(raw: str | None) -> str | None:
     return s.strip() or None
 
 
-def parse_jra_sp_baba_page(html: str, url: str, fallback_place: str = "") -> dict | None:
+def fetch_jra_cushion_data(session: requests.Session) -> dict[str, dict]:
+    """_data_cushion.html から最新クッション値と測定日時を取得"""
+    url = "https://www.jra.go.jp/keiba/baba/_data_cushion.html"
+    result: dict[str, dict] = {}
+    try:
+        html = fetch_html(session, url, headers=JRA_PC_HEADERS, timeout=15)
+        soup = BeautifulSoup(html, "lxml")
+        text = " ".join(soup.get_text(" ", strip=True).split())
+
+        # 例: 12月19日（土曜）7時00分 9.6
+        matches = re.findall(
+            r"(\d{1,2}月\d{1,2}日[（(][^）)]+[）)]\s*\d{1,2}時\d{2}分)\s+(\d{1,2}\.\d)",
+            text,
+        )
+        latest_val = float(matches[0][1]) if matches else None
+        latest_at = matches[0][0].strip() if matches else None
+
+        # 場名ごとの記載があれば優先
+        for place in PLACE_MAP.values():
+            m_place = re.search(
+                rf"{re.escape(place)}[^\d]{{0,30}}(\d{{1,2}}\.\d)",
+                text,
+            )
+            if m_place:
+                result[place] = {
+                    "value": float(m_place.group(1)),
+                    "measured_at": latest_at,
+                    "source_url": url,
+                }
+
+        if latest_val is not None:
+            result["_latest"] = {
+                "value": latest_val,
+                "measured_at": latest_at,
+                "source_url": url,
+            }
+    except Exception as e:
+        print(f"[WARN] cushion fetch failed: {e}")
+    return result
+
+
+def parse_jra_sp_baba_page(
+    html: str, url: str, fallback_place: str = "", cushion_map: dict | None = None
+) -> dict | None:
     soup = BeautifulSoup(html, "lxml")
     title = soup.title.get_text(" ", strip=True) if soup.title else ""
     place = fallback_place
@@ -320,11 +371,12 @@ def parse_jra_sp_baba_page(html: str, url: str, fallback_place: str = "") -> dic
             break
 
     cushion_value = None
-    cush_el = soup.select_one(".cushion_num")
-    if cush_el:
-        cand = _parse_float(cush_el.get_text(" ", strip=True))
-        if cand is not None and cand not in {12.0, 10.0, 8.0, 7.0}:
-            cushion_value = cand
+    cushion_measured_at = None
+    if cushion_map:
+        entry = cushion_map.get(place) or cushion_map.get("_latest")
+        if entry:
+            cushion_value = entry.get("value")
+            cushion_measured_at = entry.get("measured_at")
 
     measured_at = None
     m_dt = re.search(r"(\d{4}年\d{1,2}月\d{1,2}日[（(][^）)\n]{1,6}[）)])", joined)
@@ -341,6 +393,7 @@ def parse_jra_sp_baba_page(html: str, url: str, fallback_place: str = "") -> dic
         "kaisai": kaisai_str,
         "measured_at": measured_at,
         "cushion_value": cushion_value,
+        "cushion_measured_at": cushion_measured_at,
         "turf_condition": turf_cond,
         "dirt_condition": dirt_cond,
         "moisture": {
@@ -355,6 +408,7 @@ def parse_jra_sp_baba_page(html: str, url: str, fallback_place: str = "") -> dic
 
 def fetch_jra_sp_baba_list(session: requests.Session) -> list[dict]:
     base_url = "https://sp.jra.jp/keiba/baba/"
+    cushion_map = fetch_jra_cushion_data(session)
     items = []
     seen_places = set()
 
@@ -362,7 +416,9 @@ def fetch_jra_sp_baba_list(session: requests.Session) -> list[dict]:
         url = urljoin(base_url, filename)
         try:
             html = fetch_html(session, url, headers=JRA_SP_HEADERS)
-            parsed = parse_jra_sp_baba_page(html, url, fallback_place=fallback_place)
+            parsed = parse_jra_sp_baba_page(
+                html, url, fallback_place=fallback_place, cushion_map=cushion_map
+            )
             if parsed and parsed["place"] not in seen_places:
                 seen_places.add(parsed["place"])
                 items.append(parsed)
