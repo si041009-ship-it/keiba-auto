@@ -524,6 +524,45 @@ def _normalize_cond_token(raw: str) -> str:
     return mapping.get(s, s)
 
 
+COND_PATTERN = r"不良|稍重|良|稍|重|不"
+
+
+def _norm_surface_name(name: str) -> str:
+    return "ダ" if name in {"ダ", "ダート"} else name
+
+
+def parse_steeple_conditions(text: str) -> dict[str, str]:
+    """障害などで芝・ダートの馬場状態が2つ並ぶ書き方から {'芝': '良', 'ダ': '稍重'} を作る
+    対応する書き方:
+      ・「芝:良 ダート:稍」のようにラベル付き
+      ・「障3110m 芝 ダート / 良 稍」のようにコース名の並びと値の並びが別
+    """
+    if not text:
+        return {}
+    out: dict[str, str] = {}
+    for m in re.finditer(r"(芝|ダート|ダ)\s*[:：]\s*(" + COND_PATTERN + ")", text):
+        out[_norm_surface_name(m.group(1))] = _normalize_cond_token(m.group(2))
+    if out:
+        return out
+
+    segments = [x.strip() for x in re.split(r"[/／|｜]", text)]
+    order = ["芝", "ダ"]
+    for seg in segments:
+        if re.search(r"障\s*\d{3,4}m", seg):
+            found = re.findall(r"芝|ダート|ダ", seg)
+            if found:
+                order = [_norm_surface_name(x) for x in found]
+            break
+    for seg in segments:
+        seg = re.sub(r"^馬場\s*[:：]?\s*", "", seg)
+        if not seg or not re.fullmatch(r"(?:(?:" + COND_PATTERN + r")\s*)+", seg):
+            continue
+        toks = re.findall(COND_PATTERN, seg)
+        if len(toks) == len(order):
+            return {sf: _normalize_cond_token(t) for sf, t in zip(order, toks)}
+    return {}
+
+
 def _extract_weather_and_conditions(soup: BeautifulSoup, race_id: str) -> tuple[str, str, dict[str, str]]:
     data01_el = soup.select_one(".RaceData01")
     data01_text = " ".join(data01_el.get_text(" ", strip=True).split()) if data01_el else ""
@@ -569,6 +608,15 @@ def _extract_weather_and_conditions(soup: BeautifulSoup, race_id: str) -> tuple[
     surface = "ダ" if (track_m and track_m.group(1) in {"ダ", "ダート"}) else (track_m.group(1) if track_m else "")
     if surface and track_condition:
         surface_conds[surface] = track_condition
+
+    # 障害など「芝 ダート / 良 稍」のように2つ並ぶ場合、または見つからなかった場合
+    if surface == "障" or not track_condition:
+        sc = parse_steeple_conditions(data01_text)
+        if sc:
+            surface_conds.pop("障", None)   # 芝・ダートの値が取れたので「障」キーは不要
+            surface_conds.update(sc)
+            if not track_condition:
+                track_condition = sc.get("芝") or sc.get("ダ") or ""
 
     return weather, track_condition, surface_conds
 
@@ -640,11 +688,17 @@ def parse_result_only(session: requests.Session, race_id: str, race_date: str = 
 
         for tr in table.select("tr"):
             tds = tr.select("td")
-            if len(tds) < 8:
+            if len(tds) < 4:
                 continue
             rank_txt = tds[0].get_text(strip=True)
-            if not rank_txt or not (rank_txt.isdigit() or rank_txt in {"取", "除", "中", "降", "失"}):
+            is_digit = rank_txt.isdigit()
+            # 「中止」「取消」「除外」など2文字表記でも拾えるよう、先頭の1文字で判定する
+            if not rank_txt or not (is_digit or rank_txt[0] in "取除中降失"):
                 continue
+            if is_digit and len(tds) < 8:
+                continue
+            if not is_digit:
+                rank_txt = rank_txt[0]   # 「中止」→「中」
 
             horse_link = tr.select_one("a[href*='/horse/']")
             horse_id = ""
@@ -830,7 +884,7 @@ def kaisai_from_race_id(race_id: str) -> tuple[int | None, int | None, str]:
     return None, None, ""
 
 
-def enrich_result(race: dict, shutuba_map: dict[str, dict]) -> None:
+def enrich_result(race: dict, shutuba_map: dict[str, dict], baba_courses: list[dict] | None = None) -> None:
     """結果1レースに、race_id と出馬表から分かる情報を足す（何度実行しても同じ結果になる）"""
     rid = race.get("race_id", "")
     kai, day, label = kaisai_from_race_id(rid)
@@ -851,7 +905,9 @@ def enrich_result(race: dict, shutuba_map: dict[str, dict]) -> None:
         # 出馬表と照合できないときは None（「装具なし」の空文字と区別する）
         entry["gear"] = h.get("gear", "") if h else None
 
-    race["starters"] = len(ranking)
+    # 取消・除外は出走していないので頭数に含めない（競走中止は含める）
+    race["starters"] = sum(1 for e in ranking if str(e.get("rank", ""))[:1] not in {"取", "除"})
+    fill_track_condition(race, sh, baba_courses or [])
     non_starters = []
     if sh:
         in_result = {e.get("horse_id") for e in ranking}
@@ -870,6 +926,62 @@ def enrich_result(race: dict, shutuba_map: dict[str, dict]) -> None:
                 )
         race["entries"] = len(sh.get("horses", []))
     race["non_starters"] = non_starters
+
+
+def fill_track_condition(race: dict, sh: dict | None, baba_courses: list[dict]) -> None:
+    """結果ページから馬場状態が取れなかったレースを、出馬表→馬場情報の順で補う"""
+    is_steeple = race.get("surface") == "障"
+    need = (not race.get("track_condition")) or (is_steeple and len(race.get("surface_conditions") or {}) < 2)
+    if not need:
+        return
+
+    # 1) 同じレースの出馬表に書かれた馬場状態
+    if sh:
+        sc = parse_steeple_conditions(sh.get("condition", ""))
+        if sc:
+            race["surface_conditions"] = {**(race.get("surface_conditions") or {}), **sc}
+            if not race.get("track_condition"):
+                race["track_condition"] = sc.get("芝") or sc.get("ダ") or ""
+            race["condition_source"] = "shutuba"
+            return
+        # 通常レース（芝/ダ）で、出馬表の条件文に馬場状態が1つだけ書かれている場合
+        m = re.search(r"/\s*(" + COND_PATTERN + r")\s*/", " " + sh.get("condition", "") + " ")
+        if m and not is_steeple and not race.get("track_condition"):
+            race["track_condition"] = _normalize_cond_token(m.group(1))
+            if race.get("surface"):
+                race["surface_conditions"] = {race["surface"]: race["track_condition"]}
+            race["condition_source"] = "shutuba"
+            return
+
+    # 2) 同じ日・同じ場の馬場情報（baba.json）。日付が違うものは使わない
+    for c in baba_courses:
+        m = re.search(r"(\d{4})年(\d{1,2})月(\d{1,2})日", c.get("measured_at") or "")
+        if not m or c.get("place") != race.get("place"):
+            continue
+        ymd = f"{m.group(1)}{int(m.group(2)):02d}{int(m.group(3)):02d}"
+        if ymd != str(race.get("date", "")):
+            continue
+        turf, dirt = c.get("turf_condition") or "", c.get("dirt_condition") or ""
+        if is_steeple and (turf or dirt):
+            sc = {k: v for k, v in (("芝", turf), ("ダ", dirt)) if v}
+        elif race.get("surface") == "芝" and turf:
+            sc = {"芝": turf}
+        elif race.get("surface") == "ダ" and dirt:
+            sc = {"ダ": dirt}
+        else:
+            continue
+        race["surface_conditions"] = {**(race.get("surface_conditions") or {}), **sc}
+        if not race.get("track_condition"):
+            race["track_condition"] = sc.get("芝") or sc.get("ダ") or ""
+        race["condition_source"] = "baba"
+        return
+
+
+def load_baba_courses() -> list[dict]:
+    try:
+        return json.loads((DATA_DIR / "baba.json").read_text(encoding="utf-8")).get("courses", [])
+    except Exception:
+        return []
 
 
 def fill_baba_kaisai_day() -> bool:
@@ -1006,11 +1118,12 @@ def main() -> None:
             merge_save_races(DATA_DIR / "shutuba.json", shutuba_list, RETAIN_SHUTUBA_DAYS)
         if want_results and results_list:
             shutuba_map = load_existing_races(DATA_DIR / "shutuba.json")
+            baba_courses = load_baba_courses()
             merge_save_races(
                 DATA_DIR / "results.json",
                 results_list,
                 RETAIN_RESULTS_DAYS,
-                post=lambda r: enrich_result(r, shutuba_map),
+                post=lambda r: enrich_result(r, shutuba_map, baba_courses),
             )
 
         if want_shutuba:
