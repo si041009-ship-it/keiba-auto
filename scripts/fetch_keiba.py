@@ -1,6 +1,7 @@
 import datetime
 import json
 import os
+import random
 import re
 import sys
 import time
@@ -17,9 +18,12 @@ HEADERS = {
     "User-Agent": (
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
         "AppleWebKit/537.36 (KHTML, like Gecko) "
-        "Chrome/124.0.0.0 Safari/537.36"
+        "Chrome/131.0.0.0 Safari/537.36"
     ),
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8",
+    "Accept-Language": "ja,en-US;q=0.9,en;q=0.8",
     "Referer": "https://race.netkeiba.com/",
+    "Connection": "keep-alive",
 }
 
 JRA_SP_HEADERS = {
@@ -27,6 +31,8 @@ JRA_SP_HEADERS = {
         "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) "
         "AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1"
     ),
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    "Accept-Language": "ja-JP,ja;q=0.9",
     "Referer": "https://sp.jra.jp/keiba/baba/",
 }
 
@@ -34,8 +40,10 @@ JRA_PC_HEADERS = {
     "User-Agent": (
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
         "AppleWebKit/537.36 (KHTML, like Gecko) "
-        "Chrome/124.0.0.0 Safari/537.36"
+        "Chrome/131.0.0.0 Safari/537.36"
     ),
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    "Accept-Language": "ja-JP,ja;q=0.9",
     "Referer": "https://www.jra.go.jp/keiba/baba/",
 }
 
@@ -57,32 +65,72 @@ def now_jst_str() -> str:
     return datetime.datetime.now(JST).strftime("%Y-%m-%d %H:%M:%S JST")
 
 
+def polite_sleep(base: float = 1.0, jitter: float = 0.6) -> None:
+    time.sleep(max(0.1, base + random.uniform(0.0, jitter)))
+
+
 def fetch_html(
-    session: requests.Session, url: str, headers: dict | None = None, timeout: int = 20
+    session: requests.Session,
+    url: str,
+    headers: dict | None = None,
+    timeout: int = 20,
+    retries: int = 2,
 ) -> str:
-    resp = session.get(url, headers=headers or HEADERS, timeout=timeout)
-    resp.raise_for_status()
-    resp.encoding = resp.apparent_encoding or "utf-8"
-    return resp.text
+    req_headers = headers or HEADERS
+    last_err: Exception | None = None
+    for attempt in range(retries + 1):
+        try:
+            resp = session.get(url, headers=req_headers, timeout=timeout)
+            if resp.status_code in (403, 429, 500, 502, 503, 504):
+                last_err = requests.HTTPError(f"{resp.status_code} for {url}", response=resp)
+                if attempt < retries:
+                    time.sleep((2 ** attempt) + random.uniform(0.5, 1.5))
+                    continue
+                resp.raise_for_status()
+            resp.raise_for_status()
+            resp.encoding = resp.apparent_encoding or "utf-8"
+            return resp.text
+        except Exception as e:
+            last_err = e
+            if attempt < retries:
+                time.sleep((2 ** attempt) + random.uniform(0.5, 1.5))
+                continue
+            raise
+    raise last_err or RuntimeError(f"Failed to fetch {url}")
 
 
-def get_target_dates() -> list[str]:
+def get_target_dates(mode: str) -> list[str]:
     now = datetime.datetime.now(JST)
-    offsets = [-2, -1, 0, 1, 2, 3, 4, 5, 6, 7]
+    if mode == "results":
+        offsets = [-2, -1, 0]
+    else:
+        offsets = [-2, -1, 0, 1, 2, 3, 4, 5, 6, 7]
     return [(now + datetime.timedelta(days=d)).strftime("%Y%m%d") for d in offsets]
 
 
 def fetch_race_ids_for_date(session: requests.Session, ymd: str) -> list[str]:
-    url = f"https://race.netkeiba.com/top/race_list_sub.html?kaisai_date={ymd}"
-    html = fetch_html(session, url)
-    ids = re.findall(r"(?<!\d)(\d{12})(?!\d)", html)
-    seen = set()
-    result = []
-    for rid in ids:
-        if rid not in seen:
-            seen.add(rid)
-            result.append(rid)
-    return result
+    candidate_urls = [
+        f"https://race.netkeiba.com/top/race_list_sub.html?kaisai_date={ymd}",
+        f"https://race.sp.netkeiba.com/?pid=race_list&kaisai_date={ymd}",
+    ]
+    last_err: Exception | None = None
+    for url in candidate_urls:
+        try:
+            html = fetch_html(session, url, headers=HEADERS, retries=1)
+            ids = re.findall(r"(?<!\d)(\d{12})(?!\d)", html)
+            seen = set()
+            result = []
+            for rid in ids:
+                if rid not in seen:
+                    seen.add(rid)
+                    result.append(rid)
+            if result:
+                return result
+        except Exception as e:
+            last_err = e
+    if last_err:
+        raise last_err
+    return []
 
 
 def parse_kaisai_info(text: str) -> tuple[int | None, int | None, str]:
@@ -284,15 +332,16 @@ def _clean_measured_at(raw: str | None) -> str | None:
 
 
 def fetch_jra_cushion_data(session: requests.Session) -> dict[str, dict]:
-    """_data_cushion.html から最新クッション値と測定日時を取得"""
+    """ENABLE_CUSHION=1 のときだけ _data_cushion.html からクッション値を取得"""
+    if os.environ.get("ENABLE_CUSHION", "0").strip() != "1":
+        return {}
     url = "https://www.jra.go.jp/keiba/baba/_data_cushion.html"
     result: dict[str, dict] = {}
     try:
-        html = fetch_html(session, url, headers=JRA_PC_HEADERS, timeout=15)
+        html = fetch_html(session, url, headers=JRA_PC_HEADERS, timeout=15, retries=0)
         soup = BeautifulSoup(html, "lxml")
         text = " ".join(soup.get_text(" ", strip=True).split())
 
-        # 例: 12月19日（土曜）7時00分 9.6
         matches = re.findall(
             r"(\d{1,2}月\d{1,2}日[（(][^）)]+[）)]\s*\d{1,2}時\d{2}分)\s+(\d{1,2}\.\d)",
             text,
@@ -300,7 +349,6 @@ def fetch_jra_cushion_data(session: requests.Session) -> dict[str, dict]:
         latest_val = float(matches[0][1]) if matches else None
         latest_at = matches[0][0].strip() if matches else None
 
-        # 場名ごとの記載があれば優先
         for place in PLACE_MAP.values():
             m_place = re.search(
                 rf"{re.escape(place)}[^\d]{{0,30}}(\d{{1,2}}\.\d)",
@@ -415,14 +463,14 @@ def fetch_jra_sp_baba_list(session: requests.Session) -> list[dict]:
     for filename, fallback_place in BABA_COURSE_PAGES:
         url = urljoin(base_url, filename)
         try:
-            html = fetch_html(session, url, headers=JRA_SP_HEADERS)
+            html = fetch_html(session, url, headers=JRA_SP_HEADERS, retries=1)
             parsed = parse_jra_sp_baba_page(
                 html, url, fallback_place=fallback_place, cushion_map=cushion_map
             )
             if parsed and parsed["place"] not in seen_places:
                 seen_places.add(parsed["place"])
                 items.append(parsed)
-            time.sleep(0.25)
+            polite_sleep(0.8, 0.4)
         except Exception as e:
             print(f"[WARN] baba url {url}: {e}")
     return items
@@ -590,7 +638,7 @@ def main() -> None:
     if mode in {"shutuba", "odds", "results", "evening"}:
         race_entries: list[tuple[str, str]] = []
         seen = set()
-        for ymd in get_target_dates():
+        for ymd in get_target_dates(mode):
             try:
                 ids = fetch_race_ids_for_date(session, ymd)
                 print(f"[DATE] {ymd}: {len(ids)} race_ids")
@@ -598,7 +646,7 @@ def main() -> None:
                     if rid not in seen:
                         seen.add(rid)
                         race_entries.append((ymd, rid))
-                time.sleep(0.4)
+                polite_sleep(1.2, 0.8)
             except Exception as e:
                 print(f"[WARN] date {ymd}: {e}")
 
@@ -618,7 +666,7 @@ def main() -> None:
                     r = parse_result_only(session, rid, ymd)
                     if r:
                         results_list.append(r)
-                time.sleep(0.25)
+                polite_sleep(0.7, 0.5)
             except Exception as e:
                 print(f"[WARN] race {rid}: {e}")
 
