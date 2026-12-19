@@ -4,8 +4,8 @@
     {
       "place": "中山",
       "kaisai_num": 5,
-      "kaisai_day": null,
-      "kaisai": "5回",
+      "kaisai_day": 5,
+      "kaisai": "5回5日目",
       "measured_at": "2026年12月19日（土曜）",
       "cushion_value": 9.6,
       "cushion_measured_at": "2026/12/19 07:00",
@@ -17,13 +17,14 @@
         "dirt_goal": 10.6,
         "dirt_4corner": 12.5
       },
-      "source_url": "https://sp.jra.jp/keiba/baba/index.html"
+      "source_url": "https://sp.jra.jp/keiba/baba/index.html",
+      "kaisai_day_source": "shutuba（測定日以降で最初の開催日）"
     },
     {
       "place": "阪神",
       "kaisai_num": 5,
-      "kaisai_day": null,
-      "kaisai": "5回",
+      "kaisai_day": 5,
+      "kaisai": "5回5日目",
       "measured_at": "2026年12月19日（土曜）",
       "cushion_value": 9.0,
       "cushion_measured_at": "2026/12/19 07:30",
@@ -35,13 +36,14 @@
         "dirt_goal": 9.8,
         "dirt_4corner": 8.1
       },
-      "source_url": "https://sp.jra.jp/keiba/baba/index2.html"
+      "source_url": "https://sp.jra.jp/keiba/baba/index2.html",
+      "kaisai_day_source": "shutuba（測定日以降で最初の開催日）"
     },
     {
       "place": "中京",
       "kaisai_num": 4,
-      "kaisai_day": null,
-      "kaisai": "4回",
+      "kaisai_day": 5,
+      "kaisai": "4回5日目",
       "measured_at": "2026年12月19日（土曜）",
       "cushion_value": 9.8,
       "cushion_measured_at": "2026/12/19 06:30",
@@ -53,7 +55,8 @@
         "dirt_goal": 8.9,
         "dirt_4corner": 9.3
       },
-      "source_url": "https://sp.jra.jp/keiba/baba/index3.html"
+      "source_url": "https://sp.jra.jp/keiba/baba/index3.html",
+      "kaisai_day_source": "shutuba（測定日以降で最初の開催日）"
     }
   ]
 }
