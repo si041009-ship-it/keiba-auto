@@ -1185,6 +1185,31 @@ def fill_baba_kaisai_day() -> bool:
     return changed
 
 
+def carry_over_cushion(new_courses: list[dict], notes: list[str]) -> list[dict]:
+    """クッション値が今回取れなかった場では、同じ日に取れていた前回の値を引き継ぐ"""
+    try:
+        old_doc = json.loads((DATA_DIR / "baba.json").read_text(encoding="utf-8"))
+        old_by_place = {c.get("place"): c for c in old_doc.get("courses", [])}
+    except Exception:
+        old_by_place = {}
+
+    def ymd_of(text: str | None) -> str:
+        m = re.search(r"(\d{4})[年/](\d{1,2})[月/](\d{1,2})", text or "")
+        return f"{m.group(1)}{int(m.group(2)):02d}{int(m.group(3)):02d}" if m else ""
+
+    for c in new_courses:
+        if c.get("cushion_value") is not None:
+            continue
+        old = old_by_place.get(c.get("place"))
+        same_day = old and ymd_of(old.get("measured_at")) == ymd_of(c.get("measured_at"))
+        if old and old.get("cushion_value") is not None and same_day:
+            c["cushion_value"] = old["cushion_value"]
+            c["cushion_measured_at"] = old.get("cushion_measured_at")
+            c["cushion_carried_over"] = True
+            notes.append(f"baba: {c.get('place')} のクッション値は今回取れず、前回の値を引き継ぎました")
+    return new_courses
+
+
 def resolve_mode() -> str:
     manual = (os.environ.get("MANUAL_MODE") or "").strip().lower()
     if manual in {"shutuba", "baba", "odds", "results", "evening"}:
@@ -1212,10 +1237,12 @@ def main() -> None:
 
     if mode in {"baba", "evening"}:
         baba_list = fetch_jra_sp_baba_list(session)
+        baba_list = carry_over_cushion(baba_list, notes)
         if not save_or_fail(DATA_DIR / "baba.json", "courses", baba_list, strict=True):
             problems.append("baba: 馬場データが0件でした")
         else:
             counts["baba_courses"] = len(baba_list)
+            counts["cushion_missing"] = sum(1 for c in baba_list if c.get("cushion_value") is None)
             for c in baba_list:
                 if c.get("cushion_value") is None:
                     notes.append(f"baba: {c.get('place')} のクッション値が未取得")
