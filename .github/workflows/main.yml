@@ -1,3 +1,37 @@
+name: JRA Auto Data Collector
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: '実行モード (shutuba / baba / odds / results / evening)'
+        required: true
+        default: 'baba'
+
+  schedule:
+    - cron: '0 8 * * 5,6,0,1'
+    - cron: '30 23 * * 5,6,0'
+    - cron: '*/15 0-7 * * 6,0,1'
+
+permissions:
+  contents: write
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          pip install requests beautifulsoup4 lxml
+
       - name: Probe per-course cushion URLs
         run: |
           cat << 'EOF' > /tmp/probe_cushion_all.py
@@ -33,3 +67,15 @@
           open('data/cushion_all_probe.txt', 'w', encoding='utf-8').write('\n\n'.join(lines) + '\n')
           EOF
           python -u /tmp/probe_cushion_all.py
+
+      - name: Run collector script
+        env:
+          EVENT_SCHEDULE: ${{ github.event.schedule }}
+          MANUAL_MODE: ${{ github.event.inputs.mode }}
+        run: |
+          python -u scripts/fetch_keiba.py
+
+      - name: Commit and push updated JSONs
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub
