@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19 12:09:28 JST",
+  "updated_at": "2026-12-19 12:52:21 JST",
   "races": [
     {
       "race_id": "202606050501",
@@ -1110,7 +1110,7 @@
       "surface": "芝",
       "distance": 2000,
       "start_time": "12:25",
-      "condition": "12:25発走 / 芝2000m 右 A / 予報 良 / 直線：弱横風",
+      "condition": "12:25発走 / 芝2000m 右 A / 良 / 直線：弱向風",
       "waku_confirmed": true,
       "horses": [
         {
@@ -1642,7 +1642,7 @@
       "surface": "ダ",
       "distance": 1800,
       "start_time": "13:25",
-      "condition": "13:25発走 / ダ1800m 右 / 予報 重 / 直線：弱横風",
+      "condition": "13:25発走 / ダ1800m 右 / 予報 稍 / 直線：弱横風",
       "waku_confirmed": true,
       "horses": [
         {
@@ -1916,7 +1916,7 @@
       "surface": "ダ",
       "distance": 1200,
       "start_time": "13:55",
-      "condition": "13:55発走 / ダ1200m 右 / 予報 重 / 直線：弱横風",
+      "condition": "13:55発走 / ダ1200m 右 / 予報 稍 / 直線：弱横風",
       "waku_confirmed": true,
       "horses": [
         {
@@ -2336,7 +2336,7 @@
       "surface": "ダ",
       "distance": 2400,
       "start_time": "15:05",
-      "condition": "15:05発走 / ダ2400m 右 / 予報 重 / 直線：弱横風",
+      "condition": "15:05発走 / ダ2400m 右 / 予報 稍 / 直線：弱横風",
       "waku_confirmed": true,
       "horses": [
         {
@@ -2772,7 +2772,7 @@
       "surface": "ダ",
       "distance": 1200,
       "start_time": "16:20",
-      "condition": "16:20発走 / ダ1200m 右 / 予報 重 / 直線：弱横風",
+      "condition": "16:20発走 / ダ1200m 右 / 予報 稍 / 直線：弱横風",
       "waku_confirmed": true,
       "horses": [
         {
@@ -4094,7 +4094,7 @@
       "surface": "芝",
       "distance": 1600,
       "start_time": "12:15",
-      "condition": "12:15発走 / 芝1600m 右 外 A / 予報 良 / 直線：弱向風",
+      "condition": "12:15発走 / 芝1600m 右 外 A / 良 / 直線：弱横風",
       "waku_confirmed": true,
       "horses": [
         {
@@ -7046,7 +7046,7 @@
       "surface": "ダ",
       "distance": 1400,
       "start_time": "12:05",
-      "condition": "12:05発走 / ダ1400m 左 / 予報 稍 / 直線：弱横風",
+      "condition": "12:05発走 / ダ1400m 左 / 稍 / 直線：弱横風",
       "waku_confirmed": true,
       "horses": [
         {
@@ -7320,7 +7320,7 @@
       "surface": "芝",
       "distance": 2000,
       "start_time": "12:35",
-      "condition": "12:35発走 / 芝2000m 左 B / 予報 良 / 直線：弱横風",
+      "condition": "12:35発走 / 芝2000m 左 B / 良 / 直線：弱横風",
       "waku_confirmed": true,
       "horses": [
         {
