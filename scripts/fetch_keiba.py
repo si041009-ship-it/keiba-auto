@@ -231,6 +231,8 @@ def parse_shutuba_past(
         trainer_el = row.select_one(".Trainer a") or row.select_one("a[href*='/trainer/']")
         jockey = jockey_el.get_text(strip=True) if jockey_el else ""
         trainer = trainer_el.get_text(strip=True) if trainer_el else ""
+        jockey_id = extract_person_id(jockey_el.get("href", ""), "jockey") if jockey_el else ""
+        trainer_id = extract_person_id(trainer_el.get("href", ""), "trainer") if trainer_el else ""
 
         if not sex_age and not jockey and not trainer:
             continue
@@ -297,7 +299,9 @@ def parse_shutuba_past(
                 "sex_age": sex_age,
                 "weight": weight_text,
                 "jockey": jockey,
+                "jockey_id": jockey_id,
                 "trainer": trainer,
+                "trainer_id": trainer_id,
                 "interval": interval,
                 "gear": " ".join(gear_flags),
                 "sire": sire,
@@ -707,6 +711,11 @@ def parse_result_only(session: requests.Session, race_id: str, race_date: str = 
                 if hm:
                     horse_id = hm.group(1)
 
+            jk_link = tr.select_one("a[href*='/jockey/']")
+            tr_link = tr.select_one("a[href*='/trainer/']")
+            jockey_id = extract_person_id(jk_link.get("href", ""), "jockey") if jk_link else ""
+            trainer_id = extract_person_id(tr_link.get("href", ""), "trainer") if tr_link else ""
+
             umaban = find_col(tds, ["馬番"], 2)
             passing = find_col(tds, ["コーナー", "通過"], 12)
             if not passing or not re.search(r"\d", passing):
@@ -728,6 +737,7 @@ def parse_result_only(session: requests.Session, race_id: str, race_date: str = 
                     "sex_age": find_col(tds, ["性齢"], 4),
                     "weight": find_col(tds, ["斤量"], 5),
                     "jockey": find_col(tds, ["騎手"], 6),
+                    "jockey_id": jockey_id,
                     "time": find_col(tds, ["タイム"], 7),
                     "margin": find_col(tds, ["着差"], 8),
                     "popularity": find_col(tds, ["人気"], 9),
@@ -735,6 +745,7 @@ def parse_result_only(session: requests.Session, race_id: str, race_date: str = 
                     "last_3f": find_col(tds, ["上り", "上がり", "後3F"], 11),
                     "passing": passing,
                     "trainer": find_col(tds, ["厩舎", "調教師"], 13),
+                    "trainer_id": trainer_id,
                     "horse_weight": find_col(tds, ["馬体重"], 14),
                 }
             )
@@ -875,6 +886,149 @@ def result_should_be_ready(ymd: str) -> bool:
     return ymd == today and now.hour >= RESULT_READY_HOUR
 
 
+# ---- 騎手・調教師の名簿（ID → フルネーム） ----
+MASTER_MAX_FETCH = 30     # 1回の実行で新しく調べる人数の上限（アクセス集中を避ける）
+MASTER_MAX_FAILS = 3      # この回数失敗したIDは諦める
+REGION_PREFIX = re.compile(r"^(美浦|栗東|地方|海外)[・\s]*")
+
+
+def extract_person_id(href: str, kind: str) -> str:
+    """リンク（…/jockey/01167/ や …/trainer/result/recent/01088/）から末尾のIDを取り出す"""
+    path = (href or "").split("?")[0].split("#")[0].rstrip("/")
+    parts = path.split("/")
+    if kind not in parts:
+        return ""
+    last = parts[-1]
+    if last == kind or last.lower() in {"result", "recent", "profile"}:
+        return ""
+    return last if re.fullmatch(r"[0-9A-Za-z]{4,8}", last) else ""
+
+
+def split_trainer_region(short: str) -> tuple[str, str]:
+    """「美浦・手塚徳」「美浦 菊沢」→ ('美浦', '手塚徳') のように所属と名前に分ける"""
+    short = (short or "").strip()
+    m = REGION_PREFIX.match(short)
+    if not m:
+        return "", short
+    return m.group(1), short[m.end():].strip()
+
+
+def clean_person_name(text: str) -> str:
+    """ページの見出し・タイトルから名前だけを取り出す（例: '戸崎 圭太(トサキ ケイタ)｜騎手情報' → '戸崎圭太'）"""
+    t = (text or "").strip()
+    t = re.split(r"[(（｜|【\[]| - ", t)[0]
+    t = re.sub(r"[\s\u3000]+", "", t)
+    t = re.sub(r"(騎手|調教師|情報|データ|成績)+$", "", t)
+    return t
+
+
+def names_look_consistent(short: str, full: str) -> bool:
+    """短縮名とフルネームが矛盾していないか（先頭の1文字が同じ、または短縮名がフルネームに含まれる）"""
+    if not short or not full:
+        return False
+    return short[0] == full[0] or short in full
+
+
+def fetch_person_full_name(session: requests.Session, kind: str, pid: str) -> str:
+    url = f"https://db.netkeiba.com/{kind}/{pid}/"
+    html = fetch_html(session, url, retries=1)
+    soup = BeautifulSoup(html, "lxml")
+    name = ""
+    for sel in ("div.db_head_name h1", "div.Name h1", "h1"):
+        el = soup.select_one(sel)
+        if el:
+            name = clean_person_name(el.get_text(" ", strip=True))
+            if name:
+                break
+    if not name and soup.title:
+        name = clean_person_name(soup.title.get_text(" ", strip=True))
+    return name
+
+
+def load_master(kind: str) -> dict[str, dict]:
+    try:
+        doc = json.loads((DATA_DIR / f"{kind}s.json").read_text(encoding="utf-8"))
+        items = doc.get("items", {})
+        return items if isinstance(items, dict) else {}
+    except Exception:
+        return {}
+
+
+def save_master(kind: str, items: dict[str, dict]) -> None:
+    path = DATA_DIR / f"{kind}s.json"
+    if items == load_master(kind):
+        return
+    write_json_atomic(path, {"updated_at": now_jst_str(), "items": dict(sorted(items.items()))})
+    print(f"[SAVED] {path.name}: {len(items)} entries")
+
+
+def update_masters(session: requests.Session, races: list[dict], notes: list[str]) -> dict[str, dict]:
+    """今回取れたレースに出てくる騎手・調教師のうち、名簿に無い人のフルネームを調べて保存する"""
+    masters = {"jockey": load_master("jockey"), "trainer": load_master("trainer")}
+    wanted: dict[str, dict[str, str]] = {"jockey": {}, "trainer": {}}
+    for race in races:
+        for row in list(race.get("horses", [])) + list(race.get("ranking", [])):
+            for kind in ("jockey", "trainer"):
+                pid = row.get(f"{kind}_id") or ""
+                if pid:
+                    wanted[kind].setdefault(pid, row.get(kind) or "")
+
+    fetched = 0
+    pending = 0
+    consecutive_errors = 0   # 連続で失敗したらアクセス拒否の可能性があるので、その回は打ち切る
+    for kind in ("jockey", "trainer"):
+        items = masters[kind]
+        for pid, raw_short in wanted[kind].items():
+            region, short = split_trainer_region(raw_short) if kind == "trainer" else ("", raw_short.strip())
+            rec = items.get(pid)
+            if rec is None:
+                rec = {"short": short, "full": "", "fails": 0}
+                if kind == "trainer":
+                    rec["region"] = region
+                items[pid] = rec
+            else:
+                if short:
+                    rec["short"] = short
+                if kind == "trainer" and region:
+                    rec["region"] = region
+            if rec.get("full") or rec.get("fails", 0) >= MASTER_MAX_FAILS:
+                continue
+            if fetched >= MASTER_MAX_FETCH or consecutive_errors >= 3:
+                pending += 1
+                continue
+            fetched += 1
+            try:
+                full = fetch_person_full_name(session, kind, pid)
+                consecutive_errors = 0
+                if full:
+                    rec["full"] = full
+                    rec["name_check"] = names_look_consistent(rec.get("short", ""), full)
+                    rec["fails"] = 0
+                    if not rec["name_check"]:
+                        notes.append(f"名簿: {kind} {pid} 短縮名『{rec.get('short')}』とフルネーム『{full}』が一致しません")
+                else:
+                    rec["fails"] = rec.get("fails", 0) + 1
+                polite_sleep(1.0, 0.5)
+            except Exception as e:
+                consecutive_errors += 1
+                rec["fails"] = rec.get("fails", 0) + 1
+                notes.append(f"名簿: {kind} {pid} の取得に失敗: {e}")
+    for kind in ("jockey", "trainer"):
+        save_master(kind, masters[kind])
+    print(f"[MASTER] fetched={fetched} pending={pending}")
+    return masters
+
+
+def attach_names(item: dict, masters: dict[str, dict] | None) -> None:
+    """item（出馬表の馬／結果の1行）に jockey_full / trainer_full を付ける。不明なら None"""
+    if masters is None:
+        return
+    for kind in ("jockey", "trainer"):
+        pid = item.get(f"{kind}_id") or ""
+        rec = masters[kind].get(pid) if pid else None
+        item[f"{kind}_full"] = (rec or {}).get("full") or None
+
+
 def kaisai_from_race_id(race_id: str) -> tuple[int | None, int | None, str]:
     """race_id（年4桁+場2桁+開催回2桁+日目2桁+R2桁）から開催回・日目を取り出す"""
     if len(race_id) == 12 and race_id.isdigit():
@@ -884,7 +1038,12 @@ def kaisai_from_race_id(race_id: str) -> tuple[int | None, int | None, str]:
     return None, None, ""
 
 
-def enrich_result(race: dict, shutuba_map: dict[str, dict], baba_courses: list[dict] | None = None) -> None:
+def enrich_result(
+    race: dict,
+    shutuba_map: dict[str, dict],
+    baba_courses: list[dict] | None = None,
+    masters: dict[str, dict] | None = None,
+) -> None:
     """結果1レースに、race_id と出馬表から分かる情報を足す（何度実行しても同じ結果になる）"""
     rid = race.get("race_id", "")
     kai, day, label = kaisai_from_race_id(rid)
@@ -904,6 +1063,11 @@ def enrich_result(race: dict, shutuba_map: dict[str, dict], baba_courses: list[d
         h = horses_by_id.get(entry.get("horse_id", ""))
         # 出馬表と照合できないときは None（「装具なし」の空文字と区別する）
         entry["gear"] = h.get("gear", "") if h else None
+        if h:   # 結果ページから取れなかったIDは出馬表のものを使う
+            for k in ("jockey_id", "trainer_id"):
+                if not entry.get(k) and h.get(k):
+                    entry[k] = h[k]
+        attach_names(entry, masters)
 
     # 取消・除外は出走していないので頭数に含めない（競走中止は含める）
     race["starters"] = sum(1 for e in ranking if str(e.get("rank", ""))[:1] not in {"取", "除"})
@@ -1113,9 +1277,22 @@ def main() -> None:
                     results_empty.append((ymd, rid))
                 polite_sleep(0.7, 0.5)
 
+        # 騎手・調教師の名簿を更新（失敗しても収集全体は失敗扱いにしない）
+        try:
+            masters = update_masters(session, shutuba_list + results_list, notes)
+        except Exception as e:
+            print(f"[WARN] master update: {e}")
+            notes.append(f"名簿の更新に失敗: {e}")
+            masters = {"jockey": load_master("jockey"), "trainer": load_master("trainer")}
+
         # 取れた分だけ差し替え、取れなかった分は前回の内容を残して保存
         if want_shutuba and shutuba_list:
-            merge_save_races(DATA_DIR / "shutuba.json", shutuba_list, RETAIN_SHUTUBA_DAYS)
+            merge_save_races(
+                DATA_DIR / "shutuba.json",
+                shutuba_list,
+                RETAIN_SHUTUBA_DAYS,
+                post=lambda r: [attach_names(h, masters) for h in r.get("horses", [])],
+            )
         if want_results and results_list:
             shutuba_map = load_existing_races(DATA_DIR / "shutuba.json")
             baba_courses = load_baba_courses()
@@ -1123,7 +1300,7 @@ def main() -> None:
                 DATA_DIR / "results.json",
                 results_list,
                 RETAIN_RESULTS_DAYS,
-                post=lambda r: enrich_result(r, shutuba_map, baba_courses),
+                post=lambda r: enrich_result(r, shutuba_map, baba_courses, masters),
             )
 
         if want_shutuba:
