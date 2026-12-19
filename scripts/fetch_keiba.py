@@ -476,6 +476,30 @@ def fetch_jra_sp_baba_list(session: requests.Session) -> list[dict]:
     return items
 
 
+def _extract_corner_passing_map(soup: BeautifulSoup) -> dict[str, str]:
+    """結果ページ下部の Corner_Num テーブルから {馬番: '3-3-2-1'} を組み立てる"""
+    corner_orders: dict[str, list[str]] = {}
+    corner_table = soup.select_one("table.Corner_Num")
+    if not corner_table:
+        return {}
+    for tr in corner_table.select("tr"):
+        td = tr.select_one("td")
+        if not td:
+            continue
+        txt = td.get_text(" ", strip=True)
+        # 括弧や記号を区切り扱いにして馬番の出現順を取る
+        tokens = re.findall(r"\d+", txt)
+        if not tokens:
+            continue
+        seen_in_corner = set()
+        for rank_i, umaban in enumerate(tokens, start=1):
+            if umaban in seen_in_corner:
+                continue
+            seen_in_corner.add(umaban)
+            corner_orders.setdefault(umaban, []).append(str(rank_i))
+    return {uma: "-".join(ranks) for uma, ranks in corner_orders.items()}
+
+
 def parse_result_only(session: requests.Session, race_id: str, race_date: str = "") -> dict | None:
     url = f"https://race.netkeiba.com/race/result.html?race_id={race_id}"
     html = fetch_html(session, url)
@@ -486,19 +510,26 @@ def parse_result_only(session: requests.Session, race_id: str, race_date: str = 
 
     data01_el = soup.select_one(".RaceData01")
     data01_text = " ".join(data01_el.get_text(" ", strip=True).split()) if data01_el else ""
+    header_box = soup.select_one(".RaceList_Item02") or soup.select_one(".RaceHeader")
+    header_text = " ".join(header_box.get_text(" ", strip=True).split()) if header_box else data01_text
+    meta_text = f"{data01_text} {header_text}"
 
-    track_m = re.search(r"(芝|ダ|障)\s*(\d{3,4})m", data01_text)
+    track_m = re.search(r"(芝|ダ|障)\s*(\d{3,4})m", meta_text)
     surface = track_m.group(1) if track_m else ""
     distance = int(track_m.group(2)) if track_m else None
 
-    weather_m = re.search(r"天候\s*[:：]\s*([^\s/]+)", data01_text)
+    weather_m = re.search(r"天候\s*[:：]?\s*(晴|曇|小雨|雨|小雪|雪)", meta_text)
     weather = weather_m.group(1) if weather_m else ""
-    cond_m = re.search(r"(?:馬場|芝|ダート|ダ)\s*[:：]\s*(良|稍重|稍|重|不良|不)", data01_text)
+    cond_m = re.search(r"(?:馬場|芝|ダート|ダ)\s*[:：]\s*(良|稍重|稍|重|不良|不)", meta_text)
+    if not cond_m:
+        cond_m = re.search(r"馬場\s*(良|稍重|稍|重|不良|不)", meta_text)
     track_condition = cond_m.group(1) if cond_m else ""
 
     place_code = race_id[4:6]
     place = PLACE_MAP.get(place_code, "")
     race_no = int(race_id[10:12]) if race_id[10:12].isdigit() else None
+
+    corner_fallback_map = _extract_corner_passing_map(soup)
 
     ranking = []
     table = soup.select_one("table#All_Result_Table") or soup.select_one("table.race_table_01")
@@ -533,11 +564,23 @@ def parse_result_only(session: requests.Session, race_id: str, race_date: str = 
                 if hm:
                     horse_id = hm.group(1)
 
+            umaban = find_col(tds, ["馬番"], 2)
+            passing = find_col(tds, ["コーナー", "通過"], 12)
+            if not passing or not re.search(r"\d", passing):
+                # テーブル内に '1-1-1-1' 形式のセルがあれば拾う
+                for td in tds:
+                    cand = td.get_text(" ", strip=True)
+                    if re.fullmatch(r"\d{1,2}(?:-\d{1,2}){1,3}", cand):
+                        passing = cand
+                        break
+            if (not passing or not re.search(r"\d", passing)) and umaban in corner_fallback_map:
+                passing = corner_fallback_map[umaban]
+
             ranking.append(
                 {
                     "rank": rank_txt,
                     "waku": find_col(tds, ["枠"], 1),
-                    "umaban": find_col(tds, ["馬番"], 2),
+                    "umaban": umaban,
                     "horse_id": horse_id,
                     "horse_name": find_col(tds, ["馬名"], 3),
                     "sex_age": find_col(tds, ["性齢"], 4),
@@ -548,7 +591,7 @@ def parse_result_only(session: requests.Session, race_id: str, race_date: str = 
                     "popularity": find_col(tds, ["人気"], 9),
                     "odds": find_col(tds, ["オッズ", "単勝"], 10),
                     "last_3f": find_col(tds, ["上り", "上がり", "後3F"], 11),
-                    "passing": find_col(tds, ["コーナー", "通過"], 12),
+                    "passing": passing,
                     "trainer": find_col(tds, ["厩舎", "調教師"], 13),
                     "horse_weight": find_col(tds, ["馬体重"], 14),
                 }
