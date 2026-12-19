@@ -1,0 +1,1151 @@
+{
+  "updated_at": "2026-12-20 00:22:04 JST",
+  "items": {
+    "00423": {
+      "short": "上原博",
+      "full": "",
+      "fails": 0,
+      "region": "美浦"
+    },
+    "00427": {
+      "short": "森秀",
+      "full": "",
+      "fails": 0,
+      "region": "栗東"
+    },
+    "00431": {
+      "short": "谷",
+      "full": "",
+      "fails": 0,
+      "region": "栗東"
+    },
+    "01008": {
+      "short": "杉浦",
+      "full": "",
+      "fails": 0,
+      "region": "美浦"
+    },
+    "01018": {
+      "short": "宮",
+      "full": "",
+      "fails": 0,
+      "region": "栗東"
+    },
+    "01020": {
+      "short": "相沢",
+      "full": "",
+      "fails": 0,
+      "region": "美浦"
+    },
+    "01023": {
+      "short": "伊藤圭",
+      "full": "",
+      "fails": 0,
+      "region": "美浦"
+    },
+    "01024": {
+      "short": "萱野",
+      "full": "",
+      "fails": 0,
+      "region": "美浦"
+    },
+    "01026": {
+      "short": "鈴木伸",
+      "full": "",
+      "fails": 0,
+      "region": "美浦"
+    },
+    "01031": {
+      "short": "伊藤伸",
+      "full": "",
+      "fails": 0,
+      "region": "美浦"
+    },
+    "01032": {
+      "short": "大根田",
+      "full": "",
+      "fails": 0,
+      "region": "栗東"
+    },
+    "01035": {
+      "short": "佐藤吉",
+      "full": "",
+      "fails": 0,
+      "region": "美浦"
+    },
+    "01038": {
+      "short": "手塚久",
+      "full": "",
+      "fails": 0,
+      "region": "美浦"
+    },
+    "01039": {
+      "short": "中竹",
+      "full": "",
+      "fails": 0,
+      "region": "栗東"
+    },
+    "01042": {
+      "short": "安達",
+      "full": "",
+      "fails": 0,
+      "region": "栗東"
+    },
+    "01043": {
+      "short": "石栗",
+      "full": "",
+      "fails": 0,
+      "region": "美浦"
+    },
+    "01044": {
+      "short": "昆",
+      "full": "",
+      "fails": 0,
+      "region": "栗東"
+    },
+    "01047": {
+      "short": "勢司",
+      "full": "",
+      "fails": 0,
+      "region": "美浦"
+    },
+    "01048": {
+      "short": "畠山",
+      "full": "",
+      "fails": 0,
+      "region": "美浦"
+    },
+    "01051": {
+      "short": "岩戸",
+      "full": "",
+      "fails": 0,
+      "region": "美浦"
+    },
+    "01052": {
+      "short": "菊川",
+      "full": "",
+      "fails": 0,
+      "region": "美浦"
+    },
+    "01054": {
+      "short": "戸田",
+      "full": "",
+      "fails": 0,
+      "region": "美浦"
+    },
+    "01055": {
+      "short": "藤原",
+      "full": "",
+      "fails": 0,
+      "region": "栗東"
+    },
+    "01056": {
+      "short": "本間",
+      "full": "",
+      "fails": 0,
+      "region": "美浦"
+    },
+    "01058": {
+      "short": "大久保",
+      "full": "",
+      "fails": 0,
+      "region": "栗東"
+    },
+    "01059": {
+      "short": "加藤征",
+      "full": "",
+      "fails": 0,
+      "region": "美浦"
+    },
+    "01061": {
+      "short": "友道",
+      "full": "",
+      "fails": 0,
+      "region": "栗東"
+    },
+    "01062": {
+      "short": "藤岡健",
+      "full": "",
+      "fails": 0,
+      "region": "栗東"
+    },
+    "01063": {
+      "short": "的場",
+      "full": "",
+      "fails": 0,
+      "region": "美浦"
+    },
+    "01064": {
+      "short": "武藤",
+      "full": "",
+      "fails": 0,
+      "region": "美浦"
+    },
+    "01065": {
+      "short": "大橋",
+      "full": "",
+      "fails": 0,
+      "region": "栗東"
+    },
+    "01066": {
+      "short": "岡田",
+      "full": "",
+      "fails": 0,
+      "region": "栗東"
+    },
+    "01067": {
+      "short": "久保田",
+      "full": "",
+      "fails": 0,
+      "region": "美浦"
+    },
+    "01068": {
+      "short": "小島",
+      "full": "",
+      "fails": 0,
+      "region": "美浦"
+    },
+    "01069": {
+      "short": "中尾",
+      "full": "",
+      "fails": 0,
+      "region": "栗東"
+    },
+    "01070": {
+      "short": "堀",
+      "full": "",
+      "fails": 0,
+      "region": "美浦"
+    },
+    "01071": {
+      "short": "池江",
+      "full": "",
+      "fails": 0,
+      "region": "栗東"
+    },
+    "01073": {
+      "short": "宮本",
+      "full": "",
+      "fails": 0,
+      "region": "栗東"
+    },
+    "01074": {
+      "short": "奥平",
+      "full": "",
+      "fails": 0,
+      "region": "美浦"
+    },
+    "01075": {
+      "short": "矢作",
+      "full": "",
+      "fails": 0,
+      "region": "栗東"
+    },
+    "01076": {
+      "short": "小笠",
+      "full": "",
+      "fails": 0,
+      "region": "美浦"
+    },
+    "01077": {
+      "short": "加藤和",
+      "full": "",
+      "fails": 0,
+      "region": "美浦"
+    },
+    "01078": {
+      "short": "北出",
+      "full": "",
+      "fails": 0,
+      "region": "栗東"
+    },
+    "01079": {
+      "short": "古賀慎",
+      "full": "",
+      "fails": 0,
+      "region": "美浦"
+    },
+    "01080": {
+      "short": "清水英",
+      "full": "",
+      "fails": 0,
+      "region": "美浦"
+    },
+    "01081": {
+      "short": "中川",
+      "full": "",
+      "fails": 0,
+      "region": "美浦"
+    },
+    "01082": {
+      "short": "平田",
+      "full": "",
+      "fails": 0,
+      "region": "栗東"
+    },
+    "01084": {
+      "short": "梅田",
+      "full": "",
+      "fails": 0,
+      "region": "栗東"
+    },
+    "01085": {
+      "short": "小崎",
+      "full": "",
+      "fails": 0,
+      "region": "栗東"
+    },
+    "01086": {
+      "short": "斎藤誠",
+      "full": "",
+      "fails": 0,
+      "region": "美浦"
+    },
+    "01087": {
+      "short": "庄野",
+      "full": "",
+      "fails": 0,
+      "region": "栗東"
+    },
+    "01088": {
+      "short": "高木",
+      "full": "",
+      "fails": 0,
+      "region": "美浦"
+    },
+    "01089": {
+      "short": "武市",
+      "full": "",
+      "fails": 0,
+      "region": "美浦"
+    },
+    "01090": {
+      "short": "天間",
+      "full": "",
+      "fails": 0,
+      "region": "美浦"
+    },
+    "01091": {
+      "short": "羽月",
+      "full": "",
+      "fails": 0,
+      "region": "栗東"
+    },
+    "01092": {
+      "short": "松永幹",
+      "full": "",
+      "fails": 0,
+      "region": "栗東"
+    },
+    "01093": {
+      "short": "松永康",
+      "full": "",
+      "fails": 0,
+      "region": "美浦"
+    },
+    "01094": {
+      "short": "水野",
+      "full": "",
+      "fails": 0,
+      "region": "美浦"
+    },
+    "01095": {
+      "short": "荒川",
+      "full": "",
+      "fails": 0,
+      "region": "栗東"
+    },
+    "01096": {
+      "short": "粕谷",
+      "full": "",
+      "fails": 0,
+      "region": "美浦"
+    },
+    "01097": {
+      "short": "鹿戸",
+      "full": "",
+      "fails": 0,
+      "region": "美浦"
+    },
+    "01098": {
+      "short": "野中",
+      "full": "",
+      "fails": 0,
+      "region": "栗東"
+    },
+    "01099": {
+      "short": "本田",
+      "full": "",
+      "fails": 0,
+      "region": "栗東"
+    },
+    "01100": {
+      "short": "松山",
+      "full": "",
+      "fails": 0,
+      "region": "美浦"
+    },
+    "01101": {
+      "short": "吉田",
+      "full": "",
+      "fails": 0,
+      "region": "栗東"
+    },
+    "01102": {
+      "short": "大竹",
+      "full": "",
+      "fails": 0,
+      "region": "美浦"
+    },
+    "01103": {
+      "short": "尾関",
+      "full": "",
+      "fails": 0,
+      "region": "美浦"
+    },
+    "01104": {
+      "short": "笹田",
+      "full": "",
+      "fails": 0,
+      "region": "栗東"
+    },
+    "01105": {
+      "short": "須貝",
+      "full": "",
+      "fails": 0,
+      "region": "栗東"
+    },
+    "01106": {
+      "short": "牧",
+      "full": "",
+      "fails": 0,
+      "region": "美浦"
+    },
+    "01108": {
+      "short": "矢野",
+      "full": "",
+      "fails": 0,
+      "region": "美浦"
+    },
+    "01109": {
+      "short": "伊藤大",
+      "full": "",
+      "fails": 0,
+      "region": "美浦"
+    },
+    "01110": {
+      "short": "清水久",
+      "full": "",
+      "fails": 0,
+      "region": "栗東"
+    },
+    "01111": {
+      "short": "鈴木孝",
+      "full": "",
+      "fails": 0,
+      "region": "栗東"
+    },
+    "01112": {
+      "short": "田島",
+      "full": "",
+      "fails": 0,
+      "region": "美浦"
+    },
+    "01113": {
+      "short": "牧浦",
+      "full": "",
+      "fails": 0,
+      "region": "栗東"
+    },
+    "01114": {
+      "short": "和田郎",
+      "full": "",
+      "fails": 0,
+      "region": "美浦"
+    },
+    "01115": {
+      "short": "菊沢",
+      "full": "",
+      "fails": 0,
+      "region": "美浦"
+    },
+    "01116": {
+      "short": "新開",
+      "full": "",
+      "fails": 0,
+      "region": "美浦"
+    },
+    "01117": {
+      "short": "高野",
+      "full": "",
+      "fails": 0,
+      "region": "栗東"
+    },
+    "01118": {
+      "short": "高柳瑞",
+      "full": "",
+      "fails": 0,
+      "region": "美浦"
+    },
+    "01119": {
+      "short": "田中剛",
+      "full": "",
+      "fails": 0,
+      "region": "美浦"
+    },
+    "01120": {
+      "short": "千田",
+      "full": "",
+      "fails": 0,
+      "region": "栗東"
+    },
+    "01121": {
+      "short": "角田",
+      "full": "",
+      "fails": 0,
+      "region": "栗東"
+    },
+    "01123": {
+      "short": "牧田",
+      "full": "",
+      "fails": 0,
+      "region": "栗東"
+    },
+    "01124": {
+      "short": "大和田",
+      "full": "",
+      "fails": 0,
+      "region": "美浦"
+    },
+    "01125": {
+      "short": "小野",
+      "full": "",
+      "fails": 0,
+      "region": "美浦"
+    },
+    "01126": {
+      "short": "木村",
+      "full": "",
+      "fails": 0,
+      "region": "美浦"
+    },
+    "01127": {
+      "short": "栗田",
+      "full": "",
+      "fails": 0,
+      "region": "美浦"
+    },
+    "01128": {
+      "short": "今野",
+      "full": "",
+      "fails": 0,
+      "region": "栗東"
+    },
+    "01129": {
+      "short": "高橋忠",
+      "full": "",
+      "fails": 0,
+      "region": "栗東"
+    },
+    "01130": {
+      "short": "吉村",
+      "full": "",
+      "fails": 0,
+      "region": "栗東"
+    },
+    "01131": {
+      "short": "蛯名利",
+      "full": "",
+      "fails": 0,
+      "region": "美浦"
+    },
+    "01132": {
+      "short": "金成",
+      "full": "",
+      "fails": 0,
+      "region": "美浦"
+    },
+    "01133": {
+      "short": "黒岩",
+      "full": "",
+      "fails": 0,
+      "region": "美浦"
+    },
+    "01134": {
+      "short": "高橋文",
+      "full": "",
+      "fails": 0,
+      "region": "美浦"
+    },
+    "01135": {
+      "short": "高橋康",
+      "full": "",
+      "fails": 0,
+      "region": "栗東"
+    },
+    "01136": {
+      "short": "高橋亮",
+      "full": "",
+      "fails": 0,
+      "region": "栗東"
+    },
+    "01137": {
+      "short": "中内田",
+      "full": "",
+      "fails": 0,
+      "region": "栗東"
+    },
+    "01138": {
+      "short": "浜田",
+      "full": "",
+      "fails": 0,
+      "region": "栗東"
+    },
+    "01139": {
+      "short": "飯田",
+      "full": "",
+      "fails": 0,
+      "region": "栗東"
+    },
+    "01140": {
+      "short": "石橋",
+      "full": "",
+      "fails": 0,
+      "region": "栗東"
+    },
+    "01141": {
+      "short": "尾形",
+      "full": "",
+      "fails": 0,
+      "region": "美浦"
+    },
+    "01142": {
+      "short": "森田",
+      "full": "",
+      "fails": 0,
+      "region": "栗東"
+    },
+    "01143": {
+      "short": "和田雄",
+      "full": "",
+      "fails": 0,
+      "region": "美浦"
+    },
+    "01144": {
+      "short": "池添",
+      "full": "",
+      "fails": 0,
+      "region": "栗東"
+    },
+    "01145": {
+      "short": "奥村武",
+      "full": "",
+      "fails": 0,
+      "region": "美浦"
+    },
+    "01146": {
+      "short": "奥村豊",
+      "full": "",
+      "fails": 0,
+      "region": "栗東"
+    },
+    "01147": {
+      "short": "武井",
+      "full": "",
+      "fails": 0,
+      "region": "美浦"
+    },
+    "01148": {
+      "short": "西村",
+      "full": "",
+      "fails": 0,
+      "region": "栗東"
+    },
+    "01149": {
+      "short": "松下",
+      "full": "",
+      "fails": 0,
+      "region": "栗東"
+    },
+    "01150": {
+      "short": "池上",
+      "full": "",
+      "fails": 0,
+      "region": "美浦"
+    },
+    "01151": {
+      "short": "斉藤崇",
+      "full": "",
+      "fails": 0,
+      "region": "栗東"
+    },
+    "01152": {
+      "short": "竹内",
+      "full": "",
+      "fails": 0,
+      "region": "美浦"
+    },
+    "01153": {
+      "short": "中舘",
+      "full": "",
+      "fails": 0,
+      "region": "美浦"
+    },
+    "01154": {
+      "short": "橋口",
+      "full": "",
+      "fails": 0,
+      "region": "栗東"
+    },
+    "01155": {
+      "short": "渡辺",
+      "full": "",
+      "fails": 0,
+      "region": "栗東"
+    },
+    "01156": {
+      "short": "青木",
+      "full": "",
+      "fails": 0,
+      "region": "美浦"
+    },
+    "01157": {
+      "short": "杉山晴",
+      "full": "",
+      "fails": 0,
+      "region": "栗東"
+    },
+    "01158": {
+      "short": "寺島",
+      "full": "",
+      "fails": 0,
+      "region": "栗東"
+    },
+    "01159": {
+      "short": "高柳大",
+      "full": "",
+      "fails": 0,
+      "region": "栗東"
+    },
+    "01160": {
+      "short": "武幸",
+      "full": "",
+      "fails": 0,
+      "region": "栗東"
+    },
+    "01161": {
+      "short": "武英",
+      "full": "",
+      "fails": 0,
+      "region": "栗東"
+    },
+    "01162": {
+      "short": "田中博",
+      "full": "",
+      "fails": 0,
+      "region": "美浦"
+    },
+    "01163": {
+      "short": "林",
+      "full": "",
+      "fails": 0,
+      "region": "美浦"
+    },
+    "01164": {
+      "short": "安田",
+      "full": "",
+      "fails": 0,
+      "region": "栗東"
+    },
+    "01165": {
+      "short": "和田勇",
+      "full": "",
+      "fails": 0,
+      "region": "美浦"
+    },
+    "01166": {
+      "short": "石坂",
+      "full": "",
+      "fails": 0,
+      "region": "栗東"
+    },
+    "01167": {
+      "short": "稲垣",
+      "full": "",
+      "fails": 0,
+      "region": "美浦"
+    },
+    "01168": {
+      "short": "上村",
+      "full": "",
+      "fails": 0,
+      "region": "栗東"
+    },
+    "01169": {
+      "short": "加藤士",
+      "full": "",
+      "fails": 0,
+      "region": "美浦"
+    },
+    "01170": {
+      "short": "坂口",
+      "full": "",
+      "fails": 0,
+      "region": "栗東"
+    },
+    "01171": {
+      "short": "小手川",
+      "full": "",
+      "fails": 0,
+      "region": "美浦"
+    },
+    "01172": {
+      "short": "新谷",
+      "full": "",
+      "fails": 0,
+      "region": "栗東"
+    },
+    "01173": {
+      "short": "長谷川",
+      "full": "",
+      "fails": 0,
+      "region": "栗東"
+    },
+    "01174": {
+      "short": "深山",
+      "full": "",
+      "fails": 0,
+      "region": "美浦"
+    },
+    "01175": {
+      "short": "宮田",
+      "full": "",
+      "fails": 0,
+      "region": "美浦"
+    },
+    "01176": {
+      "short": "吉岡",
+      "full": "",
+      "fails": 0,
+      "region": "栗東"
+    },
+    "01177": {
+      "short": "伊坂",
+      "full": "",
+      "fails": 0,
+      "region": "美浦"
+    },
+    "01178": {
+      "short": "杉山佳",
+      "full": "",
+      "fails": 0,
+      "region": "栗東"
+    },
+    "01179": {
+      "short": "鈴木慎",
+      "full": "",
+      "fails": 0,
+      "region": "美浦"
+    },
+    "01180": {
+      "short": "田中克",
+      "full": "",
+      "fails": 0,
+      "region": "栗東"
+    },
+    "01181": {
+      "short": "茶木",
+      "full": "",
+      "fails": 0,
+      "region": "栗東"
+    },
+    "01182": {
+      "short": "辻",
+      "full": "",
+      "fails": 0,
+      "region": "美浦"
+    },
+    "01183": {
+      "short": "辻野",
+      "full": "",
+      "fails": 0,
+      "region": "栗東"
+    },
+    "01184": {
+      "short": "四位",
+      "full": "",
+      "fails": 0,
+      "region": "栗東"
+    },
+    "01185": {
+      "short": "小林",
+      "full": "",
+      "fails": 0,
+      "region": "栗東"
+    },
+    "01186": {
+      "short": "中村",
+      "full": "",
+      "fails": 0,
+      "region": "栗東"
+    },
+    "01187": {
+      "short": "西田",
+      "full": "",
+      "fails": 0,
+      "region": "美浦"
+    },
+    "01188": {
+      "short": "畑端",
+      "full": "",
+      "fails": 0,
+      "region": "栗東"
+    },
+    "01189": {
+      "short": "堀内",
+      "full": "",
+      "fails": 0,
+      "region": "美浦"
+    },
+    "01190": {
+      "short": "村田",
+      "full": "",
+      "fails": 0,
+      "region": "美浦"
+    },
+    "01191": {
+      "short": "蛯名正",
+      "full": "",
+      "fails": 0,
+      "region": "美浦"
+    },
+    "01192": {
+      "short": "上原佑",
+      "full": "",
+      "fails": 0,
+      "region": "美浦"
+    },
+    "01193": {
+      "short": "緒方",
+      "full": "",
+      "fails": 0,
+      "region": "栗東"
+    },
+    "01194": {
+      "short": "小栗",
+      "full": "",
+      "fails": 0,
+      "region": "栗東"
+    },
+    "01195": {
+      "short": "嘉藤",
+      "full": "",
+      "fails": 0,
+      "region": "美浦"
+    },
+    "01196": {
+      "short": "西園翔",
+      "full": "",
+      "fails": 0,
+      "region": "栗東"
+    },
+    "01197": {
+      "short": "小椋",
+      "full": "",
+      "fails": 0,
+      "region": "栗東"
+    },
+    "01198": {
+      "short": "河嶋",
+      "full": "",
+      "fails": 0,
+      "region": "栗東"
+    },
+    "01199": {
+      "short": "千葉",
+      "full": "",
+      "fails": 0,
+      "region": "美浦"
+    },
+    "01200": {
+      "short": "藤野",
+      "full": "",
+      "fails": 0,
+      "region": "栗東"
+    },
+    "01201": {
+      "short": "森一",
+      "full": "",
+      "fails": 0,
+      "region": "美浦"
+    },
+    "01202": {
+      "short": "矢嶋",
+      "full": "",
+      "fails": 0,
+      "region": "美浦"
+    },
+    "01203": {
+      "short": "福永",
+      "full": "",
+      "fails": 0,
+      "region": "栗東"
+    },
+    "01204": {
+      "short": "浅利",
+      "full": "",
+      "fails": 0,
+      "region": "美浦"
+    },
+    "01205": {
+      "short": "佐藤悠",
+      "full": "",
+      "fails": 0,
+      "region": "栗東"
+    },
+    "01206": {
+      "short": "高橋一",
+      "full": "",
+      "fails": 0,
+      "region": "栗東"
+    },
+    "01207": {
+      "short": "田中勝",
+      "full": "",
+      "fails": 0,
+      "region": "美浦"
+    },
+    "01208": {
+      "short": "柄崎",
+      "full": "",
+      "fails": 0,
+      "region": "美浦"
+    },
+    "01209": {
+      "short": "東田",
+      "full": "",
+      "fails": 0,
+      "region": "栗東"
+    },
+    "01210": {
+      "short": "前川",
+      "full": "",
+      "fails": 0,
+      "region": "栗東"
+    },
+    "01211": {
+      "short": "宮地",
+      "full": "",
+      "fails": 0,
+      "region": "栗東"
+    },
+    "01212": {
+      "short": "秋山",
+      "full": "",
+      "fails": 0,
+      "region": "栗東"
+    },
+    "01213": {
+      "short": "秋本",
+      "full": "",
+      "fails": 0,
+      "region": "美浦"
+    },
+    "01214": {
+      "short": "井上",
+      "full": "",
+      "fails": 0,
+      "region": "栗東"
+    },
+    "01215": {
+      "short": "加藤公",
+      "full": "",
+      "fails": 0,
+      "region": "栗東"
+    },
+    "01216": {
+      "short": "柴田",
+      "full": "",
+      "fails": 0,
+      "region": "栗東"
+    },
+    "01217": {
+      "short": "手塚徳",
+      "full": "",
+      "fails": 0,
+      "region": "美浦"
+    },
+    "01218": {
+      "short": "橋田",
+      "full": "",
+      "fails": 0,
+      "region": "栗東"
+    },
+    "01219": {
+      "short": "平岩",
+      "full": "",
+      "fails": 0,
+      "region": "美浦"
+    },
+    "01220": {
+      "short": "松尾",
+      "full": "",
+      "fails": 0,
+      "region": "美浦"
+    },
+    "01221": {
+      "short": "室井",
+      "full": "",
+      "fails": 0,
+      "region": "美浦"
+    },
+    "01222": {
+      "short": "古賀大",
+      "full": "",
+      "fails": 0,
+      "region": "美浦"
+    },
+    "01223": {
+      "short": "三樹",
+      "full": "",
+      "fails": 0,
+      "region": "美浦"
+    },
+    "05106": {
+      "short": "真島元",
+      "full": "",
+      "fails": 0,
+      "region": "地方"
+    },
+    "05368": {
+      "short": "桜井今",
+      "full": "",
+      "fails": 0,
+      "region": "地方"
+    },
+    "05646": {
+      "short": "川島一",
+      "full": "",
+      "fails": 0,
+      "region": "地方"
+    },
+    "05701": {
+      "short": "グラファー",
+      "full": "",
+      "fails": 0,
+      "region": "海外"
+    },
+    "05781": {
+      "short": "井樋一",
+      "full": "",
+      "fails": 0,
+      "region": "地方"
+    },
+    "05794": {
+      "short": "沖田明",
+      "full": "",
+      "fails": 0,
+      "region": "地方"
+    }
+  }
+}

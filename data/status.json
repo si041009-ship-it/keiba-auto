@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-20 00:05:40 JST",
-  "mode": "results",
+  "updated_at": "2026-12-20 00:22:04 JST",
+  "mode": "shutuba",
   "ok": true,
   "counts": {
-    "race_ids_found": 72,
-    "results_fetched": 36
+    "race_ids_found": 74,
+    "shutuba_fetched": 74
   },
   "problems": [],
   "notes": []

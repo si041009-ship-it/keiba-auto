@@ -1,0 +1,690 @@
+{
+  "updated_at": "2026-12-20 00:22:04 JST",
+  "items": {
+    "00422": {
+      "short": "内田博",
+      "full": "",
+      "fails": 0
+    },
+    "00660": {
+      "short": "横山典",
+      "full": "横山典弘",
+      "fails": 0,
+      "name_check": true
+    },
+    "00666": {
+      "short": "武豊",
+      "full": "武豊",
+      "fails": 0,
+      "name_check": true
+    },
+    "00689": {
+      "short": "江田照",
+      "full": "江田照男",
+      "fails": 0,
+      "name_check": true
+    },
+    "00726": {
+      "short": "岩部",
+      "full": "",
+      "fails": 0
+    },
+    "00732": {
+      "short": "幸",
+      "full": "",
+      "fails": 0
+    },
+    "00733": {
+      "short": "吉田豊",
+      "full": "",
+      "fails": 0
+    },
+    "01009": {
+      "short": "柴田大",
+      "full": "柴田大知",
+      "fails": 0,
+      "name_check": true
+    },
+    "01015": {
+      "short": "古川吉",
+      "full": "",
+      "fails": 0
+    },
+    "01023": {
+      "short": "江田勇",
+      "full": "",
+      "fails": 0
+    },
+    "01032": {
+      "short": "池添",
+      "full": "",
+      "fails": 0
+    },
+    "01034": {
+      "short": "酒井",
+      "full": "",
+      "fails": 0
+    },
+    "01037": {
+      "short": "太宰",
+      "full": "",
+      "fails": 0
+    },
+    "01046": {
+      "short": "高田",
+      "full": "",
+      "fails": 0
+    },
+    "01052": {
+      "short": "金子",
+      "full": "",
+      "fails": 0
+    },
+    "01063": {
+      "short": "小坂",
+      "full": "",
+      "fails": 0
+    },
+    "01066": {
+      "short": "難波",
+      "full": "",
+      "fails": 0
+    },
+    "01069": {
+      "short": "五十嵐",
+      "full": "",
+      "fails": 0
+    },
+    "01072": {
+      "short": "黒岩",
+      "full": "",
+      "fails": 0
+    },
+    "01077": {
+      "short": "石橋脩",
+      "full": "",
+      "fails": 0
+    },
+    "01085": {
+      "short": "松岡",
+      "full": "",
+      "fails": 0
+    },
+    "01087": {
+      "short": "上野",
+      "full": "",
+      "fails": 0
+    },
+    "01088": {
+      "short": "川田",
+      "full": "",
+      "fails": 0
+    },
+    "01091": {
+      "short": "丹内",
+      "full": "丹内祐次",
+      "fails": 0,
+      "name_check": true
+    },
+    "01092": {
+      "short": "津村",
+      "full": "津村明秀",
+      "fails": 0,
+      "name_check": true
+    },
+    "01095": {
+      "short": "吉田隼",
+      "full": "",
+      "fails": 0
+    },
+    "01096": {
+      "short": "大野",
+      "full": "大野拓弥",
+      "fails": 0,
+      "name_check": true
+    },
+    "01099": {
+      "short": "鮫島良",
+      "full": "",
+      "fails": 0
+    },
+    "01101": {
+      "short": "中村",
+      "full": "",
+      "fails": 0
+    },
+    "01102": {
+      "short": "北村友",
+      "full": "",
+      "fails": 0
+    },
+    "01105": {
+      "short": "田村",
+      "full": "",
+      "fails": 0
+    },
+    "01108": {
+      "short": "的場",
+      "full": "的場勇人",
+      "fails": 0,
+      "name_check": true
+    },
+    "01109": {
+      "short": "黛",
+      "full": "",
+      "fails": 0
+    },
+    "01112": {
+      "short": "荻野琢",
+      "full": "",
+      "fails": 0
+    },
+    "01115": {
+      "short": "浜中",
+      "full": "",
+      "fails": 0
+    },
+    "01117": {
+      "short": "丸田",
+      "full": "",
+      "fails": 0
+    },
+    "01119": {
+      "short": "伊藤",
+      "full": "",
+      "fails": 0
+    },
+    "01120": {
+      "short": "大江圭",
+      "full": "",
+      "fails": 0
+    },
+    "01122": {
+      "short": "三浦",
+      "full": "三浦皇成",
+      "fails": 0,
+      "name_check": true
+    },
+    "01123": {
+      "short": "小野寺",
+      "full": "",
+      "fails": 0
+    },
+    "01124": {
+      "short": "国分恭",
+      "full": "",
+      "fails": 0
+    },
+    "01125": {
+      "short": "国分優",
+      "full": "",
+      "fails": 0
+    },
+    "01126": {
+      "short": "松山",
+      "full": "",
+      "fails": 0
+    },
+    "01127": {
+      "short": "丸山",
+      "full": "",
+      "fails": 0
+    },
+    "01128": {
+      "short": "川須",
+      "full": "",
+      "fails": 0
+    },
+    "01130": {
+      "short": "高倉",
+      "full": "",
+      "fails": 0
+    },
+    "01134": {
+      "short": "嶋田",
+      "full": "",
+      "fails": 0
+    },
+    "01135": {
+      "short": "杉原",
+      "full": "杉原誠人",
+      "fails": 0,
+      "name_check": true
+    },
+    "01138": {
+      "short": "藤懸",
+      "full": "",
+      "fails": 0
+    },
+    "01140": {
+      "short": "横山和",
+      "full": "横山和生",
+      "fails": 0,
+      "name_check": true
+    },
+    "01142": {
+      "short": "長岡",
+      "full": "",
+      "fails": 0
+    },
+    "01143": {
+      "short": "原田和",
+      "full": "",
+      "fails": 0
+    },
+    "01144": {
+      "short": "菱田",
+      "full": "",
+      "fails": 0
+    },
+    "01147": {
+      "short": "城戸",
+      "full": "",
+      "fails": 0
+    },
+    "01149": {
+      "short": "伴",
+      "full": "",
+      "fails": 0
+    },
+    "01150": {
+      "short": "石川",
+      "full": "石川裕紀人",
+      "fails": 0,
+      "name_check": true
+    },
+    "01151": {
+      "short": "井上",
+      "full": "",
+      "fails": 0
+    },
+    "01152": {
+      "short": "小崎",
+      "full": "",
+      "fails": 0
+    },
+    "01153": {
+      "short": "木幡初",
+      "full": "",
+      "fails": 0
+    },
+    "01154": {
+      "short": "松若",
+      "full": "",
+      "fails": 0
+    },
+    "01156": {
+      "short": "加藤",
+      "full": "",
+      "fails": 0
+    },
+    "01157": {
+      "short": "鮫島駿",
+      "full": "",
+      "fails": 0
+    },
+    "01158": {
+      "short": "野中",
+      "full": "野中悠太郎",
+      "fails": 0,
+      "name_check": true
+    },
+    "01160": {
+      "short": "荻野極",
+      "full": "",
+      "fails": 0
+    },
+    "01161": {
+      "short": "菊沢",
+      "full": "",
+      "fails": 0
+    },
+    "01162": {
+      "short": "木幡巧",
+      "full": "木幡巧也",
+      "fails": 0,
+      "name_check": true
+    },
+    "01163": {
+      "short": "坂井",
+      "full": "",
+      "fails": 0
+    },
+    "01166": {
+      "short": "川又",
+      "full": "",
+      "fails": 0
+    },
+    "01167": {
+      "short": "木幡育",
+      "full": "木幡育也",
+      "fails": 0,
+      "name_check": true
+    },
+    "01168": {
+      "short": "富田",
+      "full": "",
+      "fails": 0
+    },
+    "01169": {
+      "short": "武藤",
+      "full": "武藤雅",
+      "fails": 0,
+      "name_check": true
+    },
+    "01170": {
+      "short": "横山武",
+      "full": "横山武史",
+      "fails": 0,
+      "name_check": true
+    },
+    "01171": {
+      "short": "西村淳",
+      "full": "西村淳也",
+      "fails": 0,
+      "name_check": true
+    },
+    "01174": {
+      "short": "岩田望",
+      "full": "",
+      "fails": 0
+    },
+    "01176": {
+      "short": "亀田",
+      "full": "",
+      "fails": 0
+    },
+    "01178": {
+      "short": "斎藤",
+      "full": "",
+      "fails": 0
+    },
+    "01179": {
+      "short": "菅原明",
+      "full": "菅原明良",
+      "fails": 0,
+      "name_check": true
+    },
+    "01181": {
+      "short": "秋山稔",
+      "full": "",
+      "fails": 0
+    },
+    "01182": {
+      "short": "泉谷",
+      "full": "",
+      "fails": 0
+    },
+    "01183": {
+      "short": "小林脩",
+      "full": "小林脩斗",
+      "fails": 0,
+      "name_check": true
+    },
+    "01184": {
+      "short": "原",
+      "full": "原優介",
+      "fails": 0,
+      "name_check": true
+    },
+    "01185": {
+      "short": "小沢",
+      "full": "",
+      "fails": 0
+    },
+    "01186": {
+      "short": "角田和",
+      "full": "",
+      "fails": 0
+    },
+    "01187": {
+      "short": "永島",
+      "full": "",
+      "fails": 0
+    },
+    "01188": {
+      "short": "永野猛",
+      "full": "永野猛蔵",
+      "fails": 0,
+      "name_check": true
+    },
+    "01190": {
+      "short": "古川奈",
+      "full": "",
+      "fails": 0
+    },
+    "01191": {
+      "short": "松本",
+      "full": "",
+      "fails": 0
+    },
+    "01192": {
+      "short": "横山琉",
+      "full": "",
+      "fails": 0
+    },
+    "01193": {
+      "short": "今村",
+      "full": "",
+      "fails": 0
+    },
+    "01194": {
+      "short": "大久保",
+      "full": "",
+      "fails": 0
+    },
+    "01195": {
+      "short": "川端",
+      "full": "",
+      "fails": 0
+    },
+    "01196": {
+      "short": "小牧加",
+      "full": "",
+      "fails": 0
+    },
+    "01197": {
+      "short": "佐々木",
+      "full": "佐々木大輔",
+      "fails": 0,
+      "name_check": true
+    },
+    "01200": {
+      "short": "西塚",
+      "full": "",
+      "fails": 0
+    },
+    "01201": {
+      "short": "水沼",
+      "full": "",
+      "fails": 0
+    },
+    "01203": {
+      "short": "石田",
+      "full": "",
+      "fails": 0
+    },
+    "01204": {
+      "short": "河原田",
+      "full": "",
+      "fails": 0
+    },
+    "01206": {
+      "short": "小林美",
+      "full": "小林美駒",
+      "fails": 0,
+      "name_check": true
+    },
+    "01207": {
+      "short": "佐藤",
+      "full": "佐藤翔馬",
+      "fails": 0,
+      "name_check": true
+    },
+    "01208": {
+      "short": "田口",
+      "full": "田口貫太",
+      "fails": 0,
+      "name_check": true
+    },
+    "01209": {
+      "short": "石神道",
+      "full": "",
+      "fails": 0
+    },
+    "01211": {
+      "short": "坂口",
+      "full": "",
+      "fails": 0
+    },
+    "01212": {
+      "short": "柴田裕",
+      "full": "",
+      "fails": 0
+    },
+    "01213": {
+      "short": "高杉",
+      "full": "",
+      "fails": 0
+    },
+    "01214": {
+      "short": "長浜",
+      "full": "",
+      "fails": 0
+    },
+    "01216": {
+      "short": "吉村",
+      "full": "",
+      "fails": 0
+    },
+    "01218": {
+      "short": "遠藤",
+      "full": "",
+      "fails": 0
+    },
+    "01219": {
+      "short": "谷原",
+      "full": "谷原柚希",
+      "fails": 0,
+      "name_check": true
+    },
+    "01220": {
+      "short": "田山",
+      "full": "",
+      "fails": 0
+    },
+    "01222": {
+      "short": "森田",
+      "full": "",
+      "fails": 0
+    },
+    "01223": {
+      "short": "和田陽",
+      "full": "",
+      "fails": 0
+    },
+    "05203": {
+      "short": "岩田康",
+      "full": "",
+      "fails": 0
+    },
+    "05212": {
+      "short": "Ｍデム",
+      "full": "",
+      "fails": 0
+    },
+    "05271": {
+      "short": "スミヨ",
+      "full": "",
+      "fails": 0
+    },
+    "05299": {
+      "short": "吉原寛",
+      "full": "",
+      "fails": 0
+    },
+    "05339": {
+      "short": "ルメー",
+      "full": "Ｃ．ルメール",
+      "fails": 0,
+      "name_check": true
+    },
+    "05380": {
+      "short": "矢野貴",
+      "full": "",
+      "fails": 0
+    },
+    "05386": {
+      "short": "戸崎圭",
+      "full": "戸崎圭太",
+      "fails": 0,
+      "name_check": true
+    },
+    "05473": {
+      "short": "Ｃデム",
+      "full": "",
+      "fails": 0
+    },
+    "05602": {
+      "short": "細川智",
+      "full": "",
+      "fails": 0
+    },
+    "05626": {
+      "short": "マーカ",
+      "full": "",
+      "fails": 0
+    },
+    "05638": {
+      "short": "塚本征",
+      "full": "",
+      "fails": 0
+    },
+    "05670": {
+      "short": "新庄海",
+      "full": "",
+      "fails": 0
+    },
+    "05678": {
+      "short": "プーシ",
+      "full": "Ａ．プーシャン",
+      "fails": 0,
+      "name_check": true
+    },
+    "05684": {
+      "short": "松本一",
+      "full": "",
+      "fails": 0
+    },
+    "05686": {
+      "short": "藤田駕",
+      "full": "",
+      "fails": 0
+    },
+    "05692": {
+      "short": "長谷蓮",
+      "full": "",
+      "fails": 0
+    },
+    "05699": {
+      "short": "中山遥",
+      "full": "",
+      "fails": 0
+    },
+    "05700": {
+      "short": "高橋優",
+      "full": "",
+      "fails": 0
+    },
+    "05701": {
+      "short": "加藤雄",
+      "full": "",
+      "fails": 0
+    },
+    "05702": {
+      "short": "近藤翔",
+      "full": "",
+      "fails": 0
+    }
+  }
+}
