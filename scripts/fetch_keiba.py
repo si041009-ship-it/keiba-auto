@@ -794,7 +794,7 @@ def load_existing_races(path: Path) -> dict[str, dict]:
         return {}
 
 
-def merge_save_races(path: Path, new_items: list[dict], retain_days: int) -> int:
+def merge_save_races(path: Path, new_items: list[dict], retain_days: int, post=None) -> int:
     """今回取れたレースだけを差し替え、取れなかったレースは前回の内容を残して保存する"""
     existing = load_existing_races(path)
     stamp = now_jst_str()
@@ -804,6 +804,9 @@ def merge_save_races(path: Path, new_items: list[dict], retain_days: int) -> int
     cutoff = (datetime.datetime.now(JST) - datetime.timedelta(days=retain_days)).strftime("%Y%m%d")
     merged = [r for r in existing.values() if str(r.get("date", "")) >= cutoff]
     merged.sort(key=lambda r: (str(r.get("date", "")), str(r.get("race_id", ""))))
+    if post:
+        for r in merged:
+            post(r)
     write_json_atomic(path, {"updated_at": now_jst_str(), "races": merged})
     print(f"[SAVED] {path.name}: {len(merged)} races total ({len(new_items)} updated now)")
     return len(merged)
@@ -816,6 +819,94 @@ def result_should_be_ready(ymd: str) -> bool:
     if ymd < today:
         return True
     return ymd == today and now.hour >= RESULT_READY_HOUR
+
+
+def kaisai_from_race_id(race_id: str) -> tuple[int | None, int | None, str]:
+    """race_id（年4桁+場2桁+開催回2桁+日目2桁+R2桁）から開催回・日目を取り出す"""
+    if len(race_id) == 12 and race_id.isdigit():
+        kai = int(race_id[6:8])
+        day = int(race_id[8:10])
+        return kai, day, f"{kai}回{day}日目"
+    return None, None, ""
+
+
+def enrich_result(race: dict, shutuba_map: dict[str, dict]) -> None:
+    """結果1レースに、race_id と出馬表から分かる情報を足す（何度実行しても同じ結果になる）"""
+    rid = race.get("race_id", "")
+    kai, day, label = kaisai_from_race_id(rid)
+    race["kaisai_num"] = kai
+    race["kaisai_day"] = day
+    race["kaisai"] = label
+
+    sh = shutuba_map.get(rid)
+    race["shutuba_matched"] = bool(sh)
+    horses_by_id = {}
+    if sh:
+        race["race_class"] = sh.get("race_class", "")
+        horses_by_id = {h["horse_id"]: h for h in sh.get("horses", []) if h.get("horse_id")}
+
+    ranking = race.get("ranking", [])
+    for entry in ranking:
+        h = horses_by_id.get(entry.get("horse_id", ""))
+        # 出馬表と照合できないときは None（「装具なし」の空文字と区別する）
+        entry["gear"] = h.get("gear", "") if h else None
+
+    race["starters"] = len(ranking)
+    non_starters = []
+    if sh:
+        in_result = {e.get("horse_id") for e in ranking}
+        for h in sh.get("horses", []):
+            if h.get("horse_id") and h["horse_id"] not in in_result:
+                non_starters.append(
+                    {
+                        "waku": h.get("waku", ""),
+                        "umaban": h.get("umaban", ""),
+                        "horse_id": h.get("horse_id", ""),
+                        "horse_name": h.get("horse_name", ""),
+                        "jockey": h.get("jockey", ""),
+                        # 出馬表で取消の印があれば「取消」、印が無いのに結果に居なければ「要確認」
+                        "status": "取消" if h.get("scratched") else "要確認",
+                    }
+                )
+        race["entries"] = len(sh.get("horses", []))
+    race["non_starters"] = non_starters
+
+
+def fill_baba_kaisai_day() -> bool:
+    """baba.json の kaisai_day（日目）が空なら、出馬表から補う"""
+    path = DATA_DIR / "baba.json"
+    try:
+        doc = json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        return False
+    shutuba = list(load_existing_races(DATA_DIR / "shutuba.json").values())
+    today = datetime.datetime.now(JST).strftime("%Y%m%d")
+    changed = False
+    for c in doc.get("courses", []):
+        if c.get("kaisai_day") is not None:
+            continue
+        m = re.search(r"(\d{4})年(\d{1,2})月(\d{1,2})日", c.get("measured_at") or "")
+        base = f"{m.group(1)}{int(m.group(2)):02d}{int(m.group(3)):02d}" if m else today
+        kai = c.get("kaisai_num")
+        cands = [
+            r for r in shutuba
+            if r.get("place") == c.get("place")
+            and r.get("kaisai_day")
+            and (kai is None or r.get("kaisai_num") == kai)
+            and str(r.get("date", "")) >= base
+        ]
+        if not cands:
+            continue
+        first = min(cands, key=lambda r: (str(r["date"]), str(r["race_id"])))
+        c["kaisai_day"] = first["kaisai_day"]
+        if kai is not None:
+            c["kaisai"] = f"{kai}回{first['kaisai_day']}日目"
+        c["kaisai_day_source"] = "shutuba（測定日以降で最初の開催日）"
+        changed = True
+    if changed:
+        write_json_atomic(path, doc)   # updated_at は元のまま
+        print("[SAVED] baba.json: kaisai_day を出馬表から補完しました")
+    return changed
 
 
 def resolve_mode() -> str:
@@ -914,7 +1005,13 @@ def main() -> None:
         if want_shutuba and shutuba_list:
             merge_save_races(DATA_DIR / "shutuba.json", shutuba_list, RETAIN_SHUTUBA_DAYS)
         if want_results and results_list:
-            merge_save_races(DATA_DIR / "results.json", results_list, RETAIN_RESULTS_DAYS)
+            shutuba_map = load_existing_races(DATA_DIR / "shutuba.json")
+            merge_save_races(
+                DATA_DIR / "results.json",
+                results_list,
+                RETAIN_RESULTS_DAYS,
+                post=lambda r: enrich_result(r, shutuba_map),
+            )
 
         if want_shutuba:
             counts["shutuba_fetched"] = len(shutuba_list)
@@ -929,6 +1026,11 @@ def main() -> None:
                 problems.append(f"結果の取得エラー {len(results_failed)}件: {results_failed[:5]}")
             if missing:
                 problems.append(f"結果が未取得のレース {len(missing)}件: {missing[:5]}")
+
+    try:
+        fill_baba_kaisai_day()
+    except Exception as e:
+        notes.append(f"baba の日目補完に失敗: {e}")
 
     # 実行結果の記録（空振り・一部欠けの検知用）
     status = {
