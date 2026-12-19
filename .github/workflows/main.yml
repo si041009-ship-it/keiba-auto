@@ -4,21 +4,33 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: '実行モード (shutuba / baba / odds / results / evening)'
+        description: '実行モード (shutuba / baba / results / evening)'
         required: true
         default: 'results'
 
+  # 時刻はすべて UTC（日本時間 = UTC + 9時間）
   schedule:
-    - cron: '0 8 * * 5,6,0,1'
-    - cron: '30 23 * * 5,6,0'
-    - cron: '*/15 0-7 * * 6,0,1'
+    # 土日月 08:37 JST  馬場（クッション値・含水率）
+    - cron: '37 23 * * 5,6,0'
+    # 土日月 09:17〜16:17 JST  出馬表（1時間ごと）
+    - cron: '17 0-7 * * 6,0,1'
+    # 金土日月 17:07 JST  夕方の一括取得（馬場＋出馬表＋結果）
+    - cron: '7 8 * * 5,6,0,1'
+    # 土日月 20:07 JST  結果の取りこぼし再取得
+    - cron: '7 11 * * 6,0,1'
 
 permissions:
   contents: write
 
+# 同時に2つ動かさない（git push の衝突防止）
+concurrency:
+  group: keiba-collector
+  cancel-in-progress: false
+
 jobs:
   collect:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -32,17 +44,77 @@ jobs:
         run: |
           pip install requests beautifulsoup4 lxml
 
+      - name: Decide mode
+        env:
+          INPUT_MODE: ${{ github.event.inputs.mode }}
+          EVENT_SCHEDULE: ${{ github.event.schedule }}
+        run: |
+          if [ -n "$INPUT_MODE" ]; then
+            MODE="$INPUT_MODE"
+          else
+            case "$EVENT_SCHEDULE" in
+              "37 23 * * 5,6,0")   MODE="baba" ;;
+              "17 0-7 * * 6,0,1")  MODE="shutuba" ;;
+              "7 8 * * 5,6,0,1")   MODE="evening" ;;
+              "7 11 * * 6,0,1")    MODE="results" ;;
+              *)
+                echo "::error::未知のスケジュールです: '$EVENT_SCHEDULE' (cron を変えたらこの表も直してください)"
+                exit 1
+                ;;
+            esac
+          fi
+          echo "mode = $MODE"
+          echo "MODE=$MODE" >> "$GITHUB_ENV"
+
       - name: Run collector script
         env:
-          EVENT_SCHEDULE: ${{ github.event.schedule }}
-          MANUAL_MODE: ${{ github.event.inputs.mode }}
+          MANUAL_MODE: ${{ env.MODE }}
           ENABLE_CUSHION: '1'
         run: |
           python -u scripts/fetch_keiba.py
 
-      - name: Commit and push updated JSONs
+      - name: Commit and push (only if content changed)
         run: |
+          # updated_at だけが違うファイルは「変更なし」とみなして元に戻す
+          python - <<'PY'
+          import json, subprocess
+          files = subprocess.run(
+              ["git", "diff", "--name-only", "--", "data"],
+              capture_output=True, text=True, check=True,
+          ).stdout.split()
+          for f in files:
+              if not f.endswith(".json"):
+                  continue
+              old = subprocess.run(["git", "show", f"HEAD:{f}"], capture_output=True, text=True)
+              if old.returncode != 0:
+                  continue
+              try:
+                  a = json.loads(old.stdout)
+                  b = json.load(open(f, encoding="utf-8"))
+              except Exception:
+                  continue
+              if isinstance(a, dict) and isinstance(b, dict):
+                  a.pop("updated_at", None)
+                  b.pop("updated_at", None)
+              if a == b:
+                  subprocess.run(["git", "checkout", "--", f], check=True)
+                  print("unchanged (only updated_at):", f)
+          PY
+
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
           git add data/*.json
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Update keiba data [skip ci]" && git pull --rebase --autostash && git push)
+
+          if git diff --staged --quiet; then
+            echo "変更なし。コミットしません。"
+            exit 0
+          fi
+
+          git commit -m "Update keiba data (${MODE}) [skip ci]"
+          for i in 1 2 3; do
+            git pull --rebase --autostash && git push && exit 0
+            echo "push 失敗 ($i/3)。少し待って再試行します"
+            sleep $((i * 10))
+          done
+          echo "::error::push に3回失敗しました"
+          exit 1
