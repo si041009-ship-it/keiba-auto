@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19 14:16:17 JST",
+  "updated_at": "2026-12-19 14:54:14 JST",
   "races": [
     {
       "race_id": "202606050501",
@@ -2190,7 +2190,7 @@
       "surface": "芝",
       "distance": 1600,
       "start_time": "14:31",
-      "condition": "14:31発走 / 芝1600m 右 外 A / 予報 良 / 直線：弱横風",
+      "condition": "14:31発走 / 芝1600m 右 外 A / 良 / 直線：弱向風",
       "waku_confirmed": true,
       "horses": [
         {
@@ -5030,7 +5030,7 @@
       "surface": "ダ",
       "distance": 1800,
       "start_time": "14:20",
-      "condition": "14:20発走 / ダ1800m 右 / 予報 稍 / 直線：弱向風",
+      "condition": "14:20発走 / ダ1800m 右 / 稍 / 直線：弱横風",
       "waku_confirmed": true,
       "horses": [
         {
@@ -12649,8 +12649,8 @@
           "umaban": "11",
           "horse_name": "ジャスコヒラリアス",
           "sex_age": "牡2",
-          "weight": "",
-          "jockey": "未定",
+          "weight": "56.0",
+          "jockey": "Ｃ．",
           "trainer": "栗東・高橋康",
           "interval": "中6週",
           "gear": "",
@@ -13181,8 +13181,8 @@
           "umaban": "8",
           "horse_name": "ジュンヴァグネル",
           "sex_age": "牡2",
-          "weight": "",
-          "jockey": "未定",
+          "weight": "56.0",
+          "jockey": "松山",
           "trainer": "栗東・浜田",
           "interval": "中1週",
           "gear": "",
@@ -13343,8 +13343,8 @@
           "umaban": "7",
           "horse_name": "ラロックガジャック",
           "sex_age": "牝2",
-          "weight": "",
-          "jockey": "未定",
+          "weight": "55.0",
+          "jockey": "幸英",
           "trainer": "栗東・庄野",
           "interval": "",
           "gear": "",
