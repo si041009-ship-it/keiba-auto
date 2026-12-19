@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20 00:05:40 JST",
+  "updated_at": "2026-12-20 00:11:53 JST",
   "races": [
     {
       "race_id": "202606050501",
@@ -406,7 +406,7 @@
           }
         ]
       },
-      "fetched_at": "2026-12-20 00:05:40 JST",
+      "fetched_at": "2026-12-20 00:11:53 JST",
       "kaisai_num": 5,
       "kaisai_day": 5,
       "kaisai": "5回5日目",
@@ -824,7 +824,7 @@
           }
         ]
       },
-      "fetched_at": "2026-12-20 00:05:40 JST",
+      "fetched_at": "2026-12-20 00:11:53 JST",
       "kaisai_num": 5,
       "kaisai_day": 5,
       "kaisai": "5回5日目",
@@ -1143,6 +1143,25 @@
           "trainer": "美浦 佐藤吉",
           "horse_weight": "490 (-6)",
           "gear": ""
+        },
+        {
+          "rank": "取",
+          "waku": "8",
+          "umaban": "15",
+          "horse_id": "2024105763",
+          "horse_name": "コンフィアル",
+          "sex_age": "牡2",
+          "weight": "56.0",
+          "jockey": "横山武",
+          "time": "",
+          "margin": "",
+          "popularity": "",
+          "odds": "",
+          "last_3f": "",
+          "passing": "16-16-16-16",
+          "trainer": "美浦 嘉藤",
+          "horse_weight": "",
+          "gear": ""
         }
       ],
       "payouts": {
@@ -1223,7 +1242,7 @@
           }
         ]
       },
-      "fetched_at": "2026-12-20 00:05:40 JST",
+      "fetched_at": "2026-12-20 00:11:53 JST",
       "kaisai_num": 5,
       "kaisai_day": 5,
       "kaisai": "5回5日目",
@@ -1231,16 +1250,7 @@
       "race_class": "サラ系２歳 未勝利 (混)[指] 馬齢",
       "starters": 15,
       "entries": 16,
-      "non_starters": [
-        {
-          "waku": "8",
-          "umaban": "15",
-          "horse_id": "2024105763",
-          "horse_name": "コンフィアル",
-          "jockey": "横山武",
-          "status": "取消"
-        }
-      ]
+      "non_starters": []
     },
     {
       "race_id": "202606050504",
@@ -1650,7 +1660,7 @@
           }
         ]
       },
-      "fetched_at": "2026-12-20 00:05:40 JST",
+      "fetched_at": "2026-12-20 00:11:53 JST",
       "kaisai_num": 5,
       "kaisai_day": 5,
       "kaisai": "5回5日目",
@@ -2050,7 +2060,7 @@
           }
         ]
       },
-      "fetched_at": "2026-12-20 00:05:40 JST",
+      "fetched_at": "2026-12-20 00:11:53 JST",
       "kaisai_num": 5,
       "kaisai_day": 5,
       "kaisai": "5回5日目",
@@ -2468,7 +2478,7 @@
           }
         ]
       },
-      "fetched_at": "2026-12-20 00:05:40 JST",
+      "fetched_at": "2026-12-20 00:11:53 JST",
       "kaisai_num": 5,
       "kaisai_day": 5,
       "kaisai": "5回5日目",
@@ -2886,7 +2896,7 @@
           }
         ]
       },
-      "fetched_at": "2026-12-20 00:05:40 JST",
+      "fetched_at": "2026-12-20 00:11:53 JST",
       "kaisai_num": 5,
       "kaisai_day": 5,
       "kaisai": "5回5日目",
@@ -3301,7 +3311,7 @@
           }
         ]
       },
-      "fetched_at": "2026-12-20 00:05:40 JST",
+      "fetched_at": "2026-12-20 00:11:53 JST",
       "kaisai_num": 5,
       "kaisai_day": 5,
       "kaisai": "5回5日目",
@@ -3559,7 +3569,7 @@
           }
         ]
       },
-      "fetched_at": "2026-12-20 00:05:40 JST",
+      "fetched_at": "2026-12-20 00:11:53 JST",
       "kaisai_num": 5,
       "kaisai_day": 5,
       "kaisai": "5回5日目",
@@ -3847,7 +3857,7 @@
           }
         ]
       },
-      "fetched_at": "2026-12-20 00:05:40 JST",
+      "fetched_at": "2026-12-20 00:11:53 JST",
       "kaisai_num": 5,
       "kaisai_day": 5,
       "kaisai": "5回5日目",
@@ -4264,7 +4274,7 @@
           }
         ]
       },
-      "fetched_at": "2026-12-20 00:05:40 JST",
+      "fetched_at": "2026-12-20 00:11:53 JST",
       "kaisai_num": 5,
       "kaisai_day": 5,
       "kaisai": "5回5日目",
@@ -4679,7 +4689,7 @@
           }
         ]
       },
-      "fetched_at": "2026-12-20 00:05:40 JST",
+      "fetched_at": "2026-12-20 00:11:53 JST",
       "kaisai_num": 5,
       "kaisai_day": 5,
       "kaisai": "5回5日目",
@@ -5095,7 +5105,7 @@
           }
         ]
       },
-      "fetched_at": "2026-12-20 00:05:40 JST",
+      "fetched_at": "2026-12-20 00:11:53 JST",
       "kaisai_num": 4,
       "kaisai_day": 5,
       "kaisai": "4回5日目",
@@ -5513,7 +5523,7 @@
           }
         ]
       },
-      "fetched_at": "2026-12-20 00:05:40 JST",
+      "fetched_at": "2026-12-20 00:11:53 JST",
       "kaisai_num": 4,
       "kaisai_day": 5,
       "kaisai": "4回5日目",
@@ -5928,7 +5938,7 @@
           }
         ]
       },
-      "fetched_at": "2026-12-20 00:05:40 JST",
+      "fetched_at": "2026-12-20 00:11:53 JST",
       "kaisai_num": 4,
       "kaisai_day": 5,
       "kaisai": "4回5日目",
@@ -6345,7 +6355,7 @@
           }
         ]
       },
-      "fetched_at": "2026-12-20 00:05:40 JST",
+      "fetched_at": "2026-12-20 00:11:53 JST",
       "kaisai_num": 4,
       "kaisai_day": 5,
       "kaisai": "4回5日目",
@@ -6662,6 +6672,25 @@
           "trainer": "栗東 荒川",
           "horse_weight": "438 (0)",
           "gear": ""
+        },
+        {
+          "rank": "取",
+          "waku": "6",
+          "umaban": "12",
+          "horse_id": "2024101101",
+          "horse_name": "ジャンブルビー",
+          "sex_age": "牡2",
+          "weight": "55.0",
+          "jockey": "☆長浜",
+          "time": "",
+          "margin": "",
+          "popularity": "",
+          "odds": "",
+          "last_3f": "",
+          "passing": "16-16",
+          "trainer": "美浦 矢嶋",
+          "horse_weight": "",
+          "gear": ""
         }
       ],
       "payouts": {
@@ -6742,7 +6771,7 @@
           }
         ]
       },
-      "fetched_at": "2026-12-20 00:05:40 JST",
+      "fetched_at": "2026-12-20 00:11:53 JST",
       "kaisai_num": 4,
       "kaisai_day": 5,
       "kaisai": "4回5日目",
@@ -6750,16 +6779,7 @@
       "race_class": "サラ系２歳 新馬 (混)[指] 馬齢",
       "starters": 15,
       "entries": 16,
-      "non_starters": [
-        {
-          "waku": "6",
-          "umaban": "12",
-          "horse_id": "2024101101",
-          "horse_name": "ジャンブルビー",
-          "jockey": "長浜",
-          "status": "取消"
-        }
-      ]
+      "non_starters": []
     },
     {
       "race_id": "202607040506",
@@ -7208,7 +7228,7 @@
           }
         ]
       },
-      "fetched_at": "2026-12-20 00:05:40 JST",
+      "fetched_at": "2026-12-20 00:11:53 JST",
       "kaisai_num": 4,
       "kaisai_day": 5,
       "kaisai": "4回5日目",
@@ -7626,7 +7646,7 @@
           }
         ]
       },
-      "fetched_at": "2026-12-20 00:05:40 JST",
+      "fetched_at": "2026-12-20 00:11:53 JST",
       "kaisai_num": 4,
       "kaisai_day": 5,
       "kaisai": "4回5日目",
@@ -8045,7 +8065,7 @@
           }
         ]
       },
-      "fetched_at": "2026-12-20 00:05:40 JST",
+      "fetched_at": "2026-12-20 00:11:53 JST",
       "kaisai_num": 4,
       "kaisai_day": 5,
       "kaisai": "4回5日目",
@@ -8365,7 +8385,7 @@
           }
         ]
       },
-      "fetched_at": "2026-12-20 00:05:40 JST",
+      "fetched_at": "2026-12-20 00:11:53 JST",
       "kaisai_num": 4,
       "kaisai_day": 5,
       "kaisai": "4回5日目",
@@ -8781,7 +8801,7 @@
           }
         ]
       },
-      "fetched_at": "2026-12-20 00:05:40 JST",
+      "fetched_at": "2026-12-20 00:11:53 JST",
       "kaisai_num": 4,
       "kaisai_day": 5,
       "kaisai": "4回5日目",
@@ -9123,7 +9143,7 @@
           }
         ]
       },
-      "fetched_at": "2026-12-20 00:05:40 JST",
+      "fetched_at": "2026-12-20 00:11:53 JST",
       "kaisai_num": 4,
       "kaisai_day": 5,
       "kaisai": "4回5日目",
@@ -9577,7 +9597,7 @@
           }
         ]
       },
-      "fetched_at": "2026-12-20 00:05:40 JST",
+      "fetched_at": "2026-12-20 00:11:53 JST",
       "kaisai_num": 4,
       "kaisai_day": 5,
       "kaisai": "4回5日目",
@@ -9993,7 +10013,7 @@
           }
         ]
       },
-      "fetched_at": "2026-12-20 00:05:40 JST",
+      "fetched_at": "2026-12-20 00:11:53 JST",
       "kaisai_num": 5,
       "kaisai_day": 5,
       "kaisai": "5回5日目",
@@ -10408,7 +10428,7 @@
           }
         ]
       },
-      "fetched_at": "2026-12-20 00:05:40 JST",
+      "fetched_at": "2026-12-20 00:11:53 JST",
       "kaisai_num": 5,
       "kaisai_day": 5,
       "kaisai": "5回5日目",
@@ -10807,7 +10827,7 @@
           }
         ]
       },
-      "fetched_at": "2026-12-20 00:05:40 JST",
+      "fetched_at": "2026-12-20 00:11:53 JST",
       "kaisai_num": 5,
       "kaisai_day": 5,
       "kaisai": "5回5日目",
@@ -10826,8 +10846,11 @@
       "surface": "障",
       "distance": 3110,
       "weather": "曇",
-      "track_condition": "",
-      "surface_conditions": {},
+      "track_condition": "良",
+      "surface_conditions": {
+        "芝": "良",
+        "ダ": "稍重"
+      },
       "laps": [],
       "ranking": [
         {
@@ -11076,6 +11099,25 @@
           "trainer": "美浦 高柳瑞",
           "horse_weight": "448 (-14)",
           "gear": ""
+        },
+        {
+          "rank": "中",
+          "waku": "4",
+          "umaban": "5",
+          "horse_id": "2021103578",
+          "horse_name": "ビーンスターク",
+          "sex_age": "セ5",
+          "weight": "60.0",
+          "jockey": "大江圭",
+          "time": "",
+          "margin": "",
+          "popularity": "13",
+          "odds": "149.6",
+          "last_3f": "",
+          "passing": "13-13-13-13",
+          "trainer": "美浦 粕谷",
+          "horse_weight": "472 (-4)",
+          "gear": ""
         }
       ],
       "payouts": {
@@ -11156,24 +11198,15 @@
           }
         ]
       },
-      "fetched_at": "2026-12-20 00:05:40 JST",
+      "fetched_at": "2026-12-20 00:11:53 JST",
       "kaisai_num": 5,
       "kaisai_day": 5,
       "kaisai": "5回5日目",
       "shutuba_matched": true,
       "race_class": "障害３歳以上 オープン (混) 別定",
-      "starters": 13,
+      "starters": 14,
       "entries": 14,
-      "non_starters": [
-        {
-          "waku": "4",
-          "umaban": "5",
-          "horse_id": "2021103578",
-          "horse_name": "ビーンスターク",
-          "jockey": "大江圭",
-          "status": "要確認"
-        }
-      ]
+      "non_starters": []
     },
     {
       "race_id": "202609050505",
@@ -11544,7 +11577,7 @@
           }
         ]
       },
-      "fetched_at": "2026-12-20 00:05:40 JST",
+      "fetched_at": "2026-12-20 00:11:53 JST",
       "kaisai_num": 5,
       "kaisai_day": 5,
       "kaisai": "5回5日目",
@@ -11886,7 +11919,7 @@
           }
         ]
       },
-      "fetched_at": "2026-12-20 00:05:40 JST",
+      "fetched_at": "2026-12-20 00:11:53 JST",
       "kaisai_num": 5,
       "kaisai_day": 5,
       "kaisai": "5回5日目",
@@ -12342,7 +12375,7 @@
           }
         ]
       },
-      "fetched_at": "2026-12-20 00:05:40 JST",
+      "fetched_at": "2026-12-20 00:11:53 JST",
       "kaisai_num": 5,
       "kaisai_day": 5,
       "kaisai": "5回5日目",
@@ -12646,7 +12679,7 @@
           }
         ]
       },
-      "fetched_at": "2026-12-20 00:05:40 JST",
+      "fetched_at": "2026-12-20 00:11:53 JST",
       "kaisai_num": 5,
       "kaisai_day": 5,
       "kaisai": "5回5日目",
@@ -12988,7 +13021,7 @@
           }
         ]
       },
-      "fetched_at": "2026-12-20 00:05:40 JST",
+      "fetched_at": "2026-12-20 00:11:53 JST",
       "kaisai_num": 5,
       "kaisai_day": 5,
       "kaisai": "5回5日目",
@@ -13276,7 +13309,7 @@
           }
         ]
       },
-      "fetched_at": "2026-12-20 00:05:40 JST",
+      "fetched_at": "2026-12-20 00:11:53 JST",
       "kaisai_num": 5,
       "kaisai_day": 5,
       "kaisai": "5回5日目",
@@ -13691,7 +13724,7 @@
           }
         ]
       },
-      "fetched_at": "2026-12-20 00:05:40 JST",
+      "fetched_at": "2026-12-20 00:11:53 JST",
       "kaisai_num": 5,
       "kaisai_day": 5,
       "kaisai": "5回5日目",
@@ -14106,7 +14139,7 @@
           }
         ]
       },
-      "fetched_at": "2026-12-20 00:05:40 JST",
+      "fetched_at": "2026-12-20 00:11:53 JST",
       "kaisai_num": 5,
       "kaisai_day": 5,
       "kaisai": "5回5日目",
