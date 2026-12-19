@@ -54,10 +54,15 @@ PLACE_MAP = {
     "06": "中山", "07": "中京", "08": "京都", "09": "阪神", "10": "小倉",
 }
 
-BABA_COURSE_PAGES = [
-    ("index.html", "中山"),
-    ("index2.html", "阪神"),
-    ("index3.html", "中京"),
+ALL_PLACES = list(PLACE_MAP.values())
+
+# 開催場が変わっても追従できるよう、index.html〜index5.html を順に走査する
+BABA_CANDIDATE_PAGES = [
+    "index.html",
+    "index2.html",
+    "index3.html",
+    "index4.html",
+    "index5.html",
 ]
 
 # netkeibaの天気アイコン番号マップ
@@ -350,8 +355,29 @@ def fetch_jra_cushion_data(session: requests.Session) -> dict[str, dict]:
     try:
         html = fetch_html(session, url, headers=JRA_PC_HEADERS, timeout=15, retries=0)
         soup = BeautifulSoup(html, "lxml")
-        text = " ".join(soup.get_text(" ", strip=True).split())
 
+        # まず表・行単位で「競馬場名 + 数値 + 時刻」を優先抽出する
+        for tr in soup.select("tr"):
+            cells = [" ".join(td.get_text(" ", strip=True).split()) for td in tr.select("th, td")]
+            row_txt = " ".join(cells)
+            matched_place = next((p for p in ALL_PLACES if p in row_txt), None)
+            if not matched_place:
+                continue
+            val_m = re.search(r"\b(\d{1,2}\.\d)\b", row_txt)
+            if not val_m:
+                continue
+            at_m = re.search(
+                r"(\d{1,2}月\d{1,2}日[（(][^）)]+[）)]\s*\d{1,2}時\d{2}分)",
+                row_txt,
+            )
+            result[matched_place] = {
+                "value": float(val_m.group(1)),
+                "measured_at": at_m.group(1).strip() if at_m else None,
+                "source_url": url,
+                "per_course": True,
+            }
+
+        text = " ".join(soup.get_text(" ", strip=True).split())
         matches = re.findall(
             r"(\d{1,2}月\d{1,2}日[（(][^）)]+[）)]\s*\d{1,2}時\d{2}分)\s+(\d{1,2}\.\d)",
             text,
@@ -359,16 +385,17 @@ def fetch_jra_cushion_data(session: requests.Session) -> dict[str, dict]:
         latest_val = float(matches[0][1]) if matches else None
         latest_at = matches[0][0].strip() if matches else None
 
-        for place in PLACE_MAP.values():
-            m_place = re.search(
-                rf"{re.escape(place)}[^\d]{{0,30}}(\d{{1,2}}\.\d)",
-                text,
-            )
+        # 表で取れなかった場だけ近傍一致で補完（既存挙動を維持しつつ上書きしない）
+        for place in ALL_PLACES:
+            if place in result:
+                continue
+            m_place = re.search(rf"{re.escape(place)}[^\d]{{0,20}}(\d{{1,2}}\.\d)", text)
             if m_place:
                 result[place] = {
                     "value": float(m_place.group(1)),
                     "measured_at": latest_at,
                     "source_url": url,
+                    "per_course": False,
                 }
 
         if latest_val is not None:
@@ -376,25 +403,39 @@ def fetch_jra_cushion_data(session: requests.Session) -> dict[str, dict]:
                 "value": latest_val,
                 "measured_at": latest_at,
                 "source_url": url,
+                "per_course": False,
             }
+        print(
+            "[INFO] cushion parsed: "
+            + json.dumps({k: v.get("value") for k, v in result.items()}, ensure_ascii=False)
+        )
     except Exception as e:
         print(f"[WARN] cushion fetch failed: {e}")
     return result
 
 
+def _detect_place_from_soup(soup: BeautifulSoup, lines: list[str], joined: str) -> str:
+    title = soup.title.get_text(" ", strip=True) if soup.title else ""
+    for p in ALL_PLACES:
+        if f"{p}競馬場" in title:
+            return p
+    for line in lines[:20]:
+        for p in ALL_PLACES:
+            if f"{p}競馬場" in line:
+                return p
+    m = re.search(r"(札幌|函館|福島|新潟|東京|中山|中京|京都|阪神|小倉)競馬場", joined)
+    return m.group(1) if m else ""
+
+
 def parse_jra_sp_baba_page(
-    html: str, url: str, fallback_place: str = "", cushion_map: dict | None = None
+    html: str, url: str, cushion_map: dict | None = None
 ) -> dict | None:
     soup = BeautifulSoup(html, "lxml")
     title = soup.title.get_text(" ", strip=True) if soup.title else ""
-    place = fallback_place
-    for p in ["札幌", "函館", "福島", "新潟", "東京", "中山", "中京", "京都", "阪神", "小倉"]:
-        if f"{p}競馬場" in title:
-            place = p
-            break
-
     lines = [x.strip() for x in soup.stripped_strings if x.strip()]
     joined = "\n".join(lines)
+
+    place = _detect_place_from_soup(soup, lines, joined)
 
     overview_text = ""
     for a in soup.select("a[href]"):
@@ -469,20 +510,26 @@ def fetch_jra_sp_baba_list(session: requests.Session) -> list[dict]:
     cushion_map = fetch_jra_cushion_data(session)
     items = []
     seen_places = set()
+    consecutive_empty = 0
 
-    for filename, fallback_place in BABA_COURSE_PAGES:
+    for filename in BABA_CANDIDATE_PAGES:
         url = urljoin(base_url, filename)
         try:
             html = fetch_html(session, url, headers=JRA_SP_HEADERS, retries=1)
-            parsed = parse_jra_sp_baba_page(
-                html, url, fallback_place=fallback_place, cushion_map=cushion_map
-            )
-            if parsed and parsed["place"] not in seen_places:
+            parsed = parse_jra_sp_baba_page(html, url, cushion_map=cushion_map)
+            if parsed and parsed["place"] and parsed["place"] not in seen_places:
                 seen_places.add(parsed["place"])
                 items.append(parsed)
+                consecutive_empty = 0
+            else:
+                consecutive_empty += 1
             polite_sleep(0.8, 0.4)
         except Exception as e:
             print(f"[WARN] baba url {url}: {e}")
+            consecutive_empty += 1
+            # 開催場がない番号ページ（index4.html 等）で無駄な待機・連続失敗を避ける
+            if consecutive_empty >= 2 and items:
+                break
     return items
 
 
@@ -496,7 +543,6 @@ def _extract_weather_and_conditions(soup: BeautifulSoup, race_id: str) -> tuple[
     data01_el = soup.select_one(".RaceData01")
     data01_text = " ".join(data01_el.get_text(" ", strip=True).split()) if data01_el else ""
 
-    # 1. 天気：テキスト -> アイコンのクラス名(Icon_Weather01等) -> alt/title の順で取得
     weather = ""
     m_w = re.search(r"天候\s*[:：]?\s*(晴|曇|小雨|雨|小雪|雪)", data01_text)
     if m_w:
@@ -521,7 +567,6 @@ def _extract_weather_and_conditions(soup: BeautifulSoup, race_id: str) -> tuple[
                 weather = tok
                 break
 
-    # 2. 馬場状態：スラッシュ区切りの単独表記（「良 / 重 / 稍 / 不」など）に対応
     surface_conds: dict[str, str] = {}
     track_condition = ""
     tokens = [t.strip() for t in re.split(r"[/／|｜]", data01_text)]
