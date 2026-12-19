@@ -347,62 +347,53 @@ def _clean_measured_at(raw: str | None) -> str | None:
 
 
 def fetch_jra_cushion_data(session: requests.Session) -> dict[str, dict]:
-    """ENABLE_CUSHION=1 のときだけ _data_cushion.html からクッション値を取得"""
+    """ENABLE_CUSHION=1 のとき netkeiba track.html から競馬場別クッション値を取得"""
     if os.environ.get("ENABLE_CUSHION", "0").strip() != "1":
         return {}
-    url = "https://www.jra.go.jp/keiba/baba/_data_cushion.html"
+    url = "https://race.netkeiba.com/race/track.html"
     result: dict[str, dict] = {}
     try:
-        html = fetch_html(session, url, headers=JRA_PC_HEADERS, timeout=15, retries=0)
+        html = fetch_html(session, url, headers=HEADERS, timeout=20, retries=1)
         soup = BeautifulSoup(html, "lxml")
 
-        for tr in soup.select("tr"):
-            cells = [" ".join(td.get_text(" ", strip=True).split()) for td in tr.select("th, td")]
-            row_txt = " ".join(cells)
-            matched_place = next((p for p in ALL_PLACES if p in row_txt), None)
-            if not matched_place:
-                continue
-            val_m = re.search(r"\b(\d{1,2}\.\d)\b", row_txt)
-            if not val_m:
-                continue
-            at_m = re.search(
-                r"(\d{1,2}月\d{1,2}日[（(][^）)]+[）)]\s*\d{1,2}時\d{2}分)",
-                row_txt,
+        tab_places: list[str] = []
+        tab_area = soup.select_one("div.TrackTabArea01")
+        if tab_area:
+            for a in tab_area.select("a"):
+                txt = " ".join(a.get_text(" ", strip=True).split())
+                place = next((p for p in ALL_PLACES if p in txt), None)
+                if place and place not in tab_places:
+                    tab_places.append(place)
+
+        boxes = soup.select("div.RaceTrackBox01.Cushion")
+        parsed_boxes: list[dict] = []
+        for box in boxes:
+            txt = " ".join(box.get_text(" ", strip=True).split())
+            dt_m = re.search(r"(\d{4}/\d{2}/\d{2}\s+\d{2}:\d{2})", txt)
+            val_m = re.search(
+                r"(\d{4}/\d{2}/\d{2}\s+\d{2}:\d{2})\s+(\d{1,2}(?:\.\d)?)",
+                txt,
             )
-            result[matched_place] = {
-                "value": float(val_m.group(1)),
-                "measured_at": at_m.group(1).strip() if at_m else None,
-                "source_url": url,
-                "per_course": True,
-            }
+            if not val_m:
+                val_m = re.search(r"クッション値[^\d]{0,30}(\d{1,2}(?:\.\d)?)", txt)
+            if val_m:
+                val_str = val_m.group(2) if val_m.lastindex and val_m.lastindex >= 2 else val_m.group(1)
+                parsed_boxes.append(
+                    {
+                        "value": float(val_str),
+                        "measured_at": dt_m.group(1) if dt_m else None,
+                        "source_url": url,
+                    }
+                )
 
-        text = " ".join(soup.get_text(" ", strip=True).split())
-        matches = re.findall(
-            r"(\d{1,2}月\d{1,2}日[（(][^）)]+[）)]\s*\d{1,2}時\d{2}分)\s+(\d{1,2}\.\d)",
-            text,
-        )
-        latest_val = float(matches[0][1]) if matches else None
-        latest_at = matches[0][0].strip() if matches else None
+        if tab_places and len(tab_places) == len(parsed_boxes):
+            for place, entry in zip(tab_places, parsed_boxes):
+                result[place] = entry
+        else:
+            print(
+                f"[WARN] cushion tab/box mismatch: tabs={tab_places}, boxes={len(parsed_boxes)}"
+            )
 
-        for place in ALL_PLACES:
-            if place in result:
-                continue
-            m_place = re.search(rf"{re.escape(place)}[^\d]{{0,20}}(\d{{1,2}}\.\d)", text)
-            if m_place:
-                result[place] = {
-                    "value": float(m_place.group(1)),
-                    "measured_at": latest_at,
-                    "source_url": url,
-                    "per_course": False,
-                }
-
-        if latest_val is not None:
-            result["_latest"] = {
-                "value": latest_val,
-                "measured_at": latest_at,
-                "source_url": url,
-                "per_course": False,
-            }
         print(
             "[INFO] cushion parsed: "
             + json.dumps({k: v.get("value") for k, v in result.items()}, ensure_ascii=False)
@@ -470,7 +461,7 @@ def parse_jra_sp_baba_page(
     cushion_value = None
     cushion_measured_at = None
     if cushion_map:
-        entry = cushion_map.get(place) or cushion_map.get("_latest")
+        entry = cushion_map.get(place)
         if entry:
             cushion_value = entry.get("value")
             cushion_measured_at = entry.get("measured_at")
@@ -522,7 +513,6 @@ def fetch_jra_sp_baba_list(session: requests.Session) -> list[dict]:
             polite_sleep(0.8, 0.4)
         except Exception as e:
             print(f"[WARN] baba url {url}: {e}")
-            # 1件以上取得済みの状態で 403/非存在ページに当たったら後続番号も打ち切る
             if items and "403" in str(e):
                 break
     return items
