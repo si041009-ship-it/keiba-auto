@@ -26,27 +26,6 @@ HEADERS = {
     "Connection": "keep-alive",
 }
 
-JRA_SP_HEADERS = {
-    "User-Agent": (
-        "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) "
-        "AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1"
-    ),
-    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-    "Accept-Language": "ja-JP,ja;q=0.9",
-    "Referer": "https://sp.jra.jp/keiba/baba/",
-}
-
-JRA_PC_HEADERS = {
-    "User-Agent": (
-        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-        "AppleWebKit/537.36 (KHTML, like Gecko) "
-        "Chrome/131.0.0.0 Safari/537.36"
-    ),
-    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-    "Accept-Language": "ja-JP,ja;q=0.9",
-    "Referer": "https://www.jra.go.jp/keiba/baba/",
-}
-
 JST = datetime.timezone(datetime.timedelta(hours=9))
 
 PLACE_MAP = {
@@ -55,15 +34,6 @@ PLACE_MAP = {
 }
 
 ALL_PLACES = list(PLACE_MAP.values())
-
-# 開催場が変わっても追従できるよう、index.html〜index5.html を順に走査する
-BABA_CANDIDATE_PAGES = [
-    "index.html",
-    "index2.html",
-    "index3.html",
-    "index4.html",
-    "index5.html",
-]
 
 # netkeibaの天気アイコン番号マップ
 WEATHER_ICON_MAP = {
@@ -341,185 +311,184 @@ def _parse_float(val: str | None) -> float | None:
     return float(m.group(0)) if m else None
 
 
-def _clean_measured_at(raw: str | None) -> str | None:
-    if not raw:
+NETKEIBA_TRACK_PC = "https://race.netkeiba.com/race/track.html"
+NETKEIBA_TRACK_SP = "https://race.sp.netkeiba.com/race/track.html"
+WEEKDAY_JA = ["月", "火", "水", "木", "金", "土", "日"]
+PLACE_BY_CODE = {code: name for code, name in PLACE_MAP.items()}
+
+
+def _date_text_from_updatetime(text: str | None) -> str | None:
+    """'2026/12/20 06:00' → '2026年12月20日（日曜）'"""
+    m = re.search(r"(\d{4})/(\d{1,2})/(\d{1,2})", text or "")
+    if not m:
         return None
-    s = raw.strip()
-    s = re.sub(r"[）\)]\s*\)+$", "）", s)
-    s = re.sub(r"\)+$", "", s)
-    return s.strip() or None
-
-
-def fetch_jra_cushion_data(session: requests.Session) -> dict[str, dict]:
-    """ENABLE_CUSHION=1 のとき netkeiba track.html から競馬場別クッション値を取得"""
-    if os.environ.get("ENABLE_CUSHION", "0").strip() != "1":
-        return {}
-    url = "https://race.netkeiba.com/race/track.html"
-    result: dict[str, dict] = {}
+    y, mo, d = int(m.group(1)), int(m.group(2)), int(m.group(3))
     try:
-        html = fetch_html(session, url, headers=HEADERS, timeout=20, retries=1)
-        soup = BeautifulSoup(html, "lxml")
-
-        tab_places: list[str] = []
-        tab_area = soup.select_one("div.TrackTabArea01")
-        if tab_area:
-            for a in tab_area.select("a"):
-                txt = " ".join(a.get_text(" ", strip=True).split())
-                place = next((p for p in ALL_PLACES if p in txt), None)
-                if place and place not in tab_places:
-                    tab_places.append(place)
-
-        boxes = soup.select("div.RaceTrackBox01.Cushion")
-        parsed_boxes: list[dict] = []
-        for box in boxes:
-            txt = " ".join(box.get_text(" ", strip=True).split())
-            dt_m = re.search(r"(\d{4}/\d{2}/\d{2}\s+\d{2}:\d{2})", txt)
-            val_m = re.search(
-                r"(\d{4}/\d{2}/\d{2}\s+\d{2}:\d{2})\s+(\d{1,2}(?:\.\d)?)",
-                txt,
-            )
-            if not val_m:
-                val_m = re.search(r"クッション値[^\d]{0,30}(\d{1,2}(?:\.\d)?)", txt)
-            if val_m:
-                val_str = val_m.group(2) if val_m.lastindex and val_m.lastindex >= 2 else val_m.group(1)
-                parsed_boxes.append(
-                    {
-                        "value": float(val_str),
-                        "measured_at": dt_m.group(1) if dt_m else None,
-                        "source_url": url,
-                    }
-                )
-
-        if tab_places and len(tab_places) == len(parsed_boxes):
-            for place, entry in zip(tab_places, parsed_boxes):
-                result[place] = entry
-        else:
-            print(
-                f"[WARN] cushion tab/box mismatch: tabs={tab_places}, boxes={len(parsed_boxes)}"
-            )
-
-        print(
-            "[INFO] cushion parsed: "
-            + json.dumps({k: v.get("value") for k, v in result.items()}, ensure_ascii=False)
-        )
-    except Exception as e:
-        print(f"[WARN] cushion fetch failed: {e}")
-    return result
-
-
-def _detect_place_from_soup(soup: BeautifulSoup, lines: list[str], joined: str) -> str:
-    title = soup.title.get_text(" ", strip=True) if soup.title else ""
-    for p in ALL_PLACES:
-        if f"{p}競馬場" in title:
-            return p
-    for line in lines[:20]:
-        for p in ALL_PLACES:
-            if f"{p}競馬場" in line:
-                return p
-    m = re.search(r"(札幌|函館|福島|新潟|東京|中山|中京|京都|阪神|小倉)競馬場", joined)
-    return m.group(1) if m else ""
-
-
-def parse_jra_sp_baba_page(
-    html: str, url: str, cushion_map: dict | None = None
-) -> dict | None:
-    soup = BeautifulSoup(html, "lxml")
-    title = soup.title.get_text(" ", strip=True) if soup.title else ""
-    lines = [x.strip() for x in soup.stripped_strings if x.strip()]
-    joined = "\n".join(lines)
-
-    place = _detect_place_from_soup(soup, lines, joined)
-
-    overview_text = ""
-    for a in soup.select("a[href]"):
-        href = a.get("href", "")
-        if "/overview/" in href:
-            overview_text = " ".join(a.get_text(" ", strip=True).split())
-            break
-
-    kai_num, day_num, kaisai_str = parse_kaisai_info(overview_text + " " + title + " " + joined[:500])
-
-    turf_cond = ""
-    dirt_cond = ""
-    for i, t in enumerate(lines):
-        if t == "芝" and i + 1 < len(lines) and lines[i + 1] in {"良", "稍重", "重", "不良"}:
-            if not turf_cond:
-                turf_cond = lines[i + 1]
-        if t == "ダート" and i + 1 < len(lines) and lines[i + 1] in {"良", "稍重", "重", "不良"}:
-            if not dirt_cond:
-                dirt_cond = lines[i + 1]
-
-    turf_goal = turf_4c = dirt_goal = dirt_4c = None
-    for i, t in enumerate(lines):
-        if "ゴール前と" in t and "含水率" in t:
-            window = lines[i : i + 20]
-            for j, w in enumerate(window):
-                if w == "芝" and j + 2 < len(window):
-                    turf_goal = _parse_float(window[j + 1])
-                    turf_4c = _parse_float(window[j + 2])
-                if w == "ダート" and j + 2 < len(window):
-                    dirt_goal = _parse_float(window[j + 1])
-                    dirt_4c = _parse_float(window[j + 2])
-            break
-
-    cushion_value = None
-    cushion_measured_at = None
-    if cushion_map:
-        entry = cushion_map.get(place)
-        if entry:
-            cushion_value = entry.get("value")
-            cushion_measured_at = entry.get("measured_at")
-
-    measured_at = None
-    m_dt = re.search(r"(\d{4}年\d{1,2}月\d{1,2}日[（(][^）)\n]{1,6}[）)])", joined)
-    if m_dt:
-        measured_at = _clean_measured_at(m_dt.group(1))
-
-    if not place and not turf_cond and not dirt_cond:
+        wd = WEEKDAY_JA[datetime.date(y, mo, d).weekday()]
+    except ValueError:
         return None
-
-    return {
-        "place": place,
-        "kaisai_num": kai_num,
-        "kaisai_day": day_num,
-        "kaisai": kaisai_str,
-        "measured_at": measured_at,
-        "cushion_value": cushion_value,
-        "cushion_measured_at": cushion_measured_at,
-        "turf_condition": turf_cond,
-        "dirt_condition": dirt_cond,
-        "moisture": {
-            "turf_goal": turf_goal,
-            "turf_4corner": turf_4c,
-            "dirt_goal": dirt_goal,
-            "dirt_4corner": dirt_4c,
-        },
-        "source_url": url,
-    }
+    return f"{y}年{mo}月{d}日（{wd}曜）"
 
 
-def fetch_jra_sp_baba_list(session: requests.Session) -> list[dict]:
-    base_url = "https://sp.jra.jp/keiba/baba/"
-    cushion_map = fetch_jra_cushion_data(session)
-    items = []
-    seen_places = set()
+def _updatetime_text(box) -> str | None:
+    el = box.select_one(".UpDataTime") if box else None
+    if not el:
+        return None
+    m = re.search(r"\d{4}/\d{1,2}/\d{1,2}\s+\d{1,2}:\d{2}", el.get_text(" ", strip=True))
+    return re.sub(r"\s+", " ", m.group(0)) if m else None
 
-    for filename in BABA_CANDIDATE_PAGES:
-        url = urljoin(base_url, filename)
+
+def parse_netkeiba_track(html: str, url: str) -> list[dict]:
+    """netkeiba の馬場情報ページ（PC版・スマホ版どちらでも）から、競馬場ごとの馬場情報を取り出す"""
+    soup = BeautifulSoup(html, "lxml")
+    courses: list[dict] = []
+    seen_codes: set[str] = set()
+    for box in soup.find_all(True, class_=re.compile(r"^Jyo_\d{2}$")):
+        code = next((c[4:] for c in box.get("class", []) if re.fullmatch(r"Jyo_\d{2}", c)), "")
+        place = PLACE_BY_CODE.get(code, "")
+        if not place or code in seen_codes or not box.select(".TrackDataWrap"):
+            continue
+        seen_codes.add(code)
+
+        entry: dict = {
+            "place": place,
+            "kaisai_num": None,
+            "kaisai_day": None,
+            "kaisai": "",
+            "measured_at": None,
+            "cushion_value": None,
+            "cushion_measured_at": None,
+            "turf_condition": "",
+            "dirt_condition": "",
+            "turf_course": "",
+            "weather": "",
+            "moisture": {"turf_goal": None, "turf_4corner": None, "dirt_goal": None, "dirt_4corner": None},
+            "moisture_measured_at": {"turf": None, "dirt": None},
+            "source_url": url,
+        }
+        for wrap in box.select(".TrackDataWrap"):
+            classes = wrap.get("class", [])
+            kind = "turf" if "TrackTurf01" in classes else ("dirt" if "TrackDirt01" in classes else "")
+            if not kind:
+                continue
+            text = " ".join(wrap.get_text(" ", strip=True).split())
+
+            m_cond = re.search(r"馬場[:：]\s*(不良|稍重|良|稍|重|不)", text)
+            if m_cond:
+                entry[f"{kind}_condition"] = _normalize_cond_token(m_cond.group(1))
+            if kind == "turf":
+                m_course = re.search(r"([A-D])コース", text)
+                if m_course:
+                    entry["turf_course"] = m_course.group(1)
+            if not entry["weather"]:
+                m_w = re.search(r"天候[:：]\s*(小雨|小雪|晴|曇|雨|雪)", text)
+                if m_w:
+                    entry["weather"] = m_w.group(1)
+
+            cushion_box = wrap.select_one(".Cushion")
+            if cushion_box and kind == "turf":
+                cd = cushion_box.select_one(".CushionData")
+                entry["cushion_value"] = _parse_float(cd.get_text(strip=True)) if cd else None
+                entry["cushion_measured_at"] = _updatetime_text(cushion_box)
+
+            moist_box = wrap.select_one(".Moisture")
+            if moist_box:
+                entry["moisture_measured_at"][kind] = _updatetime_text(moist_box)
+                for dl in moist_box.select("dl"):
+                    dt = dl.select_one("dt")
+                    dd = dl.select_one("dd")
+                    if not dt or not dd:
+                        continue
+                    label = dt.get_text(strip=True)
+                    val = _parse_float(dd.get_text(strip=True))
+                    if "4コーナー" in label:
+                        entry["moisture"][f"{kind}_4corner"] = val
+                    elif "ゴール前" in label:
+                        entry["moisture"][f"{kind}_goal"] = val
+
+        # 測定日：含水率の測定時刻 → なければクッション値の測定時刻（ページの日付ではなく実際の測定時刻を使う）
+        entry["measured_at"] = (
+            _date_text_from_updatetime(entry["moisture_measured_at"].get("turf"))
+            or _date_text_from_updatetime(entry["moisture_measured_at"].get("dirt"))
+            or _date_text_from_updatetime(entry["cushion_measured_at"])
+        )
+        has_data = (
+            entry["cushion_value"] is not None
+            or any(v is not None for v in entry["moisture"].values())
+            or entry["turf_condition"]
+            or entry["dirt_condition"]
+        )
+        if has_data:
+            courses.append(entry)
+    return courses
+
+
+def pick_baba_target_date(notes: list[str]) -> str | None:
+    """馬場情報を取りに行く開催日（YYYYMMDD）を決める。今日か明日に開催があるときだけ。"""
+    now = datetime.datetime.now(JST)
+    today = now.strftime("%Y%m%d")
+    tomorrow = (now + datetime.timedelta(days=1)).strftime("%Y%m%d")
+    dates = sorted(
+        {str(r.get("date", "")) for r in load_existing_races(DATA_DIR / "shutuba.json").values()}
+    )
+    upcoming = [d for d in dates if d >= today]
+    if not upcoming:
+        # 出馬表がまだ無いときは、今日の分を試す
+        return today
+    target = upcoming[0]
+    if target not in {today, tomorrow}:
+        notes.append(f"baba: 直近の開催日が {target} のため、馬場の取得をスキップしました")
+        return None
+    return target
+
+
+def fetch_netkeiba_baba_list(session: requests.Session, notes: list[str]) -> list[dict] | None:
+    """netkeiba の馬場情報ページから、開催日を指定して馬場を取得する（取得しない日は None）"""
+    target = pick_baba_target_date(notes)
+    if not target:
+        return None
+    today = datetime.datetime.now(JST).strftime("%Y%m%d")
+    candidates = [
+        f"{NETKEIBA_TRACK_PC}?kaisai_date={target}",
+        f"{NETKEIBA_TRACK_SP}?kaisai_date={target}",
+        NETKEIBA_TRACK_SP,
+    ]
+
+    def score(courses: list[dict]) -> tuple[int, int]:
+        fresh = sum(
+            1 for c in courses
+            if date_key_from_text(c.get("measured_at")) in {target, today}
+        )
+        return fresh, len(courses)
+
+    best: list[dict] = []
+    best_url = ""
+    for url in candidates:
         try:
-            html = fetch_html(session, url, headers=JRA_SP_HEADERS, retries=0)
-            parsed = parse_jra_sp_baba_page(html, url, cushion_map=cushion_map)
-            if parsed and parsed["place"] and parsed["place"] not in seen_places:
-                seen_places.add(parsed["place"])
-                items.append(parsed)
-            else:
-                break
-            polite_sleep(0.8, 0.4)
+            html = fetch_html(session, url, headers=HEADERS, timeout=20, retries=1)
+            courses = parse_netkeiba_track(html, url)
+            print(f"[INFO] baba {url}: {len(courses)} courses, fresh={score(courses)[0]}")
         except Exception as e:
             print(f"[WARN] baba url {url}: {e}")
-            if items and "403" in str(e):
+            continue
+        if score(courses) > score(best):
+            best, best_url = courses, url
+        # 全場が今日（または対象日）の測定になっていれば、そこで終了
+        if courses and score(courses)[0] == len(courses):
+            break
+        polite_sleep(1.0, 0.5)
+
+    # 開催回・日目は出馬表（race_id）から付ける
+    shutuba = load_existing_races(DATA_DIR / "shutuba.json")
+    for c in best:
+        for r in shutuba.values():
+            if r.get("place") == c["place"] and str(r.get("date", "")) == target:
+                kai, day, label = kaisai_from_race_id(r.get("race_id", ""))
+                c["kaisai_num"], c["kaisai_day"], c["kaisai"] = kai, day, label
                 break
-    return items
+    if best:
+        print(f"[INFO] baba adopted: {best_url}")
+    return best
 
 
 def _normalize_cond_token(raw: str) -> str:
@@ -1210,6 +1179,35 @@ def carry_over_cushion(new_courses: list[dict], notes: list[str]) -> list[dict]:
     return new_courses
 
 
+def date_key_from_text(text: str | None) -> str:
+    m = re.search(r"(\d{4})[年/](\d{1,2})[月/](\d{1,2})", text or "")
+    return f"{m.group(1)}{int(m.group(2)):02d}{int(m.group(3)):02d}" if m else ""
+
+
+def check_baba_freshness(courses: list[dict], problems: list[str]) -> None:
+    """今日開催がある場の馬場情報・クッション値が、今日の測定かどうかを確認する
+    （netkeiba側がまだ前日のままなら、赤にして次の実行枠でやり直せるようにする）"""
+    today = datetime.datetime.now(JST).strftime("%Y%m%d")
+    races_today = {
+        r.get("place")
+        for r in load_existing_races(DATA_DIR / "shutuba.json").values()
+        if str(r.get("date", "")) == today
+    }
+    if not races_today:
+        return   # 今日は開催が無い（金曜など）ので、鮮度は問わない
+    for c in courses:
+        place = c.get("place")
+        if place not in races_today:
+            continue
+        if date_key_from_text(c.get("measured_at")) != today:
+            problems.append(
+                f"baba: {place} の馬場情報が今日の測定ではありません（measured_at={c.get('measured_at')}）"
+            )
+        cm = c.get("cushion_measured_at")
+        if c.get("cushion_value") is not None and cm and date_key_from_text(cm) != today:
+            problems.append(f"baba: {place} のクッション値が今日の測定ではありません（{cm}）")
+
+
 def resolve_mode() -> str:
     manual = (os.environ.get("MANUAL_MODE") or "").strip().lower()
     if manual in {"shutuba", "baba", "odds", "results", "evening"}:
@@ -1236,13 +1234,24 @@ def main() -> None:
     counts: dict[str, int] = {}
 
     if mode in {"baba", "evening"}:
-        baba_list = fetch_jra_sp_baba_list(session)
+        baba_list = fetch_netkeiba_baba_list(session, notes)
+        if baba_list is None:
+            baba_list = []
+            skip_baba = True
+        else:
+            skip_baba = False
+        # 引き継ぎ「前」の欠けを数える（引き継ぎで隠れないように）
+        counts["cushion_missing_fresh"] = sum(1 for c in baba_list if c.get("cushion_value") is None)
         baba_list = carry_over_cushion(baba_list, notes)
-        if not save_or_fail(DATA_DIR / "baba.json", "courses", baba_list, strict=True):
+        if skip_baba:
+            pass   # 開催日が近くないので何もしない（失敗ではない）
+        elif not save_or_fail(DATA_DIR / "baba.json", "courses", baba_list, strict=True):
             problems.append("baba: 馬場データが0件でした")
         else:
             counts["baba_courses"] = len(baba_list)
+            counts["cushion_carried_over"] = sum(1 for c in baba_list if c.get("cushion_carried_over"))
             counts["cushion_missing"] = sum(1 for c in baba_list if c.get("cushion_value") is None)
+            check_baba_freshness(baba_list, problems)
             for c in baba_list:
                 if c.get("cushion_value") is None:
                     notes.append(f"baba: {c.get('place')} のクッション値が未取得")
@@ -1355,6 +1364,7 @@ def main() -> None:
         "mode": mode,
         "ok": not problems,
         "counts": counts,
+        "baba_measured": {c.get("place"): [c.get("measured_at"), c.get("cushion_measured_at")] for c in load_baba_courses()},
         "problems": problems,
         "notes": notes[:20],
     }
