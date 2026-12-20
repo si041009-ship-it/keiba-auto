@@ -1,12 +1,10 @@
 {
-  "updated_at": "2026-12-20 09:55:37 JST",
-  "mode": "baba",
+  "updated_at": "2026-12-20 10:07:16 JST",
+  "mode": "shutuba",
   "ok": true,
   "counts": {
-    "cushion_missing_fresh": 0,
-    "baba_courses": 3,
-    "cushion_carried_over": 0,
-    "cushion_missing": 0
+    "race_ids_found": 74,
+    "shutuba_fetched": 74
   },
   "baba_measured": {
     "中山": [
