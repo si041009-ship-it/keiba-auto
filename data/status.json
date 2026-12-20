@@ -1,14 +1,9 @@
 {
-  "updated_at": "2026-12-20 17:49:49 JST",
-  "mode": "evening",
+  "updated_at": "2026-12-20 20:39:15 JST",
+  "mode": "results",
   "ok": true,
   "counts": {
-    "cushion_missing_fresh": 0,
-    "baba_courses": 3,
-    "cushion_carried_over": 0,
-    "cushion_missing": 0,
-    "race_ids_found": 96,
-    "shutuba_fetched": 88,
+    "race_ids_found": 72,
     "results_fetched": 72
   },
   "baba_measured": {
@@ -27,16 +22,8 @@
   },
   "problems": [],
   "notes": [
-    "出馬表が空: 202606050705",
-    "出馬表が空: 202606050706",
-    "出馬表が空: 202609050705",
-    "出馬表が空: 202609050706",
-    "出馬表が空: 202606050805",
-    "出馬表が空: 202606050806",
-    "出馬表が空: 202609050804",
-    "出馬表が空: 202609050806",
     "名簿: jockey 01212 の取得に失敗: 403 Client Error: Forbidden for url: https://db.netkeiba.com/jockey/01212/",
-    "名簿: jockey 01204 の取得に失敗: 403 Client Error: Forbidden for url: https://db.netkeiba.com/jockey/01204/",
-    "名簿: jockey 01193 の取得に失敗: 403 Client Error: Forbidden for url: https://db.netkeiba.com/jockey/01193/"
+    "名簿: jockey 01193 の取得に失敗: 403 Client Error: Forbidden for url: https://db.netkeiba.com/jockey/01193/",
+    "名簿: jockey 01220 の取得に失敗: 403 Client Error: Forbidden for url: https://db.netkeiba.com/jockey/01220/"
   ]
 }
