@@ -1,62 +1,77 @@
 {
-  "updated_at": "2026-12-19 22:59:25 JST",
+  "updated_at": "2026-12-20 09:55:37 JST",
   "courses": [
     {
       "place": "中山",
       "kaisai_num": 5,
-      "kaisai_day": 5,
-      "kaisai": "5回5日目",
-      "measured_at": "2026年12月19日（土曜）",
-      "cushion_value": 9.6,
-      "cushion_measured_at": "2026/12/19 07:00",
+      "kaisai_day": 6,
+      "kaisai": "5回6日目",
+      "measured_at": "2026年12月20日（日曜）",
+      "cushion_value": 9.7,
+      "cushion_measured_at": "2026/12/20 07:00",
       "turf_condition": "稍重",
       "dirt_condition": "重",
+      "turf_course": "A",
+      "weather": "雨",
       "moisture": {
-        "turf_goal": 11.8,
-        "turf_4corner": 13.1,
-        "dirt_goal": 10.6,
-        "dirt_4corner": 12.5
+        "turf_goal": 11.1,
+        "turf_4corner": 13.2,
+        "dirt_goal": 9.2,
+        "dirt_4corner": 9.5
       },
-      "source_url": "https://sp.jra.jp/keiba/baba/index.html",
-      "kaisai_day_source": "shutuba（測定日以降で最初の開催日）"
+      "moisture_measured_at": {
+        "turf": "2026/12/20 06:00",
+        "dirt": "2026/12/20 06:00"
+      },
+      "source_url": "https://race.netkeiba.com/race/track.html?kaisai_date=20261220"
     },
     {
       "place": "阪神",
       "kaisai_num": 5,
-      "kaisai_day": 5,
-      "kaisai": "5回5日目",
-      "measured_at": "2026年12月19日（土曜）",
+      "kaisai_day": 6,
+      "kaisai": "5回6日目",
+      "measured_at": "2026年12月20日（日曜）",
       "cushion_value": 9.0,
-      "cushion_measured_at": "2026/12/19 07:30",
-      "turf_condition": "稍重",
+      "cushion_measured_at": "2026/12/20 07:30",
+      "turf_condition": "良",
       "dirt_condition": "稍重",
+      "turf_course": "A",
+      "weather": "曇",
       "moisture": {
-        "turf_goal": 14.0,
-        "turf_4corner": 15.0,
-        "dirt_goal": 9.8,
-        "dirt_4corner": 8.1
+        "turf_goal": 12.7,
+        "turf_4corner": 13.7,
+        "dirt_goal": 7.4,
+        "dirt_4corner": 6.8
       },
-      "source_url": "https://sp.jra.jp/keiba/baba/index2.html",
-      "kaisai_day_source": "shutuba（測定日以降で最初の開催日）"
+      "moisture_measured_at": {
+        "turf": "2026/12/20 05:30",
+        "dirt": "2026/12/20 05:30"
+      },
+      "source_url": "https://race.netkeiba.com/race/track.html?kaisai_date=20261220"
     },
     {
       "place": "中京",
       "kaisai_num": 4,
-      "kaisai_day": 5,
-      "kaisai": "4回5日目",
-      "measured_at": "2026年12月19日（土曜）",
-      "cushion_value": 9.8,
-      "cushion_measured_at": "2026/12/19 06:30",
-      "turf_condition": "稍重",
-      "dirt_condition": "重",
+      "kaisai_day": 6,
+      "kaisai": "4回6日目",
+      "measured_at": "2026年12月20日（日曜）",
+      "cushion_value": 10.1,
+      "cushion_measured_at": "2026/12/20 06:30",
+      "turf_condition": "良",
+      "dirt_condition": "稍重",
+      "turf_course": "B",
+      "weather": "雨",
       "moisture": {
-        "turf_goal": 13.7,
-        "turf_4corner": 12.3,
-        "dirt_goal": 8.9,
-        "dirt_4corner": 9.3
+        "turf_goal": 12.9,
+        "turf_4corner": 13.0,
+        "dirt_goal": 6.1,
+        "dirt_4corner": 6.9
       },
-      "source_url": "https://sp.jra.jp/keiba/baba/index3.html",
-      "kaisai_day_source": "shutuba（測定日以降で最初の開催日）"
+      "moisture_measured_at": {
+        "turf": "2026/12/20 05:30",
+        "dirt": "2026/12/20 05:30"
+      },
+      "source_url": "https://race.netkeiba.com/race/track.html?kaisai_date=20261220"
     }
   ]
 }
