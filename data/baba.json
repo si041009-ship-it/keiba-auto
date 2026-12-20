@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20 09:55:37 JST",
+  "updated_at": "2026-12-20 17:45:32 JST",
   "courses": [
     {
       "place": "中山",
@@ -9,8 +9,8 @@
       "measured_at": "2026年12月20日（日曜）",
       "cushion_value": 9.7,
       "cushion_measured_at": "2026/12/20 07:00",
-      "turf_condition": "稍重",
-      "dirt_condition": "重",
+      "turf_condition": "不良",
+      "dirt_condition": "不良",
       "turf_course": "A",
       "weather": "雨",
       "moisture": {
@@ -33,10 +33,10 @@
       "measured_at": "2026年12月20日（日曜）",
       "cushion_value": 9.0,
       "cushion_measured_at": "2026/12/20 07:30",
-      "turf_condition": "良",
+      "turf_condition": "稍重",
       "dirt_condition": "稍重",
       "turf_course": "A",
-      "weather": "曇",
+      "weather": "雨",
       "moisture": {
         "turf_goal": 12.7,
         "turf_4corner": 13.7,
@@ -57,7 +57,7 @@
       "measured_at": "2026年12月20日（日曜）",
       "cushion_value": 10.1,
       "cushion_measured_at": "2026/12/20 06:30",
-      "turf_condition": "良",
+      "turf_condition": "重",
       "dirt_condition": "稍重",
       "turf_course": "B",
       "weather": "雨",

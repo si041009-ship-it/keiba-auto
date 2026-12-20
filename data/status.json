@@ -1,10 +1,15 @@
 {
-  "updated_at": "2026-12-20 16:59:02 JST",
-  "mode": "shutuba",
+  "updated_at": "2026-12-20 17:49:49 JST",
+  "mode": "evening",
   "ok": true,
   "counts": {
+    "cushion_missing_fresh": 0,
+    "baba_courses": 3,
+    "cushion_carried_over": 0,
+    "cushion_missing": 0,
     "race_ids_found": 96,
-    "shutuba_fetched": 88
+    "shutuba_fetched": 88,
+    "results_fetched": 72
   },
   "baba_measured": {
     "中山": [
@@ -30,8 +35,8 @@
     "出馬表が空: 202606050806",
     "出馬表が空: 202609050804",
     "出馬表が空: 202609050806",
-    "名簿: jockey 01209 の取得に失敗: 403 Client Error: Forbidden for url: https://db.netkeiba.com/jockey/01209/",
-    "名簿: jockey 01200 の取得に失敗: 403 Client Error: Forbidden for url: https://db.netkeiba.com/jockey/01200/",
-    "名簿: jockey 01117 の取得に失敗: 403 Client Error: Forbidden for url: https://db.netkeiba.com/jockey/01117/"
+    "名簿: jockey 01212 の取得に失敗: 403 Client Error: Forbidden for url: https://db.netkeiba.com/jockey/01212/",
+    "名簿: jockey 01204 の取得に失敗: 403 Client Error: Forbidden for url: https://db.netkeiba.com/jockey/01204/",
+    "名簿: jockey 01193 の取得に失敗: 403 Client Error: Forbidden for url: https://db.netkeiba.com/jockey/01193/"
   ]
 }
