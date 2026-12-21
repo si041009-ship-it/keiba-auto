@@ -1,10 +1,12 @@
 {
-  "updated_at": "2026-12-21 16:37:04 JST",
-  "mode": "shutuba",
+  "updated_at": "2026-12-21 18:06:50 JST",
+  "mode": "evening",
   "ok": true,
   "counts": {
+    "cushion_missing_fresh": 0,
     "race_ids_found": 96,
-    "shutuba_fetched": 88
+    "shutuba_fetched": 88,
+    "results_fetched": 72
   },
   "baba_measured": {
     "中山": [
@@ -22,6 +24,7 @@
   },
   "problems": [],
   "notes": [
+    "baba: 直近の開催日が 20261226 のため、馬場の取得をスキップしました",
     "出馬表が空: 202606050705",
     "出馬表が空: 202606050706",
     "出馬表が空: 202609050705",
