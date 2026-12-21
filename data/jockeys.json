@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21 14:10:38 JST",
+  "updated_at": "2026-12-21 15:11:00 JST",
   "items": {
     "00422": {
       "short": "内田博",
@@ -117,8 +117,9 @@
     },
     "01075": {
       "short": "田辺",
-      "full": "",
-      "fails": 0
+      "full": "田辺裕信",
+      "fails": 0,
+      "name_check": true
     },
     "01077": {
       "short": "石橋脩",
@@ -211,8 +212,9 @@
     },
     "01113": {
       "short": "草野",
-      "full": "",
-      "fails": 2
+      "full": "草野太郎",
+      "fails": 0,
+      "name_check": true
     },
     "01115": {
       "short": "浜中",
@@ -303,8 +305,9 @@
     },
     "01139": {
       "short": "森一",
-      "full": "",
-      "fails": 0
+      "full": "森一馬",
+      "fails": 0,
+      "name_check": true
     },
     "01140": {
       "short": "横山和",
@@ -688,8 +691,9 @@
     },
     "05271": {
       "short": "スミヨ",
-      "full": "",
-      "fails": 0
+      "full": "Ｃ．スミヨン",
+      "fails": 0,
+      "name_check": true
     },
     "05299": {
       "short": "吉原寛",
@@ -705,8 +709,9 @@
     },
     "05366": {
       "short": "ムーア",
-      "full": "",
-      "fails": 0
+      "full": "Ｒ．ムーア",
+      "fails": 0,
+      "name_check": true
     },
     "05380": {
       "short": "矢野貴",
@@ -722,18 +727,21 @@
     },
     "05473": {
       "short": "Ｃデム",
-      "full": "",
-      "fails": 0
+      "full": "Ｃ．デムーロ",
+      "fails": 0,
+      "name_check": true
     },
     "05509": {
       "short": "モレイ",
-      "full": "",
-      "fails": 0
+      "full": "Ｊ．モレイラ",
+      "fails": 0,
+      "name_check": true
     },
     "05602": {
       "short": "細川智",
-      "full": "",
-      "fails": 2
+      "full": "細川智史",
+      "fails": 0,
+      "name_check": true
     },
     "05626": {
       "short": "マーカ",
@@ -743,8 +751,9 @@
     },
     "05630": {
       "short": "野畑凌",
-      "full": "",
-      "fails": 2
+      "full": "野畑凌",
+      "fails": 0,
+      "name_check": true
     },
     "05638": {
       "short": "塚本征",
@@ -754,8 +763,9 @@
     },
     "05643": {
       "short": "キング",
-      "full": "",
-      "fails": 0
+      "full": "Ｒ．キング",
+      "fails": 0,
+      "name_check": true
     },
     "05670": {
       "short": "新庄海",

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21 14:10:38 JST",
+  "updated_at": "2026-12-21 15:11:00 JST",
   "races": [
     {
       "race_id": "202606050501",
@@ -35,7 +35,7 @@
           "broodmare_sire": "ディープインパクト",
           "scratched": false,
           "jockey_full": "小林美駒",
-          "trainer_full": null
+          "trainer_full": "手塚貴徳"
         },
         {
           "horse_id": "2024101496",
@@ -55,7 +55,7 @@
           "broodmare_sire": "ネオユニヴァース",
           "scratched": false,
           "jockey_full": "小林脩斗",
-          "trainer_full": null
+          "trainer_full": "高橋文雅"
         },
         {
           "horse_id": "2024103727",
@@ -75,7 +75,7 @@
           "broodmare_sire": "Scat Daddy",
           "scratched": false,
           "jockey_full": "的場勇人",
-          "trainer_full": null
+          "trainer_full": "伊藤伸一"
         },
         {
           "horse_id": "2024100813",
@@ -95,7 +95,7 @@
           "broodmare_sire": "アグネスデジタル",
           "scratched": false,
           "jockey_full": "木幡育也",
-          "trainer_full": null
+          "trainer_full": "杉浦宏昭"
         },
         {
           "horse_id": "2024103700",
@@ -115,7 +115,7 @@
           "broodmare_sire": "ロゴタイプ",
           "scratched": false,
           "jockey_full": "佐々木大輔",
-          "trainer_full": null
+          "trainer_full": "田中剛"
         },
         {
           "horse_id": "2024101517",
@@ -135,7 +135,7 @@
           "broodmare_sire": "ヴァーミリアン",
           "scratched": false,
           "jockey_full": "三浦皇成",
-          "trainer_full": null
+          "trainer_full": "小手川準"
         },
         {
           "horse_id": "2024105198",
@@ -155,7 +155,7 @@
           "broodmare_sire": "Galileo",
           "scratched": false,
           "jockey_full": "野中悠太郎",
-          "trainer_full": null
+          "trainer_full": "竹内正洋"
         },
         {
           "horse_id": "2024100399",
@@ -175,7 +175,7 @@
           "broodmare_sire": "リオンディーズ",
           "scratched": false,
           "jockey_full": "杉原誠人",
-          "trainer_full": null
+          "trainer_full": "清水英克"
         },
         {
           "horse_id": "2024100329",
@@ -195,7 +195,7 @@
           "broodmare_sire": "サウスヴィグラス",
           "scratched": false,
           "jockey_full": "佐藤翔馬",
-          "trainer_full": null
+          "trainer_full": "伊藤圭三"
         },
         {
           "horse_id": "2024101672",
@@ -215,7 +215,7 @@
           "broodmare_sire": "オルフェーヴル",
           "scratched": false,
           "jockey_full": "大野拓弥",
-          "trainer_full": null
+          "trainer_full": "辻哲英"
         },
         {
           "horse_id": "2024102477",
@@ -235,7 +235,7 @@
           "broodmare_sire": "ハーツクライ",
           "scratched": false,
           "jockey_full": "横山武史",
-          "trainer_full": null
+          "trainer_full": "勢司和浩"
         },
         {
           "horse_id": "2024105250",
@@ -255,7 +255,7 @@
           "broodmare_sire": "ネオユニヴァース",
           "scratched": false,
           "jockey_full": "永野猛蔵",
-          "trainer_full": null
+          "trainer_full": "奥平雅士"
         },
         {
           "horse_id": "2024100077",
@@ -275,7 +275,7 @@
           "broodmare_sire": "Macho Uno",
           "scratched": false,
           "jockey_full": "丹内祐次",
-          "trainer_full": null
+          "trainer_full": "天間昭一"
         },
         {
           "horse_id": "2024104077",
@@ -295,7 +295,7 @@
           "broodmare_sire": "ヘニーヒューズ",
           "scratched": false,
           "jockey_full": "横山典弘",
-          "trainer_full": null
+          "trainer_full": "菊沢隆徳"
         },
         {
           "horse_id": "2024102784",
@@ -315,7 +315,7 @@
           "broodmare_sire": "シンボリクリスエス",
           "scratched": false,
           "jockey_full": "江田照男",
-          "trainer_full": null
+          "trainer_full": "田中勝春"
         },
         {
           "horse_id": "2024105330",
@@ -335,10 +335,10 @@
           "broodmare_sire": "オルフェーヴル",
           "scratched": false,
           "jockey_full": "谷原柚希",
-          "trainer_full": null
+          "trainer_full": "伊藤圭三"
         }
       ],
-      "fetched_at": "2026-12-21 14:10:38 JST"
+      "fetched_at": "2026-12-21 15:11:00 JST"
     },
     {
       "race_id": "202606050502",
@@ -374,7 +374,7 @@
           "broodmare_sire": "Exceed And Excel",
           "scratched": false,
           "jockey_full": "永野猛蔵",
-          "trainer_full": null
+          "trainer_full": "矢嶋大樹"
         },
         {
           "horse_id": "2024101272",
@@ -394,7 +394,7 @@
           "broodmare_sire": "ドゥラメンテ",
           "scratched": false,
           "jockey_full": "大野拓弥",
-          "trainer_full": null
+          "trainer_full": "菊川正達"
         },
         {
           "horse_id": "2024104644",
@@ -414,7 +414,7 @@
           "broodmare_sire": "サクラプレジデント",
           "scratched": false,
           "jockey_full": "柴田大知",
-          "trainer_full": null
+          "trainer_full": "畠山吉宏"
         },
         {
           "horse_id": "2024103406",
@@ -434,7 +434,7 @@
           "broodmare_sire": "サンデーサイレンス",
           "scratched": false,
           "jockey_full": "佐々木大輔",
-          "trainer_full": null
+          "trainer_full": "中舘英二"
         },
         {
           "horse_id": "2024106385",
@@ -454,7 +454,7 @@
           "broodmare_sire": "タニノギムレット",
           "scratched": false,
           "jockey_full": "丹内祐次",
-          "trainer_full": null
+          "trainer_full": "西田雄一郎"
         },
         {
           "horse_id": "2024107215",
@@ -554,7 +554,7 @@
           "broodmare_sire": "ヨハネスブルグ",
           "scratched": false,
           "jockey_full": "木幡巧也",
-          "trainer_full": null
+          "trainer_full": "杉浦宏昭"
         },
         {
           "horse_id": "2024106551",
@@ -594,7 +594,7 @@
           "broodmare_sire": "クロフネ",
           "scratched": false,
           "jockey_full": "江田照男",
-          "trainer_full": null
+          "trainer_full": "田中剛"
         },
         {
           "horse_id": "2024109089",
@@ -674,10 +674,10 @@
           "broodmare_sire": "ザファクター",
           "scratched": false,
           "jockey_full": "的場勇人",
-          "trainer_full": null
+          "trainer_full": "西田雄一郎"
         }
       ],
-      "fetched_at": "2026-12-21 14:10:38 JST"
+      "fetched_at": "2026-12-21 15:11:00 JST"
     },
     {
       "race_id": "202606050503",
@@ -753,7 +753,7 @@
           "broodmare_sire": "Rock Hard Ten",
           "scratched": false,
           "jockey_full": "丹内祐次",
-          "trainer_full": null
+          "trainer_full": "清水英克"
         },
         {
           "horse_id": "2024103175",
@@ -933,7 +933,7 @@
           "broodmare_sire": "ハーツクライ",
           "scratched": false,
           "jockey_full": "津村明秀",
-          "trainer_full": null
+          "trainer_full": "手塚貴徳"
         },
         {
           "horse_id": "2024104432",
@@ -1013,10 +1013,10 @@
           "broodmare_sire": "キズナ",
           "scratched": false,
           "jockey_full": "野中悠太郎",
-          "trainer_full": null
+          "trainer_full": "杉浦宏昭"
         }
       ],
-      "fetched_at": "2026-12-21 14:10:38 JST"
+      "fetched_at": "2026-12-21 15:11:00 JST"
     },
     {
       "race_id": "202606050504",
@@ -1232,7 +1232,7 @@
           "broodmare_sire": "ダイワメジャー",
           "scratched": false,
           "jockey_full": "吉田豊",
-          "trainer_full": null
+          "trainer_full": "高橋文雅"
         },
         {
           "horse_id": "2024101043",
@@ -1252,7 +1252,7 @@
           "broodmare_sire": "クロフネ",
           "scratched": false,
           "jockey_full": "木幡育也",
-          "trainer_full": null
+          "trainer_full": "勢司和浩"
         },
         {
           "horse_id": "2024100501",
@@ -1312,7 +1312,7 @@
           "broodmare_sire": "キングカメハメハ",
           "scratched": false,
           "jockey_full": "矢野貴之",
-          "trainer_full": null
+          "trainer_full": "矢嶋大樹"
         },
         {
           "horse_id": "2024107066",
@@ -1355,7 +1355,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-21 14:10:38 JST"
+      "fetched_at": "2026-12-21 15:11:00 JST"
     },
     {
       "race_id": "202606050505",
@@ -1531,7 +1531,7 @@
           "broodmare_sire": "ディープインパクト",
           "scratched": false,
           "jockey_full": "三浦皇成",
-          "trainer_full": null
+          "trainer_full": "勢司和浩"
         },
         {
           "horse_id": "2024105965",
@@ -1551,7 +1551,7 @@
           "broodmare_sire": "バゴ",
           "scratched": false,
           "jockey_full": "Ａ．プーシャン",
-          "trainer_full": null
+          "trainer_full": "畠山吉宏"
         },
         {
           "horse_id": "2024106523",
@@ -1674,7 +1674,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-21 14:10:38 JST"
+      "fetched_at": "2026-12-21 15:11:00 JST"
     },
     {
       "race_id": "202606050506",
@@ -1710,7 +1710,7 @@
           "broodmare_sire": "キングカメハメハ",
           "scratched": false,
           "jockey_full": "小林脩斗",
-          "trainer_full": null
+          "trainer_full": "奥平雅士"
         },
         {
           "horse_id": "2024104024",
@@ -1790,7 +1790,7 @@
           "broodmare_sire": "Champs Elysees",
           "scratched": false,
           "jockey_full": "佐々木大輔",
-          "trainer_full": null
+          "trainer_full": "菊川正達"
         },
         {
           "horse_id": "2024105928",
@@ -1810,7 +1810,7 @@
           "broodmare_sire": "Scat Daddy",
           "scratched": false,
           "jockey_full": "Ａ．プーシャン",
-          "trainer_full": null
+          "trainer_full": "菊沢隆徳"
         },
         {
           "horse_id": "2024105791",
@@ -2013,7 +2013,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-21 14:10:38 JST"
+      "fetched_at": "2026-12-21 15:11:00 JST"
     },
     {
       "race_id": "202606050507",
@@ -2149,7 +2149,7 @@
           "broodmare_sire": "Into Mischief",
           "scratched": false,
           "jockey_full": "丹内祐次",
-          "trainer_full": null
+          "trainer_full": "奥平雅士"
         },
         {
           "horse_id": "2024101646",
@@ -2289,7 +2289,7 @@
           "broodmare_sire": "ワークフォース",
           "scratched": false,
           "jockey_full": "的場勇人",
-          "trainer_full": null
+          "trainer_full": "伊藤伸一"
         },
         {
           "horse_id": "2024101876",
@@ -2352,7 +2352,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-21 14:10:38 JST"
+      "fetched_at": "2026-12-21 15:11:00 JST"
     },
     {
       "race_id": "202606050508",
@@ -2408,7 +2408,7 @@
           "broodmare_sire": "タイキシャトル",
           "scratched": false,
           "jockey_full": "横山和生",
-          "trainer_full": null
+          "trainer_full": "勢司和浩"
         },
         {
           "horse_id": "2022104678",
@@ -2468,7 +2468,7 @@
           "broodmare_sire": "エンパイアメーカー",
           "scratched": false,
           "jockey_full": "丹内祐次",
-          "trainer_full": null
+          "trainer_full": "伊藤圭三"
         },
         {
           "horse_id": "2023103802",
@@ -2691,7 +2691,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-21 14:10:38 JST"
+      "fetched_at": "2026-12-21 15:11:00 JST"
     },
     {
       "race_id": "202606050509",
@@ -2870,7 +2870,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-21 14:10:38 JST"
+      "fetched_at": "2026-12-21 15:11:00 JST"
     },
     {
       "race_id": "202606050510",
@@ -3066,10 +3066,10 @@
           "broodmare_sire": "クロフネ",
           "scratched": false,
           "jockey_full": "佐々木大輔",
-          "trainer_full": null
+          "trainer_full": "中舘英二"
         }
       ],
-      "fetched_at": "2026-12-21 14:10:38 JST"
+      "fetched_at": "2026-12-21 15:11:00 JST"
     },
     {
       "race_id": "202606050511",
@@ -3245,7 +3245,7 @@
           "broodmare_sire": "ハーツクライ",
           "scratched": false,
           "jockey_full": "三浦皇成",
-          "trainer_full": null
+          "trainer_full": "菊沢隆徳"
         },
         {
           "horse_id": "2023106227",
@@ -3385,7 +3385,7 @@
           "broodmare_sire": "Holy Roman Emperor",
           "scratched": false,
           "jockey_full": "小林美駒",
-          "trainer_full": null
+          "trainer_full": "竹内正洋"
         },
         {
           "horse_id": "2022105157",
@@ -3408,7 +3408,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-21 14:10:38 JST"
+      "fetched_at": "2026-12-21 15:11:00 JST"
     },
     {
       "race_id": "202606050512",
@@ -3464,7 +3464,7 @@
           "broodmare_sire": "キングヘイロー",
           "scratched": false,
           "jockey_full": "大野拓弥",
-          "trainer_full": null
+          "trainer_full": "辻哲英"
         },
         {
           "horse_id": "2023110104",
@@ -3584,7 +3584,7 @@
           "broodmare_sire": "ゴールドアリュール",
           "scratched": false,
           "jockey_full": "永野猛蔵",
-          "trainer_full": null
+          "trainer_full": "伊藤圭三"
         },
         {
           "horse_id": "2022105158",
@@ -3747,7 +3747,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-21 14:10:38 JST"
+      "fetched_at": "2026-12-21 15:11:00 JST"
     },
     {
       "race_id": "202607040501",
@@ -3803,7 +3803,7 @@
           "broodmare_sire": "Medaglia d'Oro",
           "scratched": false,
           "jockey_full": "吉原寛人",
-          "trainer_full": null
+          "trainer_full": "伊藤圭三"
         },
         {
           "horse_id": "2024103558",
@@ -4086,7 +4086,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-21 14:10:38 JST"
+      "fetched_at": "2026-12-21 15:11:00 JST"
     },
     {
       "race_id": "202607040502",
@@ -4362,7 +4362,7 @@
           "broodmare_sire": "Kingmambo",
           "scratched": false,
           "jockey_full": "石田拓郎",
-          "trainer_full": null
+          "trainer_full": "天間昭一"
         },
         {
           "horse_id": "2023110029",
@@ -4425,7 +4425,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-21 14:10:38 JST"
+      "fetched_at": "2026-12-21 15:11:00 JST"
     },
     {
       "race_id": "202607040503",
@@ -4764,7 +4764,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-21 14:10:38 JST"
+      "fetched_at": "2026-12-21 15:11:00 JST"
     },
     {
       "race_id": "202607040504",
@@ -4820,7 +4820,7 @@
           "broodmare_sire": "ウォーエンブレム",
           "scratched": false,
           "jockey_full": "丸山元気",
-          "trainer_full": null
+          "trainer_full": "手塚貴徳"
         },
         {
           "horse_id": "2024106525",
@@ -4960,7 +4960,7 @@
           "broodmare_sire": "ディープインパクト",
           "scratched": false,
           "jockey_full": "永島まなみ",
-          "trainer_full": null
+          "trainer_full": "高橋文雅"
         },
         {
           "horse_id": "2024105750",
@@ -5103,7 +5103,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-21 14:10:38 JST"
+      "fetched_at": "2026-12-21 15:11:00 JST"
     },
     {
       "race_id": "202607040505",
@@ -5359,7 +5359,7 @@
           "broodmare_sire": "オルフェーヴル",
           "scratched": true,
           "jockey_full": "長浜鴻緒",
-          "trainer_full": null
+          "trainer_full": "矢嶋大樹"
         },
         {
           "horse_id": "2024106787",
@@ -5442,7 +5442,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-21 14:10:38 JST"
+      "fetched_at": "2026-12-21 15:11:00 JST"
     },
     {
       "race_id": "202607040506",
@@ -5821,7 +5821,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-21 14:10:38 JST"
+      "fetched_at": "2026-12-21 15:11:00 JST"
     },
     {
       "race_id": "202607040507",
@@ -5877,7 +5877,7 @@
           "broodmare_sire": "ゼンノロブロイ",
           "scratched": false,
           "jockey_full": "丸山元気",
-          "trainer_full": null
+          "trainer_full": "矢嶋大樹"
         },
         {
           "horse_id": "2023102405",
@@ -6160,7 +6160,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-21 14:10:38 JST"
+      "fetched_at": "2026-12-21 15:11:00 JST"
     },
     {
       "race_id": "202607040508",
@@ -6499,7 +6499,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-21 14:10:38 JST"
+      "fetched_at": "2026-12-21 15:11:00 JST"
     },
     {
       "race_id": "202607040509",
@@ -6738,7 +6738,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-21 14:10:38 JST"
+      "fetched_at": "2026-12-21 15:11:00 JST"
     },
     {
       "race_id": "202607040510",
@@ -6794,7 +6794,7 @@
           "broodmare_sire": "アドマイヤマックス",
           "scratched": false,
           "jockey_full": null,
-          "trainer_full": null
+          "trainer_full": "小手川準"
         },
         {
           "horse_id": "2021104464",
@@ -6814,7 +6814,7 @@
           "broodmare_sire": "ブラックタイド",
           "scratched": false,
           "jockey_full": "長谷川蓮",
-          "trainer_full": null
+          "trainer_full": "手塚貴徳"
         },
         {
           "horse_id": "2021106119",
@@ -7077,7 +7077,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-21 14:10:38 JST"
+      "fetched_at": "2026-12-21 15:11:00 JST"
     },
     {
       "race_id": "202607040511",
@@ -7336,7 +7336,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-21 14:10:38 JST"
+      "fetched_at": "2026-12-21 15:11:00 JST"
     },
     {
       "race_id": "202607040512",
@@ -7715,7 +7715,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-21 14:10:38 JST"
+      "fetched_at": "2026-12-21 15:11:00 JST"
     },
     {
       "race_id": "202609050501",
@@ -8054,7 +8054,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-21 14:10:38 JST"
+      "fetched_at": "2026-12-21 15:11:00 JST"
     },
     {
       "race_id": "202609050502",
@@ -8393,7 +8393,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-21 14:10:38 JST"
+      "fetched_at": "2026-12-21 15:11:00 JST"
     },
     {
       "race_id": "202609050503",
@@ -8712,7 +8712,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-21 14:10:38 JST"
+      "fetched_at": "2026-12-21 15:11:00 JST"
     },
     {
       "race_id": "202609050504",
@@ -8848,7 +8848,7 @@
           "broodmare_sire": "パイロ",
           "scratched": false,
           "jockey_full": "黒岩悠",
-          "trainer_full": null
+          "trainer_full": "伊藤圭三"
         },
         {
           "horse_id": "2022101203",
@@ -9011,7 +9011,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-21 14:10:38 JST"
+      "fetched_at": "2026-12-21 15:11:00 JST"
     },
     {
       "race_id": "202609050505",
@@ -9187,7 +9187,7 @@
           "broodmare_sire": "ヴィクトワールピサ",
           "scratched": false,
           "jockey_full": "池添謙一",
-          "trainer_full": null
+          "trainer_full": "田中勝春"
         },
         {
           "horse_id": "2024102289",
@@ -9310,7 +9310,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-21 14:10:38 JST"
+      "fetched_at": "2026-12-21 15:11:00 JST"
     },
     {
       "race_id": "202609050506",
@@ -9569,7 +9569,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-21 14:10:38 JST"
+      "fetched_at": "2026-12-21 15:11:00 JST"
     },
     {
       "race_id": "202609050507",
@@ -9685,7 +9685,7 @@
           "broodmare_sire": "ハーツクライ",
           "scratched": false,
           "jockey_full": "菊沢一樹",
-          "trainer_full": null
+          "trainer_full": "菊川正達"
         },
         {
           "horse_id": "2024106201",
@@ -9725,7 +9725,7 @@
           "broodmare_sire": "シャンハイボビー",
           "scratched": false,
           "jockey_full": "和田陽希",
-          "trainer_full": null
+          "trainer_full": "畠山吉宏"
         },
         {
           "horse_id": "2024108020",
@@ -9948,7 +9948,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-21 14:10:38 JST"
+      "fetched_at": "2026-12-21 15:11:00 JST"
     },
     {
       "race_id": "202609050508",
@@ -10167,7 +10167,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-21 14:10:38 JST"
+      "fetched_at": "2026-12-21 15:11:00 JST"
     },
     {
       "race_id": "202609050509",
@@ -10423,10 +10423,10 @@
           "broodmare_sire": "シニスターミニスター",
           "scratched": false,
           "jockey_full": "木幡初也",
-          "trainer_full": null
+          "trainer_full": "竹内正洋"
         }
       ],
-      "fetched_at": "2026-12-21 14:10:38 JST"
+      "fetched_at": "2026-12-21 15:11:00 JST"
     },
     {
       "race_id": "202609050510",
@@ -10625,7 +10625,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-21 14:10:38 JST"
+      "fetched_at": "2026-12-21 15:11:00 JST"
     },
     {
       "race_id": "202609050511",
@@ -10721,7 +10721,7 @@
           "broodmare_sire": "ダンディコマンド",
           "scratched": false,
           "jockey_full": "木幡初也",
-          "trainer_full": null
+          "trainer_full": "清水英克"
         },
         {
           "horse_id": "2022110112",
@@ -10821,7 +10821,7 @@
           "broodmare_sire": "サクラユタカオー",
           "scratched": false,
           "jockey_full": "松岡正海",
-          "trainer_full": null
+          "trainer_full": "畠山吉宏"
         },
         {
           "horse_id": "2019103714",
@@ -10861,7 +10861,7 @@
           "broodmare_sire": "アドマイヤジャパン",
           "scratched": false,
           "jockey_full": "横山琉人",
-          "trainer_full": null
+          "trainer_full": "奥平雅士"
         },
         {
           "horse_id": "2023107020",
@@ -10964,7 +10964,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-21 14:10:38 JST"
+      "fetched_at": "2026-12-21 15:11:00 JST"
     },
     {
       "race_id": "202609050512",
@@ -11303,7 +11303,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-21 14:10:38 JST"
+      "fetched_at": "2026-12-21 15:11:00 JST"
     },
     {
       "race_id": "202606050601",
@@ -11339,7 +11339,7 @@
           "broodmare_sire": "シニスターミニスター",
           "scratched": false,
           "jockey_full": "石橋脩",
-          "trainer_full": null
+          "trainer_full": "小手川準"
         },
         {
           "horse_id": "2024107112",
@@ -11519,7 +11519,7 @@
           "broodmare_sire": "ロードカナロア",
           "scratched": false,
           "jockey_full": "大野拓弥",
-          "trainer_full": null
+          "trainer_full": "杉浦宏昭"
         },
         {
           "horse_id": "2024102907",
@@ -11539,7 +11539,7 @@
           "broodmare_sire": "キンシャサノキセキ",
           "scratched": false,
           "jockey_full": "丹内祐次",
-          "trainer_full": null
+          "trainer_full": "清水英克"
         },
         {
           "horse_id": "2024103970",
@@ -11599,7 +11599,7 @@
           "broodmare_sire": "サマーバード",
           "scratched": false,
           "jockey_full": "菊沢一樹",
-          "trainer_full": null
+          "trainer_full": "天間昭一"
         },
         {
           "horse_id": "2024102959",
@@ -11639,10 +11639,10 @@
           "broodmare_sire": "スペシャルウィーク",
           "scratched": false,
           "jockey_full": "横山和生",
-          "trainer_full": null
+          "trainer_full": "矢嶋大樹"
         }
       ],
-      "fetched_at": "2026-12-21 14:10:38 JST"
+      "fetched_at": "2026-12-21 15:11:00 JST"
     },
     {
       "race_id": "202606050602",
@@ -11678,7 +11678,7 @@
           "broodmare_sire": "ヴィクトワールピサ",
           "scratched": false,
           "jockey_full": "横山和生",
-          "trainer_full": null
+          "trainer_full": "勢司和浩"
         },
         {
           "horse_id": "2024106527",
@@ -11778,7 +11778,7 @@
           "broodmare_sire": "ハーツクライ",
           "scratched": false,
           "jockey_full": "吉田豊",
-          "trainer_full": null
+          "trainer_full": "高橋文雅"
         },
         {
           "horse_id": "2024102125",
@@ -11798,7 +11798,7 @@
           "broodmare_sire": "キングズベスト",
           "scratched": false,
           "jockey_full": "松岡正海",
-          "trainer_full": null
+          "trainer_full": "伊藤伸一"
         },
         {
           "horse_id": "2024105875",
@@ -11818,7 +11818,7 @@
           "broodmare_sire": "ジャングルポケット",
           "scratched": false,
           "jockey_full": "岩田康誠",
-          "trainer_full": null
+          "trainer_full": "矢嶋大樹"
         },
         {
           "horse_id": "2024104408",
@@ -11981,7 +11981,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-21 14:10:38 JST"
+      "fetched_at": "2026-12-21 15:11:00 JST"
     },
     {
       "race_id": "202606050603",
@@ -12117,7 +12117,7 @@
           "broodmare_sire": "キンシャサノキセキ",
           "scratched": false,
           "jockey_full": "小林美駒",
-          "trainer_full": null
+          "trainer_full": "田中勝春"
         },
         {
           "horse_id": "2024104305",
@@ -12197,7 +12197,7 @@
           "broodmare_sire": "ディープインパクト",
           "scratched": false,
           "jockey_full": "丹内祐次",
-          "trainer_full": null
+          "trainer_full": "矢嶋大樹"
         },
         {
           "horse_id": "2024106057",
@@ -12297,7 +12297,7 @@
           "broodmare_sire": "Lemon Drop Kid",
           "scratched": false,
           "jockey_full": "石橋脩",
-          "trainer_full": null
+          "trainer_full": "清水英克"
         },
         {
           "horse_id": "2024104331",
@@ -12320,7 +12320,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-21 14:10:38 JST"
+      "fetched_at": "2026-12-21 15:11:00 JST"
     },
     {
       "race_id": "202606050604",
@@ -12356,7 +12356,7 @@
           "broodmare_sire": "ダイワメジャー",
           "scratched": false,
           "jockey_full": "井上敏樹",
-          "trainer_full": null
+          "trainer_full": "田中剛"
         },
         {
           "horse_id": "2021102256",
@@ -12556,7 +12556,7 @@
           "broodmare_sire": "ダンスインザダーク",
           "scratched": false,
           "jockey_full": "水沼元輝",
-          "trainer_full": null
+          "trainer_full": "畠山吉宏"
         },
         {
           "horse_id": "2019101464",
@@ -12579,7 +12579,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-21 14:10:38 JST"
+      "fetched_at": "2026-12-21 15:11:00 JST"
     },
     {
       "race_id": "202606050605",
@@ -12715,7 +12715,7 @@
           "broodmare_sire": "Pivotal",
           "scratched": false,
           "jockey_full": "大野拓弥",
-          "trainer_full": null
+          "trainer_full": "手塚貴徳"
         },
         {
           "horse_id": "2024104150",
@@ -12815,7 +12815,7 @@
           "broodmare_sire": "オルフェーヴル",
           "scratched": false,
           "jockey_full": "木幡巧也",
-          "trainer_full": null
+          "trainer_full": "奥平雅士"
         },
         {
           "horse_id": "2024106604",
@@ -12918,7 +12918,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-21 14:10:38 JST"
+      "fetched_at": "2026-12-21 15:11:00 JST"
     },
     {
       "race_id": "202606050606",
@@ -13014,7 +13014,7 @@
           "broodmare_sire": "スターリングローズ",
           "scratched": false,
           "jockey_full": "菊沢一樹",
-          "trainer_full": null
+          "trainer_full": "菊沢隆徳"
         },
         {
           "horse_id": "2024108389",
@@ -13134,7 +13134,7 @@
           "broodmare_sire": "ダノンシャンティ",
           "scratched": false,
           "jockey_full": "吉田豊",
-          "trainer_full": null
+          "trainer_full": "田中剛"
         },
         {
           "horse_id": "2024105010",
@@ -13174,7 +13174,7 @@
           "broodmare_sire": "アグネスデジタル",
           "scratched": false,
           "jockey_full": "内田博幸",
-          "trainer_full": null
+          "trainer_full": "奥平雅士"
         },
         {
           "horse_id": "2024105452",
@@ -13237,7 +13237,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-21 14:10:38 JST"
+      "fetched_at": "2026-12-21 15:11:00 JST"
     },
     {
       "race_id": "202606050607",
@@ -13313,7 +13313,7 @@
           "broodmare_sire": "ハービンジャー",
           "scratched": false,
           "jockey_full": null,
-          "trainer_full": null
+          "trainer_full": "田中勝春"
         },
         {
           "horse_id": "2024107065",
@@ -13573,10 +13573,10 @@
           "broodmare_sire": "ルーラーシップ",
           "scratched": false,
           "jockey_full": "菊沢一樹",
-          "trainer_full": null
+          "trainer_full": "菊沢隆徳"
         }
       ],
-      "fetched_at": "2026-12-21 14:10:38 JST"
+      "fetched_at": "2026-12-21 15:11:00 JST"
     },
     {
       "race_id": "202606050608",
@@ -13612,7 +13612,7 @@
           "broodmare_sire": "サクラプレジデント",
           "scratched": false,
           "jockey_full": null,
-          "trainer_full": null
+          "trainer_full": "田中勝春"
         },
         {
           "horse_id": "2023103252",
@@ -13632,7 +13632,7 @@
           "broodmare_sire": "ハーツクライ",
           "scratched": false,
           "jockey_full": "菊沢一樹",
-          "trainer_full": null
+          "trainer_full": "伊藤圭三"
         },
         {
           "horse_id": "2023107331",
@@ -13652,7 +13652,7 @@
           "broodmare_sire": "キングカメハメハ",
           "scratched": false,
           "jockey_full": "Ａ．プーシャン",
-          "trainer_full": null
+          "trainer_full": "中舘英二"
         },
         {
           "horse_id": "2022100557",
@@ -13792,7 +13792,7 @@
           "broodmare_sire": "アグネスタキオン",
           "scratched": false,
           "jockey_full": "佐々木大輔",
-          "trainer_full": null
+          "trainer_full": "菊川正達"
         },
         {
           "horse_id": "2023106936",
@@ -13915,7 +13915,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-21 14:10:38 JST"
+      "fetched_at": "2026-12-21 15:11:00 JST"
     },
     {
       "race_id": "202606050609",
@@ -14211,7 +14211,7 @@
           "broodmare_sire": "ダイワメジャー",
           "scratched": false,
           "jockey_full": "三浦皇成",
-          "trainer_full": null
+          "trainer_full": "勢司和浩"
         },
         {
           "horse_id": "2022105796",
@@ -14294,7 +14294,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-21 14:10:38 JST"
+      "fetched_at": "2026-12-21 15:11:00 JST"
     },
     {
       "race_id": "202606050610",
@@ -14510,10 +14510,10 @@
           "broodmare_sire": "Medicean",
           "scratched": false,
           "jockey_full": "岩田康誠",
-          "trainer_full": null
+          "trainer_full": "中舘英二"
         }
       ],
-      "fetched_at": "2026-12-21 14:10:38 JST"
+      "fetched_at": "2026-12-21 15:11:00 JST"
     },
     {
       "race_id": "202606050611",
@@ -14852,7 +14852,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-21 14:10:38 JST"
+      "fetched_at": "2026-12-21 15:11:00 JST"
     },
     {
       "race_id": "202606050612",
@@ -14928,7 +14928,7 @@
           "broodmare_sire": "Frankel",
           "scratched": false,
           "jockey_full": "三浦皇成",
-          "trainer_full": null
+          "trainer_full": "西田雄一郎"
         },
         {
           "horse_id": "2022109145",
@@ -14968,7 +14968,7 @@
           "broodmare_sire": "チチカステナンゴ",
           "scratched": false,
           "jockey_full": "菊沢一樹",
-          "trainer_full": null
+          "trainer_full": "小手川準"
         },
         {
           "horse_id": "2022106832",
@@ -15048,7 +15048,7 @@
           "broodmare_sire": "ダイワメジャー",
           "scratched": false,
           "jockey_full": "横山和生",
-          "trainer_full": null
+          "trainer_full": "手塚貴徳"
         },
         {
           "horse_id": "2022106229",
@@ -15191,7 +15191,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-21 14:10:38 JST"
+      "fetched_at": "2026-12-21 15:11:00 JST"
     },
     {
       "race_id": "202607040601",
@@ -15247,7 +15247,7 @@
           "broodmare_sire": "Giant's Causeway",
           "scratched": false,
           "jockey_full": "佐藤翔馬",
-          "trainer_full": null
+          "trainer_full": "伊藤圭三"
         },
         {
           "horse_id": "2024106129",
@@ -15427,7 +15427,7 @@
           "broodmare_sire": "キンシャサノキセキ",
           "scratched": false,
           "jockey_full": "秋山稔樹",
-          "trainer_full": null
+          "trainer_full": "手塚貴徳"
         },
         {
           "horse_id": "2024108210",
@@ -15490,7 +15490,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-21 14:10:38 JST"
+      "fetched_at": "2026-12-21 15:11:00 JST"
     },
     {
       "race_id": "202607040602",
@@ -15726,7 +15726,7 @@
           "broodmare_sire": "スズカマンボ",
           "scratched": false,
           "jockey_full": "佐藤翔馬",
-          "trainer_full": null
+          "trainer_full": "伊藤圭三"
         },
         {
           "horse_id": "2023103657",
@@ -15829,7 +15829,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-21 14:10:38 JST"
+      "fetched_at": "2026-12-21 15:11:00 JST"
     },
     {
       "race_id": "202607040603",
@@ -16005,7 +16005,7 @@
           "broodmare_sire": "キングカメハメハ",
           "scratched": false,
           "jockey_full": null,
-          "trainer_full": null
+          "trainer_full": "杉浦宏昭"
         },
         {
           "horse_id": "2023105793",
@@ -16045,7 +16045,7 @@
           "broodmare_sire": "ロードカナロア",
           "scratched": false,
           "jockey_full": "大久保友雅",
-          "trainer_full": null
+          "trainer_full": "高橋文雅"
         },
         {
           "horse_id": "2023106069",
@@ -16085,7 +16085,7 @@
           "broodmare_sire": "ドゥラメンテ",
           "scratched": false,
           "jockey_full": "石田拓郎",
-          "trainer_full": null
+          "trainer_full": "中舘英二"
         },
         {
           "horse_id": "2023106682",
@@ -16168,7 +16168,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-21 14:10:38 JST"
+      "fetched_at": "2026-12-21 15:11:00 JST"
     },
     {
       "race_id": "202607040604",
@@ -16344,7 +16344,7 @@
           "broodmare_sire": "Reliable Man",
           "scratched": false,
           "jockey_full": "角田大和",
-          "trainer_full": null
+          "trainer_full": "菊沢隆徳"
         },
         {
           "horse_id": "2024102496",
@@ -16384,7 +16384,7 @@
           "broodmare_sire": "ディープインパクト",
           "scratched": false,
           "jockey_full": "酒井学",
-          "trainer_full": null
+          "trainer_full": "田中勝春"
         },
         {
           "horse_id": "2024106440",
@@ -16547,7 +16547,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-21 14:10:38 JST"
+      "fetched_at": "2026-12-21 15:11:00 JST"
     },
     {
       "race_id": "202607040605",
@@ -16906,7 +16906,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-21 14:10:38 JST"
+      "fetched_at": "2026-12-21 15:11:00 JST"
     },
     {
       "race_id": "202607040606",
@@ -16962,7 +16962,7 @@
           "broodmare_sire": "キングカメハメハ",
           "scratched": false,
           "jockey_full": "佐藤翔馬",
-          "trainer_full": null
+          "trainer_full": "伊藤圭三"
         },
         {
           "horse_id": "2023105638",
@@ -17042,7 +17042,7 @@
           "broodmare_sire": "Hansen",
           "scratched": false,
           "jockey_full": null,
-          "trainer_full": null
+          "trainer_full": "天間昭一"
         },
         {
           "horse_id": "2023104408",
@@ -17162,7 +17162,7 @@
           "broodmare_sire": "ゴールドアリュール",
           "scratched": false,
           "jockey_full": "遠藤汰月",
-          "trainer_full": null
+          "trainer_full": "伊藤伸一"
         },
         {
           "horse_id": "2023100581",
@@ -17245,7 +17245,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-21 14:10:38 JST"
+      "fetched_at": "2026-12-21 15:11:00 JST"
     },
     {
       "race_id": "202607040607",
@@ -17441,7 +17441,7 @@
           "broodmare_sire": "ステイゴールド",
           "scratched": false,
           "jockey_full": "森田誠也",
-          "trainer_full": null
+          "trainer_full": "矢嶋大樹"
         },
         {
           "horse_id": "2023101592",
@@ -17501,7 +17501,7 @@
           "broodmare_sire": "Medaglia d'Oro",
           "scratched": false,
           "jockey_full": "佐藤翔馬",
-          "trainer_full": null
+          "trainer_full": "菊沢隆徳"
         },
         {
           "horse_id": "2023103761",
@@ -17584,7 +17584,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-21 14:10:38 JST"
+      "fetched_at": "2026-12-21 15:11:00 JST"
     },
     {
       "race_id": "202607040608",
@@ -17720,7 +17720,7 @@
           "broodmare_sire": "アグネスタキオン",
           "scratched": false,
           "jockey_full": "遠藤汰月",
-          "trainer_full": null
+          "trainer_full": "奥平雅士"
         },
         {
           "horse_id": "2021101464",
@@ -17800,7 +17800,7 @@
           "broodmare_sire": "Candy Ride",
           "scratched": false,
           "jockey_full": "石田拓郎",
-          "trainer_full": null
+          "trainer_full": "高橋文雅"
         },
         {
           "horse_id": "2023106836",
@@ -17923,7 +17923,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-21 14:10:38 JST"
+      "fetched_at": "2026-12-21 15:11:00 JST"
     },
     {
       "race_id": "202607040609",
@@ -18262,7 +18262,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-21 14:10:38 JST"
+      "fetched_at": "2026-12-21 15:11:00 JST"
     },
     {
       "race_id": "202607040610",
@@ -18297,7 +18297,7 @@
           "dam": "クラッシーシャーロット",
           "broodmare_sire": "A.P. Indy",
           "scratched": false,
-          "jockey_full": null,
+          "jockey_full": "細川智史",
           "trainer_full": null
         },
         {
@@ -18561,7 +18561,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-21 14:10:38 JST"
+      "fetched_at": "2026-12-21 15:11:00 JST"
     },
     {
       "race_id": "202607040611",
@@ -18900,7 +18900,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-21 14:10:38 JST"
+      "fetched_at": "2026-12-21 15:11:00 JST"
     },
     {
       "race_id": "202607040612",
@@ -19136,7 +19136,7 @@
           "broodmare_sire": "サクラバクシンオー",
           "scratched": false,
           "jockey_full": "菱田裕二",
-          "trainer_full": null
+          "trainer_full": "手塚貴徳"
         },
         {
           "horse_id": "2023101844",
@@ -19256,7 +19256,7 @@
           "broodmare_sire": "フジキセキ",
           "scratched": false,
           "jockey_full": null,
-          "trainer_full": null
+          "trainer_full": "手塚貴徳"
         },
         {
           "horse_id": "2019101873",
@@ -19279,7 +19279,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-21 14:10:38 JST"
+      "fetched_at": "2026-12-21 15:11:00 JST"
     },
     {
       "race_id": "202609050601",
@@ -19498,7 +19498,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-21 14:10:38 JST"
+      "fetched_at": "2026-12-21 15:11:00 JST"
     },
     {
       "race_id": "202609050602",
@@ -19837,7 +19837,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-21 14:10:38 JST"
+      "fetched_at": "2026-12-21 15:11:00 JST"
     },
     {
       "race_id": "202609050603",
@@ -20216,7 +20216,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-21 14:10:38 JST"
+      "fetched_at": "2026-12-21 15:11:00 JST"
     },
     {
       "race_id": "202609050604",
@@ -20435,7 +20435,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-21 14:10:38 JST"
+      "fetched_at": "2026-12-21 15:11:00 JST"
     },
     {
       "race_id": "202609050605",
@@ -20491,7 +20491,7 @@
           "broodmare_sire": "ダイタクリーヴァ",
           "scratched": false,
           "jockey_full": "横山琉人",
-          "trainer_full": null
+          "trainer_full": "辻哲英"
         },
         {
           "horse_id": "2024105956",
@@ -20714,7 +20714,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-21 14:10:38 JST"
+      "fetched_at": "2026-12-21 15:11:00 JST"
     },
     {
       "race_id": "202609050606",
@@ -20870,7 +20870,7 @@
           "broodmare_sire": "ロードカナロア",
           "scratched": false,
           "jockey_full": "永島まなみ",
-          "trainer_full": null
+          "trainer_full": "勢司和浩"
         },
         {
           "horse_id": "2024102309",
@@ -21013,7 +21013,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-21 14:10:38 JST"
+      "fetched_at": "2026-12-21 15:11:00 JST"
     },
     {
       "race_id": "202609050607",
@@ -21392,7 +21392,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-21 14:10:38 JST"
+      "fetched_at": "2026-12-21 15:11:00 JST"
     },
     {
       "race_id": "202609050608",
@@ -21671,7 +21671,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-21 14:10:38 JST"
+      "fetched_at": "2026-12-21 15:11:00 JST"
     },
     {
       "race_id": "202609050609",
@@ -21930,7 +21930,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-21 14:10:38 JST"
+      "fetched_at": "2026-12-21 15:11:00 JST"
     },
     {
       "race_id": "202609050610",
@@ -22146,7 +22146,7 @@
           "broodmare_sire": "ワイルドラッシュ",
           "scratched": false,
           "jockey_full": null,
-          "trainer_full": null
+          "trainer_full": "辻哲英"
         },
         {
           "horse_id": "2018105431",
@@ -22269,7 +22269,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-21 14:10:38 JST"
+      "fetched_at": "2026-12-21 15:11:00 JST"
     },
     {
       "race_id": "202609050611",
@@ -22648,7 +22648,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-21 14:10:38 JST"
+      "fetched_at": "2026-12-21 15:11:00 JST"
     },
     {
       "race_id": "202609050612",
@@ -23027,7 +23027,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-21 14:10:38 JST"
+      "fetched_at": "2026-12-21 15:11:00 JST"
     },
     {
       "race_id": "202606050709",
@@ -23263,7 +23263,7 @@
           "broodmare_sire": "ロードカナロア",
           "scratched": false,
           "jockey_full": "河原田菜々",
-          "trainer_full": null
+          "trainer_full": "菊川正達"
         },
         {
           "horse_id": "2023100169",
@@ -23323,7 +23323,7 @@
           "broodmare_sire": "ディープインパクト",
           "scratched": false,
           "jockey_full": "横山武史",
-          "trainer_full": null
+          "trainer_full": "高橋文雅"
         },
         {
           "horse_id": "2019101643",
@@ -23362,7 +23362,7 @@
           "dam": "ヒラボクロマンス",
           "broodmare_sire": "アグネスデジタル",
           "scratched": false,
-          "jockey_full": null,
+          "jockey_full": "野畑凌",
           "trainer_full": null
         },
         {
@@ -23443,7 +23443,7 @@
           "broodmare_sire": "Kodiac",
           "scratched": false,
           "jockey_full": "佐藤翔馬",
-          "trainer_full": null
+          "trainer_full": "伊藤圭三"
         },
         {
           "horse_id": "2022101405",
@@ -23486,7 +23486,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-21 14:10:38 JST"
+      "fetched_at": "2026-12-21 15:11:00 JST"
     },
     {
       "race_id": "202606050710",
@@ -23521,7 +23521,7 @@
           "dam": "クラリネット",
           "broodmare_sire": "Giant's Causeway",
           "scratched": false,
-          "jockey_full": null,
+          "jockey_full": "草野太郎",
           "trainer_full": null
         },
         {
@@ -23561,7 +23561,7 @@
           "dam": "メジロスプレンダー",
           "broodmare_sire": "シンボリクリスエス",
           "scratched": false,
-          "jockey_full": null,
+          "jockey_full": "森一馬",
           "trainer_full": null
         },
         {
@@ -23662,7 +23662,7 @@
           "broodmare_sire": "クロフネ",
           "scratched": false,
           "jockey_full": "大江原圭",
-          "trainer_full": null
+          "trainer_full": "西田雄一郎"
         },
         {
           "horse_id": "2018104261",
@@ -23725,7 +23725,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-21 14:10:38 JST"
+      "fetched_at": "2026-12-21 15:11:00 JST"
     },
     {
       "race_id": "202606050711",
@@ -24000,7 +24000,7 @@
           "dam": "ノームコア",
           "broodmare_sire": "ハービンジャー",
           "scratched": false,
-          "jockey_full": null,
+          "jockey_full": "Ｃ．デムーロ",
           "trainer_full": null
         },
         {
@@ -24164,7 +24164,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-21 14:10:38 JST"
+      "fetched_at": "2026-12-21 15:11:00 JST"
     },
     {
       "race_id": "202606050712",
@@ -24380,7 +24380,7 @@
           "broodmare_sire": "キングカメハメハ",
           "scratched": false,
           "jockey_full": "藤懸貴志",
-          "trainer_full": null
+          "trainer_full": "奥平雅士"
         },
         {
           "horse_id": "2023107389",
@@ -24500,7 +24500,7 @@
           "broodmare_sire": "キングカメハメハ",
           "scratched": false,
           "jockey_full": "横山武史",
-          "trainer_full": null
+          "trainer_full": "伊藤圭三"
         },
         {
           "horse_id": "2021104976",
@@ -24563,7 +24563,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-21 14:10:38 JST"
+      "fetched_at": "2026-12-21 15:11:00 JST"
     },
     {
       "race_id": "202609050709",
@@ -24698,7 +24698,7 @@
           "dam": "マリノエクスプレス",
           "broodmare_sire": "フリオーソ",
           "scratched": false,
-          "jockey_full": null,
+          "jockey_full": "田辺裕信",
           "trainer_full": null
         },
         {
@@ -24782,7 +24782,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-21 14:10:38 JST"
+      "fetched_at": "2026-12-21 15:11:00 JST"
     },
     {
       "race_id": "202609050710",
@@ -25061,7 +25061,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-21 14:10:38 JST"
+      "fetched_at": "2026-12-21 15:11:00 JST"
     },
     {
       "race_id": "202609050711",
@@ -25400,7 +25400,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-21 14:10:38 JST"
+      "fetched_at": "2026-12-21 15:11:00 JST"
     },
     {
       "race_id": "202606050808",
@@ -25556,7 +25556,7 @@
           "broodmare_sire": "ダンスインザダーク",
           "scratched": false,
           "jockey_full": "国分優作",
-          "trainer_full": null
+          "trainer_full": "畠山吉宏"
         },
         {
           "horse_id": "2020106131",
@@ -25576,7 +25576,7 @@
           "broodmare_sire": "バトルプラン",
           "scratched": false,
           "jockey_full": "菊沢一樹",
-          "trainer_full": null
+          "trainer_full": "清水英克"
         },
         {
           "horse_id": "2023104346",
@@ -25616,7 +25616,7 @@
           "broodmare_sire": "ヴィクトワールピサ",
           "scratched": false,
           "jockey_full": "大野拓弥",
-          "trainer_full": null
+          "trainer_full": "杉浦宏昭"
         },
         {
           "horse_id": "2021101603",
@@ -25635,8 +25635,8 @@
           "dam": "トーホウアマポーラ",
           "broodmare_sire": "フジキセキ",
           "scratched": false,
-          "jockey_full": null,
-          "trainer_full": null
+          "jockey_full": "Ｊ．モレイラ",
+          "trainer_full": "小手川準"
         },
         {
           "horse_id": "2022106975",
@@ -25676,7 +25676,7 @@
           "broodmare_sire": "キングカメハメハ",
           "scratched": false,
           "jockey_full": "岩田康誠",
-          "trainer_full": null
+          "trainer_full": "中舘英二"
         },
         {
           "horse_id": "2023107362",
@@ -25695,7 +25695,7 @@
           "dam": "ロッテンマイヤー",
           "broodmare_sire": "クロフネ",
           "scratched": false,
-          "jockey_full": null,
+          "jockey_full": "Ｃ．デムーロ",
           "trainer_full": null
         },
         {
@@ -25715,7 +25715,7 @@
           "dam": "トウカイシェーン",
           "broodmare_sire": "ダイワメジャー",
           "scratched": false,
-          "jockey_full": null,
+          "jockey_full": "田辺裕信",
           "trainer_full": null
         },
         {
@@ -25776,7 +25776,7 @@
           "broodmare_sire": "ブラックタイド",
           "scratched": false,
           "jockey_full": "木幡初也",
-          "trainer_full": null
+          "trainer_full": "竹内正洋"
         },
         {
           "horse_id": "2022103310",
@@ -25819,7 +25819,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-21 14:10:38 JST"
+      "fetched_at": "2026-12-21 15:11:00 JST"
     },
     {
       "race_id": "202606050809",
@@ -25914,7 +25914,7 @@
           "dam": "カラライナ",
           "broodmare_sire": "Curlin",
           "scratched": false,
-          "jockey_full": null,
+          "jockey_full": "Ｒ．ムーア",
           "trainer_full": null
         },
         {
@@ -26075,7 +26075,7 @@
           "broodmare_sire": "ディープインパクト",
           "scratched": false,
           "jockey_full": "大野拓弥",
-          "trainer_full": null
+          "trainer_full": "辻哲英"
         },
         {
           "horse_id": "2022103406",
@@ -26118,7 +26118,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-21 14:10:38 JST"
+      "fetched_at": "2026-12-21 15:11:00 JST"
     },
     {
       "race_id": "202606050810",
@@ -26154,7 +26154,7 @@
           "broodmare_sire": "ゴールドアリュール",
           "scratched": false,
           "jockey_full": "佐々木大輔",
-          "trainer_full": null
+          "trainer_full": "田中剛"
         },
         {
           "horse_id": "2021104745",
@@ -26294,7 +26294,7 @@
           "broodmare_sire": "トワイニング",
           "scratched": false,
           "jockey_full": "上野翔",
-          "trainer_full": null
+          "trainer_full": "伊藤圭三"
         },
         {
           "horse_id": "2020105415",
@@ -26353,7 +26353,7 @@
           "dam": "ハウオリ",
           "broodmare_sire": "キングカメハメハ",
           "scratched": false,
-          "jockey_full": null,
+          "jockey_full": "Ｒ．キング",
           "trainer_full": null
         },
         {
@@ -26394,7 +26394,7 @@
           "broodmare_sire": "ブラックタイド",
           "scratched": false,
           "jockey_full": "中山遥人",
-          "trainer_full": null
+          "trainer_full": "小手川準"
         },
         {
           "horse_id": "2022101626",
@@ -26454,7 +26454,7 @@
           "broodmare_sire": "キングヘイロー",
           "scratched": false,
           "jockey_full": "Ｔ．マーカンド",
-          "trainer_full": null
+          "trainer_full": "伊藤圭三"
         },
         {
           "horse_id": "2022100071",
@@ -26477,7 +26477,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-21 14:10:38 JST"
+      "fetched_at": "2026-12-21 15:11:00 JST"
     },
     {
       "race_id": "202606050811",
@@ -26612,7 +26612,7 @@
           "dam": "ライジングクロス",
           "broodmare_sire": "Cape Cross",
           "scratched": false,
-          "jockey_full": null,
+          "jockey_full": "Ｃ．デムーロ",
           "trainer_full": null
         },
         {
@@ -26652,7 +26652,7 @@
           "dam": "Gouache",
           "broodmare_sire": "Shamardal",
           "scratched": false,
-          "jockey_full": null,
+          "jockey_full": "Ｃ．スミヨン",
           "trainer_full": null
         },
         {
@@ -26916,7 +26916,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-21 14:10:38 JST"
+      "fetched_at": "2026-12-21 15:11:00 JST"
     },
     {
       "race_id": "202606050812",
@@ -26952,7 +26952,7 @@
           "broodmare_sire": "ゴールドアリュール",
           "scratched": false,
           "jockey_full": "佐々木大輔",
-          "trainer_full": null
+          "trainer_full": "田中剛"
         },
         {
           "horse_id": "2020107121",
@@ -27132,7 +27132,7 @@
           "broodmare_sire": "Frankel",
           "scratched": false,
           "jockey_full": "Ｃ．ルメール",
-          "trainer_full": null
+          "trainer_full": "辻哲英"
         },
         {
           "horse_id": "2021105601",
@@ -27311,8 +27311,8 @@
           "dam": "レオフラッパー",
           "broodmare_sire": "ステイゴールド",
           "scratched": false,
-          "jockey_full": null,
-          "trainer_full": null
+          "jockey_full": "田辺裕信",
+          "trainer_full": "杉浦宏昭"
         },
         {
           "horse_id": "2022104988",
@@ -27331,11 +27331,11 @@
           "dam": "フィニフティ",
           "broodmare_sire": "ディープインパクト",
           "scratched": false,
-          "jockey_full": null,
+          "jockey_full": "Ｃ．デムーロ",
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-21 14:10:38 JST"
+      "fetched_at": "2026-12-21 15:11:00 JST"
     },
     {
       "race_id": "202609050809",
@@ -27450,7 +27450,7 @@
           "dam": "パープルセイル",
           "broodmare_sire": "フジキセキ",
           "scratched": false,
-          "jockey_full": null,
+          "jockey_full": "Ｃ．デムーロ",
           "trainer_full": null
         },
         {
@@ -27674,7 +27674,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-21 14:10:38 JST"
+      "fetched_at": "2026-12-21 15:11:00 JST"
     },
     {
       "race_id": "202609050810",
@@ -27749,7 +27749,7 @@
           "dam": "クロウキャニオン",
           "broodmare_sire": "フレンチデピュティ",
           "scratched": false,
-          "jockey_full": null,
+          "jockey_full": "Ｊ．モレイラ",
           "trainer_full": null
         },
         {
@@ -27850,7 +27850,7 @@
           "broodmare_sire": "アグネスデジタル",
           "scratched": false,
           "jockey_full": "木幡巧也",
-          "trainer_full": null
+          "trainer_full": "畠山吉宏"
         },
         {
           "horse_id": "2020106966",
@@ -27953,7 +27953,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-21 14:10:38 JST"
+      "fetched_at": "2026-12-21 15:11:00 JST"
     },
     {
       "race_id": "202609050811",
@@ -28048,7 +28048,7 @@
           "dam": "レゼトワール",
           "broodmare_sire": "ファスリエフ",
           "scratched": false,
-          "jockey_full": null,
+          "jockey_full": "Ｒ．キング",
           "trainer_full": null
         },
         {
@@ -28312,7 +28312,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-21 14:10:38 JST"
+      "fetched_at": "2026-12-21 15:11:00 JST"
     },
     {
       "race_id": "202609050812",
@@ -28488,7 +28488,7 @@
           "broodmare_sire": "ブラックタイド",
           "scratched": false,
           "jockey_full": "中山遥人",
-          "trainer_full": null
+          "trainer_full": "小手川準"
         },
         {
           "horse_id": "2022106603",
@@ -28528,7 +28528,7 @@
           "broodmare_sire": "Thewayyouare",
           "scratched": false,
           "jockey_full": "岩田康誠",
-          "trainer_full": null
+          "trainer_full": "辻哲英"
         },
         {
           "horse_id": "2018100442",
@@ -28591,7 +28591,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-21 14:10:38 JST"
+      "fetched_at": "2026-12-21 15:11:00 JST"
     }
   ]
 }
