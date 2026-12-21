@@ -1,10 +1,9 @@
 {
-  "updated_at": "2026-12-20 20:39:15 JST",
-  "mode": "results",
+  "updated_at": "2026-12-21 09:11:47 JST",
+  "mode": "baba",
   "ok": true,
   "counts": {
-    "race_ids_found": 72,
-    "results_fetched": 72
+    "cushion_missing_fresh": 0
   },
   "baba_measured": {
     "中山": [
@@ -22,8 +21,6 @@
   },
   "problems": [],
   "notes": [
-    "名簿: jockey 01212 の取得に失敗: 403 Client Error: Forbidden for url: https://db.netkeiba.com/jockey/01212/",
-    "名簿: jockey 01193 の取得に失敗: 403 Client Error: Forbidden for url: https://db.netkeiba.com/jockey/01193/",
-    "名簿: jockey 01220 の取得に失敗: 403 Client Error: Forbidden for url: https://db.netkeiba.com/jockey/01220/"
+    "baba: 直近の開催日が 20261226 のため、馬場の取得をスキップしました"
   ]
 }
