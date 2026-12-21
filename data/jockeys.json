@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21 10:39:54 JST",
+  "updated_at": "2026-12-21 12:03:23 JST",
   "items": {
     "00422": {
       "short": "内田博",
@@ -205,8 +205,9 @@
     },
     "01112": {
       "short": "荻野琢",
-      "full": "",
-      "fails": 0
+      "full": "荻野琢真",
+      "fails": 0,
+      "name_check": true
     },
     "01113": {
       "short": "草野",
@@ -226,8 +227,9 @@
     },
     "01119": {
       "short": "伊藤",
-      "full": "",
-      "fails": 0
+      "full": "伊藤工真",
+      "fails": 0,
+      "name_check": true
     },
     "01120": {
       "short": "大江圭",
@@ -255,8 +257,9 @@
     },
     "01125": {
       "short": "国分優",
-      "full": "",
-      "fails": 0
+      "full": "国分優作",
+      "fails": 0,
+      "name_check": true
     },
     "01126": {
       "short": "松山",
@@ -276,8 +279,9 @@
     },
     "01130": {
       "short": "高倉",
-      "full": "",
-      "fails": 0
+      "full": "高倉稜",
+      "fails": 0,
+      "name_check": true
     },
     "01134": {
       "short": "嶋田",
@@ -293,8 +297,9 @@
     },
     "01138": {
       "short": "藤懸",
-      "full": "",
-      "fails": 0
+      "full": "藤懸貴志",
+      "fails": 0,
+      "name_check": true
     },
     "01139": {
       "short": "森一",
@@ -315,8 +320,9 @@
     },
     "01143": {
       "short": "原田和",
-      "full": "",
-      "fails": 0
+      "full": "原田和真",
+      "fails": 0,
+      "name_check": true
     },
     "01144": {
       "short": "菱田",
@@ -326,8 +332,9 @@
     },
     "01147": {
       "short": "城戸",
-      "full": "",
-      "fails": 0
+      "full": "城戸義政",
+      "fails": 0,
+      "name_check": true
     },
     "01149": {
       "short": "伴",
@@ -343,8 +350,9 @@
     },
     "01151": {
       "short": "井上",
-      "full": "",
-      "fails": 0
+      "full": "井上敏樹",
+      "fails": 0,
+      "name_check": true
     },
     "01152": {
       "short": "小崎",
@@ -408,8 +416,9 @@
     },
     "01166": {
       "short": "川又",
-      "full": "",
-      "fails": 0
+      "full": "川又賢治",
+      "fails": 0,
+      "name_check": true
     },
     "01167": {
       "short": "木幡育",
@@ -419,8 +428,9 @@
     },
     "01168": {
       "short": "富田",
-      "full": "",
-      "fails": 0
+      "full": "富田暁",
+      "fails": 0,
+      "name_check": true
     },
     "01169": {
       "short": "武藤",
@@ -448,13 +458,15 @@
     },
     "01176": {
       "short": "亀田",
-      "full": "",
-      "fails": 0
+      "full": "亀田温心",
+      "fails": 0,
+      "name_check": true
     },
     "01178": {
       "short": "斎藤",
-      "full": "",
-      "fails": 0
+      "full": "斎藤新",
+      "fails": 0,
+      "name_check": true
     },
     "01179": {
       "short": "菅原明",
@@ -470,8 +482,9 @@
     },
     "01182": {
       "short": "泉谷",
-      "full": "",
-      "fails": 0
+      "full": "泉谷楓真",
+      "fails": 0,
+      "name_check": true
     },
     "01183": {
       "short": "小林脩",
@@ -517,8 +530,9 @@
     },
     "01191": {
       "short": "松本",
-      "full": "",
-      "fails": 0
+      "full": "松本大輝",
+      "fails": 0,
+      "name_check": true
     },
     "01192": {
       "short": "横山琉",
@@ -533,8 +547,9 @@
     },
     "01194": {
       "short": "大久保",
-      "full": "",
-      "fails": 0
+      "full": "大久保友雅",
+      "fails": 0,
+      "name_check": true
     },
     "01195": {
       "short": "川端",
@@ -561,18 +576,21 @@
     },
     "01201": {
       "short": "水沼",
-      "full": "",
-      "fails": 0
+      "full": "水沼元輝",
+      "fails": 0,
+      "name_check": true
     },
     "01203": {
       "short": "石田",
-      "full": "",
-      "fails": 0
+      "full": "石田拓郎",
+      "fails": 0,
+      "name_check": true
     },
     "01204": {
       "short": "河原田",
-      "full": "",
-      "fails": 2
+      "full": "河原田菜々",
+      "fails": 0,
+      "name_check": true
     },
     "01206": {
       "short": "小林美",
@@ -628,8 +646,9 @@
     },
     "01218": {
       "short": "遠藤",
-      "full": "",
-      "fails": 0
+      "full": "遠藤汰月",
+      "fails": 0,
+      "name_check": true
     },
     "01219": {
       "short": "谷原",
@@ -639,13 +658,15 @@
     },
     "01220": {
       "short": "田山",
-      "full": "",
-      "fails": 1
+      "full": "田山旺佑",
+      "fails": 0,
+      "name_check": true
     },
     "01222": {
       "short": "森田",
-      "full": "",
-      "fails": 0
+      "full": "森田誠也",
+      "fails": 0,
+      "name_check": true
     },
     "01223": {
       "short": "和田陽",
@@ -727,8 +748,9 @@
     },
     "05638": {
       "short": "塚本征",
-      "full": "",
-      "fails": 0
+      "full": "塚本征吾",
+      "fails": 0,
+      "name_check": true
     },
     "05643": {
       "short": "キング",
@@ -737,8 +759,9 @@
     },
     "05670": {
       "short": "新庄海",
-      "full": "",
-      "fails": 0
+      "full": "新庄海誠",
+      "fails": 0,
+      "name_check": true
     },
     "05678": {
       "short": "プーシ",
@@ -748,38 +771,45 @@
     },
     "05684": {
       "short": "松本一",
-      "full": "",
-      "fails": 0
+      "full": "松本一心",
+      "fails": 0,
+      "name_check": true
     },
     "05686": {
       "short": "藤田駕",
-      "full": "",
-      "fails": 0
+      "full": "藤田凌駕",
+      "fails": 0,
+      "name_check": true
     },
     "05692": {
       "short": "長谷蓮",
-      "full": "",
-      "fails": 0
+      "full": "長谷川蓮",
+      "fails": 0,
+      "name_check": true
     },
     "05699": {
       "short": "中山遥",
-      "full": "",
-      "fails": 0
+      "full": "中山遥人",
+      "fails": 0,
+      "name_check": true
     },
     "05700": {
       "short": "高橋優",
-      "full": "",
-      "fails": 0
+      "full": "高橋優",
+      "fails": 0,
+      "name_check": true
     },
     "05701": {
       "short": "加藤雄",
-      "full": "",
-      "fails": 0
+      "full": "加藤雄真",
+      "fails": 0,
+      "name_check": true
     },
     "05702": {
       "short": "近藤翔",
-      "full": "",
-      "fails": 0
+      "full": "近藤翔月",
+      "fails": 0,
+      "name_check": true
     }
   }
 }
