@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26 15:22:45 JST",
+  "updated_at": "2026-12-26 16:40:48 JST",
   "mode": "shutuba",
   "ok": false,
   "counts": {
@@ -17,16 +17,16 @@
     ]
   },
   "problems": [
-    "日付 20261224 のレース一覧を取得できませんでした: 403 Client Error: Forbidden for url: https://race.sp.netkeiba.com/?pid=race_list&kaisai_date=20261224",
-    "日付 20261225 のレース一覧を取得できませんでした: 403 Client Error: Forbidden for url: https://race.sp.netkeiba.com/?pid=race_list&kaisai_date=20261225",
-    "日付 20261226 のレース一覧を取得できませんでした: 403 Client Error: Forbidden for url: https://race.sp.netkeiba.com/?pid=race_list&kaisai_date=20261226",
-    "日付 20261227 のレース一覧を取得できませんでした: 403 Client Error: Forbidden for url: https://race.sp.netkeiba.com/?pid=race_list&kaisai_date=20261227",
-    "日付 20261228 のレース一覧を取得できませんでした: 403 Client Error: Forbidden for url: https://race.sp.netkeiba.com/?pid=race_list&kaisai_date=20261228",
-    "日付 20261229 のレース一覧を取得できませんでした: 403 Client Error: Forbidden for url: https://race.sp.netkeiba.com/?pid=race_list&kaisai_date=20261229",
-    "日付 20261230 のレース一覧を取得できませんでした: 403 Client Error: Forbidden for url: https://race.sp.netkeiba.com/?pid=race_list&kaisai_date=20261230",
-    "日付 20261231 のレース一覧を取得できませんでした: 403 Client Error: Forbidden for url: https://race.sp.netkeiba.com/?pid=race_list&kaisai_date=20261231",
-    "日付 20270101 のレース一覧を取得できませんでした: 403 Client Error: Forbidden for url: https://race.sp.netkeiba.com/?pid=race_list&kaisai_date=20270101",
-    "日付 20270102 のレース一覧を取得できませんでした: 403 Client Error: Forbidden for url: https://race.sp.netkeiba.com/?pid=race_list&kaisai_date=20270102",
+    "日付 20261224 のレース一覧を取得できませんでした: 400 Client Error: Bad Request for url: https://race.sp.netkeiba.com/?pid=race_list&kaisai_date=20261224",
+    "日付 20261225 のレース一覧を取得できませんでした: 400 Client Error: Bad Request for url: https://race.sp.netkeiba.com/?pid=race_list&kaisai_date=20261225",
+    "日付 20261226 のレース一覧を取得できませんでした: 400 Client Error: Bad Request for url: https://race.sp.netkeiba.com/?pid=race_list&kaisai_date=20261226",
+    "日付 20261227 のレース一覧を取得できませんでした: 400 Client Error: Bad Request for url: https://race.sp.netkeiba.com/?pid=race_list&kaisai_date=20261227",
+    "日付 20261228 のレース一覧を取得できませんでした: 400 Client Error: Bad Request for url: https://race.sp.netkeiba.com/?pid=race_list&kaisai_date=20261228",
+    "日付 20261229 のレース一覧を取得できませんでした: 400 Client Error: Bad Request for url: https://race.sp.netkeiba.com/?pid=race_list&kaisai_date=20261229",
+    "日付 20261230 のレース一覧を取得できませんでした: 400 Client Error: Bad Request for url: https://race.sp.netkeiba.com/?pid=race_list&kaisai_date=20261230",
+    "日付 20261231 のレース一覧を取得できませんでした: 400 Client Error: Bad Request for url: https://race.sp.netkeiba.com/?pid=race_list&kaisai_date=20261231",
+    "日付 20270101 のレース一覧を取得できませんでした: 400 Client Error: Bad Request for url: https://race.sp.netkeiba.com/?pid=race_list&kaisai_date=20270101",
+    "日付 20270102 のレース一覧を取得できませんでした: 400 Client Error: Bad Request for url: https://race.sp.netkeiba.com/?pid=race_list&kaisai_date=20270102",
     "対象日のrace_idが1件も見つかりませんでした",
     "出馬表が1件も取得できませんでした"
   ],
