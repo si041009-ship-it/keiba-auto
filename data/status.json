@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-26 16:40:48 JST",
+  "updated_at": "2026-12-26 17:29:36 JST",
   "mode": "shutuba",
-  "ok": false,
+  "ok": true,
   "counts": {
-    "race_ids_found": 0,
-    "shutuba_fetched": 0
+    "race_ids_found": 48,
+    "shutuba_fetched": 48
   },
   "baba_measured": {
     "中山": [
@@ -16,19 +16,10 @@
       "2026/12/26 07:30"
     ]
   },
-  "problems": [
-    "日付 20261224 のレース一覧を取得できませんでした: 400 Client Error: Bad Request for url: https://race.sp.netkeiba.com/?pid=race_list&kaisai_date=20261224",
-    "日付 20261225 のレース一覧を取得できませんでした: 400 Client Error: Bad Request for url: https://race.sp.netkeiba.com/?pid=race_list&kaisai_date=20261225",
-    "日付 20261226 のレース一覧を取得できませんでした: 400 Client Error: Bad Request for url: https://race.sp.netkeiba.com/?pid=race_list&kaisai_date=20261226",
-    "日付 20261227 のレース一覧を取得できませんでした: 400 Client Error: Bad Request for url: https://race.sp.netkeiba.com/?pid=race_list&kaisai_date=20261227",
-    "日付 20261228 のレース一覧を取得できませんでした: 400 Client Error: Bad Request for url: https://race.sp.netkeiba.com/?pid=race_list&kaisai_date=20261228",
-    "日付 20261229 のレース一覧を取得できませんでした: 400 Client Error: Bad Request for url: https://race.sp.netkeiba.com/?pid=race_list&kaisai_date=20261229",
-    "日付 20261230 のレース一覧を取得できませんでした: 400 Client Error: Bad Request for url: https://race.sp.netkeiba.com/?pid=race_list&kaisai_date=20261230",
-    "日付 20261231 のレース一覧を取得できませんでした: 400 Client Error: Bad Request for url: https://race.sp.netkeiba.com/?pid=race_list&kaisai_date=20261231",
-    "日付 20270101 のレース一覧を取得できませんでした: 400 Client Error: Bad Request for url: https://race.sp.netkeiba.com/?pid=race_list&kaisai_date=20270101",
-    "日付 20270102 のレース一覧を取得できませんでした: 400 Client Error: Bad Request for url: https://race.sp.netkeiba.com/?pid=race_list&kaisai_date=20270102",
-    "対象日のrace_idが1件も見つかりませんでした",
-    "出馬表が1件も取得できませんでした"
-  ],
-  "notes": []
+  "problems": [],
+  "notes": [
+    "名簿: trainer 01189 の取得に失敗: 403 Client Error: Forbidden for url: https://db.netkeiba.com/trainer/01189/",
+    "名簿: trainer 01100 の取得に失敗: 403 Client Error: Forbidden for url: https://db.netkeiba.com/trainer/01100/",
+    "名簿: trainer 01143 の取得に失敗: 403 Client Error: Forbidden for url: https://db.netkeiba.com/trainer/01143/"
+  ]
 }

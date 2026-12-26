@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26 14:27:41 JST",
+  "updated_at": "2026-12-26 17:29:35 JST",
   "races": [
     {
       "race_id": "202606050701",
@@ -338,7 +338,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-26 14:27:41 JST"
+      "fetched_at": "2026-12-26 17:29:35 JST"
     },
     {
       "race_id": "202606050702",
@@ -677,7 +677,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-26 14:27:41 JST"
+      "fetched_at": "2026-12-26 17:29:35 JST"
     },
     {
       "race_id": "202606050703",
@@ -1016,7 +1016,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-26 14:27:41 JST"
+      "fetched_at": "2026-12-26 17:29:35 JST"
     },
     {
       "race_id": "202606050704",
@@ -1395,7 +1395,7 @@
           "trainer_full": "菊沢隆徳"
         }
       ],
-      "fetched_at": "2026-12-26 14:27:41 JST"
+      "fetched_at": "2026-12-26 17:29:35 JST"
     },
     {
       "race_id": "202606050705",
@@ -1734,7 +1734,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-26 14:27:41 JST"
+      "fetched_at": "2026-12-26 17:29:35 JST"
     },
     {
       "race_id": "202606050706",
@@ -2073,7 +2073,7 @@
           "trainer_full": "杉浦宏昭"
         }
       ],
-      "fetched_at": "2026-12-26 14:27:41 JST"
+      "fetched_at": "2026-12-26 17:29:35 JST"
     },
     {
       "race_id": "202606050707",
@@ -2452,7 +2452,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-26 14:27:41 JST"
+      "fetched_at": "2026-12-26 17:29:35 JST"
     },
     {
       "race_id": "202606050708",
@@ -2791,7 +2791,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-26 14:27:41 JST"
+      "fetched_at": "2026-12-26 17:29:35 JST"
     },
     {
       "race_id": "202606050709",
@@ -3130,7 +3130,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-26 14:27:41 JST"
+      "fetched_at": "2026-12-26 17:29:35 JST"
     },
     {
       "race_id": "202606050710",
@@ -3145,7 +3145,7 @@
       "surface": "障",
       "distance": 4100,
       "start_time": "15:01",
-      "condition": "15:01発走 / 障4100m 芝 / 予報 稍 / 直線：弱向風",
+      "condition": "15:01発走 / 障4100m 芝 / 稍 / 直線：中横風",
       "waku_confirmed": true,
       "horses": [
         {
@@ -3349,7 +3349,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-26 14:27:41 JST"
+      "fetched_at": "2026-12-26 17:29:35 JST"
     },
     {
       "race_id": "202606050711",
@@ -3364,7 +3364,7 @@
       "surface": "芝",
       "distance": 2000,
       "start_time": "15:45",
-      "condition": "15:45発走 / 芝2000m 右 A / 予報 稍 / 直線：弱向風",
+      "condition": "15:45発走 / 芝2000m 右 A / 稍 / 直線：中横風",
       "waku_confirmed": true,
       "horses": [
         {
@@ -3708,7 +3708,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-26 14:27:41 JST"
+      "fetched_at": "2026-12-26 17:29:35 JST"
     },
     {
       "race_id": "202606050712",
@@ -3723,7 +3723,7 @@
       "surface": "芝",
       "distance": 2500,
       "start_time": "16:25",
-      "condition": "16:25発走 / 芝2500m 右 A / 予報 稍 / 直線：弱向風",
+      "condition": "16:25発走 / 芝2500m 右 A / 稍 / 直線：中横風",
       "waku_confirmed": true,
       "horses": [
         {
@@ -4047,7 +4047,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-26 14:27:41 JST"
+      "fetched_at": "2026-12-26 17:29:35 JST"
     },
     {
       "race_id": "202609050701",
@@ -4386,7 +4386,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-26 14:27:41 JST"
+      "fetched_at": "2026-12-26 17:29:35 JST"
     },
     {
       "race_id": "202609050702",
@@ -4765,7 +4765,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-26 14:27:41 JST"
+      "fetched_at": "2026-12-26 17:29:35 JST"
     },
     {
       "race_id": "202609050703",
@@ -5064,7 +5064,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-26 14:27:41 JST"
+      "fetched_at": "2026-12-26 17:29:35 JST"
     },
     {
       "race_id": "202609050704",
@@ -5443,7 +5443,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-26 14:27:41 JST"
+      "fetched_at": "2026-12-26 17:29:35 JST"
     },
     {
       "race_id": "202609050705",
@@ -5682,7 +5682,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-26 14:27:41 JST"
+      "fetched_at": "2026-12-26 17:29:35 JST"
     },
     {
       "race_id": "202609050706",
@@ -6001,7 +6001,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-26 14:27:41 JST"
+      "fetched_at": "2026-12-26 17:29:35 JST"
     },
     {
       "race_id": "202609050707",
@@ -6300,7 +6300,7 @@
           "trainer_full": "畠山吉宏"
         }
       ],
-      "fetched_at": "2026-12-26 14:27:41 JST"
+      "fetched_at": "2026-12-26 17:29:35 JST"
     },
     {
       "race_id": "202609050708",
@@ -6459,7 +6459,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-26 14:27:41 JST"
+      "fetched_at": "2026-12-26 17:29:35 JST"
     },
     {
       "race_id": "202609050709",
@@ -6798,7 +6798,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-26 14:27:41 JST"
+      "fetched_at": "2026-12-26 17:29:35 JST"
     },
     {
       "race_id": "202609050710",
@@ -6813,7 +6813,7 @@
       "surface": "ダ",
       "distance": 1800,
       "start_time": "14:45",
-      "condition": "14:45発走 / ダ1800m 右 / 予報 重 / 直線：弱横風",
+      "condition": "14:45発走 / ダ1800m 右 / 重 / 直線：中向風",
       "waku_confirmed": true,
       "horses": [
         {
@@ -7052,12 +7052,12 @@
           "sire": "サトノダイヤモンド",
           "dam": "アルボナンザ",
           "broodmare_sire": "キングカメハメハ",
-          "scratched": false,
+          "scratched": true,
           "jockey_full": "田口貫太",
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-26 14:27:41 JST"
+      "fetched_at": "2026-12-26 17:29:35 JST"
     },
     {
       "race_id": "202609050711",
@@ -7072,7 +7072,7 @@
       "surface": "芝",
       "distance": 1400,
       "start_time": "15:20",
-      "condition": "15:20発走 / 芝1400m 右 B / 予報 稍 / 直線：弱横風",
+      "condition": "15:20発走 / 芝1400m 右 B / 稍 / 直線：中向風",
       "waku_confirmed": true,
       "horses": [
         {
@@ -7356,7 +7356,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-26 14:27:41 JST"
+      "fetched_at": "2026-12-26 17:29:35 JST"
     },
     {
       "race_id": "202609050712",
@@ -7371,7 +7371,7 @@
       "surface": "芝",
       "distance": 1800,
       "start_time": "16:05",
-      "condition": "16:05発走 / 芝1800m 右 外 B / 予報 稍 / 直線：弱横風",
+      "condition": "16:05発走 / 芝1800m 右 外 B / 稍 / 直線：中向風",
       "waku_confirmed": true,
       "horses": [
         {
@@ -7715,7 +7715,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-26 14:27:41 JST"
+      "fetched_at": "2026-12-26 17:29:35 JST"
     },
     {
       "race_id": "202606050801",
@@ -8054,7 +8054,7 @@
           "trainer_full": "菊川正達"
         }
       ],
-      "fetched_at": "2026-12-26 14:27:41 JST"
+      "fetched_at": "2026-12-26 17:29:35 JST"
     },
     {
       "race_id": "202606050802",
@@ -8393,7 +8393,7 @@
           "trainer_full": "畠山吉宏"
         }
       ],
-      "fetched_at": "2026-12-26 14:27:41 JST"
+      "fetched_at": "2026-12-26 17:29:35 JST"
     },
     {
       "race_id": "202606050803",
@@ -8732,7 +8732,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-26 14:27:41 JST"
+      "fetched_at": "2026-12-26 17:29:35 JST"
     },
     {
       "race_id": "202606050804",
@@ -9071,7 +9071,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-26 14:27:41 JST"
+      "fetched_at": "2026-12-26 17:29:35 JST"
     },
     {
       "race_id": "202606050805",
@@ -9390,7 +9390,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-26 14:27:41 JST"
+      "fetched_at": "2026-12-26 17:29:35 JST"
     },
     {
       "race_id": "202606050806",
@@ -9689,7 +9689,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-26 14:27:41 JST"
+      "fetched_at": "2026-12-26 17:29:35 JST"
     },
     {
       "race_id": "202606050807",
@@ -10028,7 +10028,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-26 14:27:41 JST"
+      "fetched_at": "2026-12-26 17:29:35 JST"
     },
     {
       "race_id": "202606050808",
@@ -10043,7 +10043,7 @@
       "surface": "ダ",
       "distance": 1800,
       "start_time": "13:40",
-      "condition": "13:40発走 / ダ1800m 右 / 予報 / 直線：弱追風",
+      "condition": "13:40発走 / ダ1800m 右 / 予報 / 直線：弱横風",
       "waku_confirmed": true,
       "horses": [
         {
@@ -10367,7 +10367,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-26 14:27:41 JST"
+      "fetched_at": "2026-12-26 17:29:35 JST"
     },
     {
       "race_id": "202606050809",
@@ -10382,7 +10382,7 @@
       "surface": "芝",
       "distance": 2500,
       "start_time": "14:15",
-      "condition": "14:15発走 / 芝2500m 右 A / 予報 / 直線：弱追風",
+      "condition": "14:15発走 / 芝2500m 右 A / 予報 / 直線：弱横風",
       "waku_confirmed": true,
       "horses": [
         {
@@ -10421,7 +10421,7 @@
           "sire": "アルアイン",
           "dam": "ベッラレイア",
           "broodmare_sire": "ナリタトップロード",
-          "scratched": false,
+          "scratched": true,
           "jockey_full": "菊沢一樹",
           "trainer_full": null
         },
@@ -10666,7 +10666,7 @@
           "trainer_full": "辻哲英"
         }
       ],
-      "fetched_at": "2026-12-26 14:27:41 JST"
+      "fetched_at": "2026-12-26 17:29:35 JST"
     },
     {
       "race_id": "202606050810",
@@ -10681,7 +10681,7 @@
       "surface": "ダ",
       "distance": 1200,
       "start_time": "14:50",
-      "condition": "14:50発走 / ダ1200m 右 / 予報 / 直線：弱追風",
+      "condition": "14:50発走 / ダ1200m 右 / 予報 / 直線：無風",
       "waku_confirmed": true,
       "horses": [
         {
@@ -10945,7 +10945,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-26 14:27:41 JST"
+      "fetched_at": "2026-12-26 17:29:35 JST"
     },
     {
       "race_id": "202606050811",
@@ -11284,7 +11284,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-26 14:27:41 JST"
+      "fetched_at": "2026-12-26 17:29:35 JST"
     },
     {
       "race_id": "202606050812",
@@ -11623,7 +11623,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-26 14:27:41 JST"
+      "fetched_at": "2026-12-26 17:29:35 JST"
     },
     {
       "race_id": "202609050801",
@@ -11962,7 +11962,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-26 14:27:41 JST"
+      "fetched_at": "2026-12-26 17:29:35 JST"
     },
     {
       "race_id": "202609050802",
@@ -12201,7 +12201,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-26 14:27:41 JST"
+      "fetched_at": "2026-12-26 17:29:35 JST"
     },
     {
       "race_id": "202609050803",
@@ -12520,7 +12520,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-26 14:27:41 JST"
+      "fetched_at": "2026-12-26 17:29:35 JST"
     },
     {
       "race_id": "202609050804",
@@ -12759,7 +12759,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-26 14:27:41 JST"
+      "fetched_at": "2026-12-26 17:29:35 JST"
     },
     {
       "race_id": "202609050805",
@@ -12998,7 +12998,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-26 14:27:41 JST"
+      "fetched_at": "2026-12-26 17:29:35 JST"
     },
     {
       "race_id": "202609050806",
@@ -13377,7 +13377,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-26 14:27:41 JST"
+      "fetched_at": "2026-12-26 17:29:35 JST"
     },
     {
       "race_id": "202609050807",
@@ -13716,7 +13716,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-26 14:27:41 JST"
+      "fetched_at": "2026-12-26 17:29:35 JST"
     },
     {
       "race_id": "202609050808",
@@ -13935,7 +13935,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-26 14:27:41 JST"
+      "fetched_at": "2026-12-26 17:29:35 JST"
     },
     {
       "race_id": "202609050809",
@@ -14234,7 +14234,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-26 14:27:41 JST"
+      "fetched_at": "2026-12-26 17:29:35 JST"
     },
     {
       "race_id": "202609050810",
@@ -14493,7 +14493,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-26 14:27:41 JST"
+      "fetched_at": "2026-12-26 17:29:35 JST"
     },
     {
       "race_id": "202609050811",
@@ -14812,7 +14812,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-26 14:27:41 JST"
+      "fetched_at": "2026-12-26 17:29:35 JST"
     },
     {
       "race_id": "202609050812",
@@ -15071,7 +15071,7 @@
           "trainer_full": null
         }
       ],
-      "fetched_at": "2026-12-26 14:27:41 JST"
+      "fetched_at": "2026-12-26 17:29:35 JST"
     }
   ]
 }
