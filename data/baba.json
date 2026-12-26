@@ -1,27 +1,27 @@
 {
-  "updated_at": "2026-12-26 09:00:49 JST",
+  "updated_at": "2026-12-26 09:34:22 JST",
   "courses": [
     {
       "place": "中山",
       "kaisai_num": 5,
       "kaisai_day": 7,
       "kaisai": "5回7日目",
-      "measured_at": null,
-      "cushion_value": null,
-      "cushion_measured_at": null,
+      "measured_at": "2026年12月26日（土曜）",
+      "cushion_value": 8.0,
+      "cushion_measured_at": "2026/12/26 07:00",
       "turf_condition": "重",
       "dirt_condition": "重",
       "turf_course": "A",
       "weather": "曇",
       "moisture": {
-        "turf_goal": null,
-        "turf_4corner": null,
-        "dirt_goal": null,
-        "dirt_4corner": null
+        "turf_goal": 13.7,
+        "turf_4corner": 14.7,
+        "dirt_goal": 13.5,
+        "dirt_4corner": 13.8
       },
       "moisture_measured_at": {
-        "turf": null,
-        "dirt": null
+        "turf": "2026/12/26 05:30",
+        "dirt": "2026/12/26 05:30"
       },
       "source_url": "https://race.netkeiba.com/race/track.html?kaisai_date=20261226"
     },
@@ -30,22 +30,22 @@
       "kaisai_num": 5,
       "kaisai_day": 7,
       "kaisai": "5回7日目",
-      "measured_at": null,
-      "cushion_value": null,
-      "cushion_measured_at": null,
+      "measured_at": "2026年12月26日（土曜）",
+      "cushion_value": 8.8,
+      "cushion_measured_at": "2026/12/26 07:30",
       "turf_condition": "稍重",
       "dirt_condition": "重",
       "turf_course": "B",
-      "weather": "晴",
+      "weather": "曇",
       "moisture": {
-        "turf_goal": null,
-        "turf_4corner": null,
-        "dirt_goal": null,
-        "dirt_4corner": null
+        "turf_goal": 15.3,
+        "turf_4corner": 12.9,
+        "dirt_goal": 12.5,
+        "dirt_4corner": 15.4
       },
       "moisture_measured_at": {
-        "turf": null,
-        "dirt": null
+        "turf": "2026/12/26 05:30",
+        "dirt": "2026/12/26 05:30"
       },
       "source_url": "https://race.netkeiba.com/race/track.html?kaisai_date=20261226"
     }

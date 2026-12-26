@@ -1,29 +1,23 @@
 {
-  "updated_at": "2026-12-26 09:00:49 JST",
+  "updated_at": "2026-12-26 09:34:22 JST",
   "mode": "baba",
-  "ok": false,
+  "ok": true,
   "counts": {
-    "cushion_missing_fresh": 2,
+    "cushion_missing_fresh": 0,
     "baba_courses": 2,
     "cushion_carried_over": 0,
-    "cushion_missing": 2
+    "cushion_missing": 0
   },
   "baba_measured": {
     "中山": [
-      null,
-      null
+      "2026年12月26日（土曜）",
+      "2026/12/26 07:00"
     ],
     "阪神": [
-      null,
-      null
+      "2026年12月26日（土曜）",
+      "2026/12/26 07:30"
     ]
   },
-  "problems": [
-    "baba: 中山 の馬場情報が今日の測定ではありません（measured_at=None）",
-    "baba: 阪神 の馬場情報が今日の測定ではありません（measured_at=None）"
-  ],
-  "notes": [
-    "baba: 中山 のクッション値が未取得",
-    "baba: 阪神 のクッション値が未取得"
-  ]
+  "problems": [],
+  "notes": []
 }
