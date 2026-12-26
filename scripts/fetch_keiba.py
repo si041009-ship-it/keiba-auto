@@ -1184,7 +1184,25 @@ def date_key_from_text(text: str | None) -> str:
     return f"{m.group(1)}{int(m.group(2)):02d}{int(m.group(3)):02d}" if m else ""
 
 
-def check_baba_freshness(courses: list[dict], problems: list[str]) -> None:
+def baba_is_strict(mode: str) -> bool:
+    """馬場の未公開・古いデータを「失敗（赤）」にするか、メモだけにするか。
+    10時より前の定時実行は、netkeiba側が未公開のことがあるのでメモだけにする。
+    手動実行と夕方（evening）、10時以降は、赤にする。"""
+    if os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch":
+        return True
+    if mode == "evening":
+        return True
+    return datetime.datetime.now(JST).hour >= 10
+
+
+def course_has_values(c: dict) -> bool:
+    """クッション値か含水率のどれか1つでも入っているか"""
+    return c.get("cushion_value") is not None or any(
+        v is not None for v in (c.get("moisture") or {}).values()
+    )
+
+
+def check_baba_freshness(courses: list[dict], problems: list[str], notes: list[str] | None = None, strict: bool = True) -> None:
     """今日開催がある場の馬場情報・クッション値が、今日の測定かどうかを確認する
     （netkeiba側がまだ前日のままなら、赤にして次の実行枠でやり直せるようにする）"""
     today = datetime.datetime.now(JST).strftime("%Y%m%d")
@@ -1195,17 +1213,20 @@ def check_baba_freshness(courses: list[dict], problems: list[str]) -> None:
     }
     if not races_today:
         return   # 今日は開催が無い（金曜など）ので、鮮度は問わない
+    # strict=False（朝の早い時間）は、赤にせずメモだけ残す
+    report = problems if (strict or notes is None) else notes
+    suffix = "" if strict else "（未公開の可能性。後の実行で再取得します）"
     for c in courses:
         place = c.get("place")
         if place not in races_today:
             continue
         if date_key_from_text(c.get("measured_at")) != today:
-            problems.append(
-                f"baba: {place} の馬場情報が今日の測定ではありません（measured_at={c.get('measured_at')}）"
+            report.append(
+                f"baba: {place} の馬場情報が今日の測定ではありません（measured_at={c.get('measured_at')}）{suffix}"
             )
         cm = c.get("cushion_measured_at")
         if c.get("cushion_value") is not None and cm and date_key_from_text(cm) != today:
-            problems.append(f"baba: {place} のクッション値が今日の測定ではありません（{cm}）")
+            report.append(f"baba: {place} のクッション値が今日の測定ではありません（{cm}）{suffix}")
 
 
 def resolve_mode() -> str:
@@ -1234,6 +1255,9 @@ def main() -> None:
     counts: dict[str, int] = {}
 
     if mode in {"baba", "evening"}:
+        strict = baba_is_strict(mode)
+        report = problems if strict else notes   # 朝の早い時間は、赤にせずメモだけ残す
+        wait_msg = "" if strict else "（未公開の可能性。後の実行で再取得します）"
         baba_list = fetch_netkeiba_baba_list(session, notes)
         if baba_list is None:
             baba_list = []
@@ -1242,16 +1266,20 @@ def main() -> None:
             skip_baba = False
         # 引き継ぎ「前」の欠けを数える（引き継ぎで隠れないように）
         counts["cushion_missing_fresh"] = sum(1 for c in baba_list if c.get("cushion_value") is None)
-        baba_list = carry_over_cushion(baba_list, notes)
         if skip_baba:
             pass   # 開催日が近くないので何もしない（失敗ではない）
-        elif not save_or_fail(DATA_DIR / "baba.json", "courses", baba_list, strict=True):
-            problems.append("baba: 馬場データが0件でした")
+        elif not baba_list:
+            report.append(f"baba: 馬場データが0件でした{wait_msg}")
+        elif not any(course_has_values(c) for c in baba_list):
+            # クッション値も含水率も全場で空 = まだ公開前。空のデータで baba.json を上書きしない
+            report.append(f"baba: クッション値・含水率がまだ公開されていません。baba.json は更新しません{wait_msg}")
         else:
+            baba_list = carry_over_cushion(baba_list, notes)
+            save_or_fail(DATA_DIR / "baba.json", "courses", baba_list, strict=True)
             counts["baba_courses"] = len(baba_list)
             counts["cushion_carried_over"] = sum(1 for c in baba_list if c.get("cushion_carried_over"))
             counts["cushion_missing"] = sum(1 for c in baba_list if c.get("cushion_value") is None)
-            check_baba_freshness(baba_list, problems)
+            check_baba_freshness(baba_list, problems, notes, strict)
             for c in baba_list:
                 if c.get("cushion_value") is None:
                     notes.append(f"baba: {c.get('place')} のクッション値が未取得")
