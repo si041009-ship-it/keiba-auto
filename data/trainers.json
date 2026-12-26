@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25 17:56:04 JST",
+  "updated_at": "2026-12-26 11:30:37 JST",
   "items": {
     "00000": {
       "short": "不明・",
@@ -14,7 +14,7 @@
       "region": "美浦"
     },
     "00427": {
-      "short": "森秀行",
+      "short": "森秀",
       "full": "",
       "fails": 0,
       "region": "栗東"
@@ -101,7 +101,7 @@
       "region": "栗東"
     },
     "01043": {
-      "short": "石栗龍彦",
+      "short": "石栗",
       "full": "",
       "fails": 0,
       "region": "美浦"
@@ -190,7 +190,7 @@
     "01064": {
       "short": "武藤",
       "full": "",
-      "fails": 1,
+      "fails": 2,
       "region": "美浦"
     },
     "01065": {
@@ -255,7 +255,7 @@
       "region": "栗東"
     },
     "01076": {
-      "short": "小笠倫弘",
+      "short": "小笠",
       "full": "",
       "fails": 0,
       "region": "美浦"
@@ -316,7 +316,7 @@
       "region": "美浦"
     },
     "01087": {
-      "short": "庄野靖志",
+      "short": "庄野",
       "full": "",
       "fails": 0,
       "region": "栗東"
@@ -383,7 +383,7 @@
       "region": "美浦"
     },
     "01098": {
-      "short": "野中賢二",
+      "short": "野中",
       "full": "",
       "fails": 0,
       "region": "栗東"
@@ -455,7 +455,7 @@
       "region": "栗東"
     },
     "01111": {
-      "short": "鈴木孝志",
+      "short": "鈴木孝",
       "full": "",
       "fails": 0,
       "region": "栗東"
@@ -486,7 +486,7 @@
       "name_check": true
     },
     "01116": {
-      "short": "新開幸一",
+      "short": "新開",
       "full": "",
       "fails": 0,
       "region": "美浦"
@@ -498,7 +498,7 @@
       "region": "栗東"
     },
     "01118": {
-      "short": "高柳瑞樹",
+      "short": "高柳瑞",
       "full": "",
       "fails": 0,
       "region": "美浦"
@@ -523,7 +523,7 @@
       "region": "栗東"
     },
     "01123": {
-      "short": "牧田和弥",
+      "short": "牧田",
       "full": "",
       "fails": 0,
       "region": "栗東"
@@ -547,7 +547,7 @@
       "region": "美浦"
     },
     "01127": {
-      "short": "栗田徹",
+      "short": "栗田",
       "full": "",
       "fails": 0,
       "region": "美浦"
@@ -632,7 +632,7 @@
       "region": "栗東"
     },
     "01141": {
-      "short": "尾形和幸",
+      "short": "尾形",
       "full": "",
       "fails": 0,
       "region": "美浦"
@@ -680,7 +680,7 @@
       "region": "栗東"
     },
     "01149": {
-      "short": "松下武士",
+      "short": "松下",
       "full": "",
       "fails": 0,
       "region": "栗東"
@@ -698,7 +698,7 @@
       "region": "栗東"
     },
     "01152": {
-      "short": "竹内正洋",
+      "short": "竹内",
       "full": "竹内正洋",
       "fails": 0,
       "region": "美浦",
@@ -724,7 +724,7 @@
       "region": "栗東"
     },
     "01156": {
-      "short": "青木孝文",
+      "short": "青木",
       "full": "",
       "fails": 0,
       "region": "美浦"
@@ -778,7 +778,7 @@
       "region": "栗東"
     },
     "01165": {
-      "short": "和田勇介",
+      "short": "和田勇",
       "full": "",
       "fails": 0,
       "region": "美浦"
@@ -919,7 +919,7 @@
       "name_check": true
     },
     "01188": {
-      "short": "畑端省吾",
+      "short": "畑端",
       "full": "",
       "fails": 0,
       "region": "栗東"
@@ -1003,7 +1003,7 @@
       "region": "美浦"
     },
     "01202": {
-      "short": "矢嶋大樹",
+      "short": "矢嶋",
       "full": "矢嶋大樹",
       "fails": 0,
       "region": "美浦",
@@ -1095,7 +1095,7 @@
       "region": "栗東"
     },
     "01217": {
-      "short": "手塚貴徳",
+      "short": "手塚徳",
       "full": "手塚貴徳",
       "fails": 0,
       "region": "美浦",
@@ -1126,7 +1126,7 @@
       "region": "美浦"
     },
     "01222": {
-      "short": "古賀大生",
+      "short": "古賀大",
       "full": "",
       "fails": 0,
       "region": "美浦"

@@ -1,12 +1,10 @@
 {
-  "updated_at": "2026-12-26 09:34:22 JST",
-  "mode": "baba",
+  "updated_at": "2026-12-26 11:30:37 JST",
+  "mode": "shutuba",
   "ok": true,
   "counts": {
-    "cushion_missing_fresh": 0,
-    "baba_courses": 2,
-    "cushion_carried_over": 0,
-    "cushion_missing": 0
+    "race_ids_found": 48,
+    "shutuba_fetched": 48
   },
   "baba_measured": {
     "中山": [
@@ -19,5 +17,9 @@
     ]
   },
   "problems": [],
-  "notes": []
+  "notes": [
+    "名簿: jockey 01129 の取得に失敗: 403 Client Error: Forbidden for url: https://db.netkeiba.com/jockey/01129/",
+    "名簿: jockey 01141 の取得に失敗: 403 Client Error: Forbidden for url: https://db.netkeiba.com/jockey/01141/",
+    "名簿: trainer 01064 の取得に失敗: 403 Client Error: Forbidden for url: https://db.netkeiba.com/trainer/01064/"
+  ]
 }
