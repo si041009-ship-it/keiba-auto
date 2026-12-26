@@ -29,7 +29,7 @@ def to_number(text, kind):
     return value if value > 0 else None
 
 
-def fetch_odds(session, race_id):
+def fetch_odds(session, race_id, allow_yoso):
     res = session.get(
         API,
         params={"race_id": race_id, "type": "1", "action": "init", "compress": "0"},
@@ -40,8 +40,8 @@ def fetch_odds(session, race_id):
     res.raise_for_status()
     body = res.json()
     status = body.get("status", "")
-    # "yoso" は netkeiba の予想オッズ（本物ではない）ので使わない
-    if status == "yoso":
+    # "yoso" は netkeiba の予想オッズ。前日の表示用にだけ使う
+    if status == "yoso" and not allow_yoso:
         return None
     data = body.get("data") or {}
     win = (data.get("odds") or {}).get("1") if isinstance(data, dict) else None
@@ -55,14 +55,17 @@ def fetch_odds(session, race_id):
     ]
     if all(h["odds"] is None for h in horses):
         return None
-    return {"status": status, "official_datetime": data.get("official_datetime", ""), "horses": horses}
+    odds_type = "予想" if status == "yoso" else "実オッズ"
+    return {"odds_type": odds_type, "status": status,
+            "official_datetime": data.get("official_datetime", ""), "horses": horses}
 
 
 def main():
     now = datetime.datetime.now(JST)
     stamp = now.strftime("%Y-%m-%d %H:%M:%S JST")
-    # 19時以降は「明日」のレース（前日オッズ）、それより前は「今日」のレース
-    day = now + datetime.timedelta(days=1) if now.hour >= 19 else now
+    # 17時以降は「明日」のレース（予想オッズも可）、それより前は「今日」のレース（実オッズのみ）
+    day_before = now.hour >= 17
+    day = now + datetime.timedelta(days=1) if day_before else now
     target = day.strftime("%Y%m%d")
     races = [r for r in load_races("shutuba.json") if r.get("date") == target]
     print(f"[START] odds target={target} races={len(races)}")
@@ -79,13 +82,16 @@ def main():
             got += 1
             continue
         try:
-            odds = fetch_odds(session, rid)
-            if odds:
+            odds = fetch_odds(session, rid, day_before)
+            # 保存済みの実オッズを、予想で上書きしない
+            if odds and odds["status"] == "yoso" and saved.get(rid, {}).get("odds_type") == "実オッズ":
+                got += 1
+            elif odds:
                 saved[rid] = {"race_id": rid, "date": target, "place": race.get("place"),
                               "race_no": race.get("race_no"), "fetched_at": stamp, **odds}
                 got += 1
             else:
-                print(f"[INFO] {rid}: まだ本物のオッズがありません")
+                print(f"[INFO] {rid}: まだオッズがありません")
         except Exception as e:
             errors.append(rid)
             print(f"[WARN] {rid}: {e}")
