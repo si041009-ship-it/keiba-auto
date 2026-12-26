@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25 17:54:20 JST",
+  "updated_at": "2026-12-26 09:00:49 JST",
   "courses": [
     {
       "place": "中山",
@@ -10,9 +10,9 @@
       "cushion_value": null,
       "cushion_measured_at": null,
       "turf_condition": "重",
-      "dirt_condition": "不良",
+      "dirt_condition": "重",
       "turf_course": "A",
-      "weather": "晴",
+      "weather": "曇",
       "moisture": {
         "turf_goal": null,
         "turf_4corner": null,
@@ -36,7 +36,7 @@
       "turf_condition": "稍重",
       "dirt_condition": "重",
       "turf_course": "B",
-      "weather": "曇",
+      "weather": "晴",
       "moisture": {
         "turf_goal": null,
         "turf_4corner": null,

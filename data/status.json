@@ -1,15 +1,12 @@
 {
-  "updated_at": "2026-12-25 17:56:04 JST",
-  "mode": "evening",
-  "ok": true,
+  "updated_at": "2026-12-26 09:00:49 JST",
+  "mode": "baba",
+  "ok": false,
   "counts": {
     "cushion_missing_fresh": 2,
     "baba_courses": 2,
     "cushion_carried_over": 0,
-    "cushion_missing": 2,
-    "race_ids_found": 48,
-    "shutuba_fetched": 48,
-    "results_fetched": 0
+    "cushion_missing": 2
   },
   "baba_measured": {
     "中山": [
@@ -21,12 +18,12 @@
       null
     ]
   },
-  "problems": [],
+  "problems": [
+    "baba: 中山 の馬場情報が今日の測定ではありません（measured_at=None）",
+    "baba: 阪神 の馬場情報が今日の測定ではありません（measured_at=None）"
+  ],
   "notes": [
     "baba: 中山 のクッション値が未取得",
-    "baba: 阪神 のクッション値が未取得",
-    "名簿: jockey 01129 の取得に失敗: 403 Client Error: Forbidden for url: https://db.netkeiba.com/jockey/01129/",
-    "名簿: jockey 01141 の取得に失敗: 403 Client Error: Forbidden for url: https://db.netkeiba.com/jockey/01141/",
-    "名簿: trainer 01064 の取得に失敗: 403 Client Error: Forbidden for url: https://db.netkeiba.com/trainer/01064/"
+    "baba: 阪神 のクッション値が未取得"
   ]
 }
