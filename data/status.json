@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26 11:30:37 JST",
+  "updated_at": "2026-12-26 13:30:55 JST",
   "mode": "shutuba",
   "ok": true,
   "counts": {
@@ -18,8 +18,8 @@
   },
   "problems": [],
   "notes": [
-    "名簿: jockey 01129 の取得に失敗: 403 Client Error: Forbidden for url: https://db.netkeiba.com/jockey/01129/",
-    "名簿: jockey 01141 の取得に失敗: 403 Client Error: Forbidden for url: https://db.netkeiba.com/jockey/01141/",
-    "名簿: trainer 01064 の取得に失敗: 403 Client Error: Forbidden for url: https://db.netkeiba.com/trainer/01064/"
+    "名簿: trainer 01189 の取得に失敗: 403 Client Error: Forbidden for url: https://db.netkeiba.com/trainer/01189/",
+    "名簿: trainer 01100 の取得に失敗: 403 Client Error: Forbidden for url: https://db.netkeiba.com/trainer/01100/",
+    "名簿: trainer 01143 の取得に失敗: 403 Client Error: Forbidden for url: https://db.netkeiba.com/trainer/01143/"
   ]
 }
