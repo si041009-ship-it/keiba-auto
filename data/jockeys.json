@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26 12:27:47 JST",
+  "updated_at": "2026-12-26 20:38:12 JST",
   "items": {
     "00422": {
       "short": "内田博",
@@ -536,7 +536,7 @@
       "name_check": true
     },
     "01190": {
-      "short": "古川奈",
+      "short": "◇古川奈",
       "full": "古川奈穂",
       "fails": 0,
       "name_check": true
@@ -554,7 +554,7 @@
       "name_check": true
     },
     "01193": {
-      "short": "今村",
+      "short": "◇今村",
       "full": "",
       "fails": 3
     },
@@ -565,7 +565,7 @@
       "name_check": true
     },
     "01195": {
-      "short": "川端",
+      "short": "▲川端",
       "full": "川端海翼",
       "fails": 0,
       "name_check": true
@@ -588,31 +588,31 @@
       "fails": 3
     },
     "01201": {
-      "short": "水沼",
+      "short": "▲水沼",
       "full": "水沼元輝",
       "fails": 0,
       "name_check": true
     },
     "01203": {
-      "short": "石田",
+      "short": "△石田",
       "full": "石田拓郎",
       "fails": 0,
       "name_check": true
     },
     "01204": {
-      "short": "河原田",
+      "short": "▲河原田",
       "full": "河原田菜々",
       "fails": 0,
       "name_check": true
     },
     "01206": {
-      "short": "小林美",
+      "short": "◇小林美",
       "full": "小林美駒",
       "fails": 0,
       "name_check": true
     },
     "01207": {
-      "short": "佐藤",
+      "short": "▲佐藤",
       "full": "佐藤翔馬",
       "fails": 0,
       "name_check": true
@@ -624,7 +624,7 @@
       "name_check": true
     },
     "01209": {
-      "short": "石神道",
+      "short": "△石神道",
       "full": "",
       "fails": 3
     },
@@ -635,7 +635,7 @@
       "name_check": true
     },
     "01212": {
-      "short": "柴田裕",
+      "short": "△柴田裕",
       "full": "",
       "fails": 3
     },
@@ -646,7 +646,7 @@
       "name_check": true
     },
     "01214": {
-      "short": "長浜",
+      "short": "☆長浜",
       "full": "長浜鴻緒",
       "fails": 0,
       "name_check": true
@@ -658,7 +658,7 @@
       "name_check": true
     },
     "01218": {
-      "short": "遠藤",
+      "short": "▲遠藤",
       "full": "遠藤汰月",
       "fails": 0,
       "name_check": true
@@ -670,19 +670,19 @@
       "name_check": true
     },
     "01220": {
-      "short": "田山",
+      "short": "☆田山",
       "full": "田山旺佑",
       "fails": 0,
       "name_check": true
     },
     "01222": {
-      "short": "森田",
+      "short": "▲森田",
       "full": "森田誠也",
       "fails": 0,
       "name_check": true
     },
     "01223": {
-      "short": "和田陽",
+      "short": "▲和田陽",
       "full": "和田陽希",
       "fails": 0,
       "name_check": true
