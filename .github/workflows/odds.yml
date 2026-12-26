@@ -1,0 +1,59 @@
+name: JRA Odds Collector
+
+on:
+  workflow_dispatch:
+  # 時刻はすべて UTC（日本時間 = UTC + 9時間）
+  schedule:
+    # 土日月 09:57〜16:57 JST  当日のオッズ（1時間ごと）
+    - cron: '57 0-7 * * 6,0,1'
+    # 金土日 20:17 JST  翌日のオッズ（前日発売の開始後）
+    - cron: '17 11 * * 5,6,0'
+
+permissions:
+  contents: write
+
+# 本体の収集と同時に push しないようにする
+concurrency:
+  group: keiba-collector
+  cancel-in-progress: false
+
+jobs:
+  odds:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - run: pip install requests
+
+      - name: Fetch odds
+        id: fetch
+        continue-on-error: true
+        run: python -u scripts/fetch_odds.py
+
+      - name: Commit and push
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          if [ -f data/odds.json ]; then git add data/odds.json; fi
+          if git diff --staged --quiet; then
+            echo "変更なし"
+            exit 0
+          fi
+          git commit -m "Update odds [skip ci]"
+          for i in 1 2 3; do
+            git pull --rebase --autostash && git push && exit 0
+            sleep $((i * 10))
+          done
+          echo "::error::push に3回失敗しました"
+          exit 1
+
+      - name: Mark run as failed
+        if: steps.fetch.outcome == 'failure'
+        run: |
+          echo "::error::オッズの取得で問題がありました。Fetch odds の行を確認してください"
+          exit 1
