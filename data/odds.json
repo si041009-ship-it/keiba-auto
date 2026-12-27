@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27 10:47:40 JST",
+  "updated_at": "2026-12-27 11:39:09 JST",
   "races": [
     {
       "race_id": "202606050801",
@@ -190,64 +190,64 @@
       "date": "20261227",
       "place": "中山",
       "race_no": 3,
-      "fetched_at": "2026-12-27 10:47:40 JST",
+      "fetched_at": "2026-12-27 11:39:09 JST",
       "odds_type": "実オッズ",
-      "status": "middle",
-      "official_datetime": "2026-12-27 10:45:13",
+      "status": "result",
+      "official_datetime": "2026-12-27 10:57:10",
       "horses": [
         {
           "umaban": "1",
-          "odds": 256.0,
+          "odds": 386.0,
           "popularity": 15
         },
         {
           "umaban": "2",
-          "odds": 17.5,
+          "odds": 13.9,
           "popularity": 5
         },
         {
           "umaban": "3",
           "odds": 24.5,
-          "popularity": 7
+          "popularity": 8
         },
         {
           "umaban": "4",
-          "odds": 2.1,
+          "odds": 2.5,
           "popularity": 1
         },
         {
           "umaban": "5",
-          "odds": 207.1,
+          "odds": 299.1,
           "popularity": 14
         },
         {
           "umaban": "6",
-          "odds": 38.5,
+          "odds": 42.4,
           "popularity": 10
         },
         {
           "umaban": "7",
-          "odds": 32.6,
-          "popularity": 9
+          "odds": 24.1,
+          "popularity": 7
         },
         {
           "umaban": "8",
-          "odds": 30.4,
-          "popularity": 8
+          "odds": 33.5,
+          "popularity": 9
         },
         {
           "umaban": "9",
-          "odds": 57.1,
+          "odds": 64.2,
           "popularity": 12
         },
         {
           "umaban": "10",
-          "odds": 58.3,
+          "odds": 75.6,
           "popularity": 13
         },
         {
           "umaban": "11",
-          "odds": 14.2,
+          "odds": 12.8,
           "popularity": 4
         },
         {
@@ -257,12 +257,12 @@
         },
         {
           "umaban": "13",
-          "odds": 46.2,
+          "odds": 51.0,
           "popularity": 11
         },
         {
           "umaban": "14",
-          "odds": 3.6,
+          "odds": 3.0,
           "popularity": 2
         },
         {
@@ -272,7 +272,7 @@
         },
         {
           "umaban": "16",
-          "odds": 305.8,
+          "odds": 393.1,
           "popularity": 16
         }
       ]
@@ -282,90 +282,90 @@
       "date": "20261227",
       "place": "中山",
       "race_no": 4,
-      "fetched_at": "2026-12-27 10:47:40 JST",
+      "fetched_at": "2026-12-27 11:39:09 JST",
       "odds_type": "実オッズ",
-      "status": "middle",
-      "official_datetime": "2026-12-27 10:15:33",
+      "status": "result",
+      "official_datetime": "2026-12-27 11:26:35",
       "horses": [
         {
           "umaban": "1",
-          "odds": 27.1,
-          "popularity": 9
+          "odds": 67.5,
+          "popularity": 12
         },
         {
           "umaban": "2",
-          "odds": 16.4,
-          "popularity": 6
+          "odds": 10.5,
+          "popularity": 4
         },
         {
           "umaban": "3",
-          "odds": 10.6,
-          "popularity": 5
+          "odds": 11.5,
+          "popularity": 6
         },
         {
           "umaban": "4",
-          "odds": 61.3,
-          "popularity": 14
+          "odds": 99.3,
+          "popularity": 13
         },
         {
           "umaban": "5",
-          "odds": 73.0,
+          "odds": 188.0,
           "popularity": 15
         },
         {
           "umaban": "6",
-          "odds": 5.9,
-          "popularity": 3
+          "odds": 5.8,
+          "popularity": 2
         },
         {
           "umaban": "7",
-          "odds": 29.2,
-          "popularity": 10
+          "odds": 34.3,
+          "popularity": 9
         },
         {
           "umaban": "8",
-          "odds": 3.1,
+          "odds": 2.1,
           "popularity": 1
         },
         {
           "umaban": "9",
-          "odds": 85.4,
+          "odds": 303.6,
           "popularity": 16
         },
         {
           "umaban": "10",
-          "odds": 20.1,
-          "popularity": 8
-        },
-        {
-          "umaban": "11",
-          "odds": 7.7,
-          "popularity": 4
-        },
-        {
-          "umaban": "12",
-          "odds": 5.3,
-          "popularity": 2
-        },
-        {
-          "umaban": "13",
-          "odds": 34.1,
-          "popularity": 12
-        },
-        {
-          "umaban": "14",
-          "odds": 47.5,
-          "popularity": 13
-        },
-        {
-          "umaban": "15",
-          "odds": 18.0,
+          "odds": 18.1,
           "popularity": 7
         },
         {
-          "umaban": "16",
-          "odds": 33.2,
+          "umaban": "11",
+          "odds": 6.9,
+          "popularity": 3
+        },
+        {
+          "umaban": "12",
+          "odds": 11.3,
+          "popularity": 5
+        },
+        {
+          "umaban": "13",
+          "odds": 59.0,
           "popularity": 11
+        },
+        {
+          "umaban": "14",
+          "odds": 121.3,
+          "popularity": 14
+        },
+        {
+          "umaban": "15",
+          "odds": 21.9,
+          "popularity": 8
+        },
+        {
+          "umaban": "16",
+          "odds": 54.1,
+          "popularity": 10
         }
       ]
     },
@@ -374,7 +374,7 @@
       "date": "20261227",
       "place": "中山",
       "race_no": 5,
-      "fetched_at": "2026-12-27 10:47:40 JST",
+      "fetched_at": "2026-12-27 11:39:09 JST",
       "odds_type": "実オッズ",
       "status": "middle",
       "official_datetime": "2026-12-27 10:45:23",
@@ -461,79 +461,79 @@
       "date": "20261227",
       "place": "中山",
       "race_no": 6,
-      "fetched_at": "2026-12-27 10:47:40 JST",
+      "fetched_at": "2026-12-27 11:39:09 JST",
       "odds_type": "実オッズ",
       "status": "middle",
-      "official_datetime": "2026-12-27 10:36:48",
+      "official_datetime": "2026-12-27 11:36:02",
       "horses": [
         {
           "umaban": "1",
-          "odds": 13.5,
+          "odds": 13.4,
           "popularity": 5
         },
         {
           "umaban": "2",
-          "odds": 2.6,
+          "odds": 2.4,
           "popularity": 1
         },
         {
           "umaban": "3",
-          "odds": 23.3,
+          "odds": 22.5,
           "popularity": 8
         },
         {
           "umaban": "4",
-          "odds": 58.3,
+          "odds": 59.6,
           "popularity": 12
         },
         {
           "umaban": "5",
-          "odds": 12.5,
+          "odds": 10.6,
           "popularity": 4
         },
         {
           "umaban": "6",
-          "odds": 13.7,
+          "odds": 14.4,
           "popularity": 6
         },
         {
           "umaban": "7",
-          "odds": 40.3,
+          "odds": 44.5,
           "popularity": 10
         },
         {
           "umaban": "8",
-          "odds": 59.2,
+          "odds": 66.6,
           "popularity": 14
         },
         {
           "umaban": "9",
-          "odds": 21.8,
+          "odds": 20.6,
           "popularity": 7
         },
         {
           "umaban": "10",
-          "odds": 9.5,
+          "odds": 9.3,
           "popularity": 3
         },
         {
           "umaban": "11",
-          "odds": 43.6,
+          "odds": 47.7,
           "popularity": 11
         },
         {
           "umaban": "12",
-          "odds": 3.0,
+          "odds": 3.4,
           "popularity": 2
         },
         {
           "umaban": "13",
-          "odds": 34.9,
+          "odds": 39.0,
           "popularity": 9
         },
         {
           "umaban": "14",
-          "odds": 58.7,
+          "odds": 61.2,
           "popularity": 13
         }
       ]
@@ -543,14 +543,14 @@
       "date": "20261227",
       "place": "中山",
       "race_no": 7,
-      "fetched_at": "2026-12-27 10:47:40 JST",
+      "fetched_at": "2026-12-27 11:39:09 JST",
       "odds_type": "実オッズ",
       "status": "middle",
-      "official_datetime": "2026-12-27 10:06:08",
+      "official_datetime": "2026-12-27 11:06:33",
       "horses": [
         {
           "umaban": "1",
-          "odds": 6.7,
+          "odds": 6.4,
           "popularity": 2
         },
         {
@@ -560,72 +560,72 @@
         },
         {
           "umaban": "3",
-          "odds": 14.4,
-          "popularity": 8
+          "odds": 14.9,
+          "popularity": 9
         },
         {
           "umaban": "4",
-          "odds": 8.9,
-          "popularity": 6
+          "odds": 8.7,
+          "popularity": 5
         },
         {
           "umaban": "5",
-          "odds": 64.9,
+          "odds": 73.1,
           "popularity": 13
         },
         {
           "umaban": "6",
-          "odds": 84.4,
+          "odds": 87.8,
           "popularity": 14
         },
         {
           "umaban": "7",
-          "odds": 43.2,
+          "odds": 47.7,
           "popularity": 12
         },
         {
           "umaban": "8",
-          "odds": 32.1,
+          "odds": 32.9,
           "popularity": 11
         },
         {
           "umaban": "9",
-          "odds": 8.8,
-          "popularity": 5
-        },
-        {
-          "umaban": "10",
-          "odds": 9.4,
+          "odds": 10.4,
           "popularity": 7
         },
         {
+          "umaban": "10",
+          "odds": 10.3,
+          "popularity": 6
+        },
+        {
           "umaban": "11",
-          "odds": 90.0,
+          "odds": 107.2,
           "popularity": 15
         },
         {
           "umaban": "12",
-          "odds": 3.9,
+          "odds": 3.6,
           "popularity": 1
         },
         {
           "umaban": "13",
-          "odds": 26.2,
+          "odds": 27.2,
           "popularity": 10
         },
         {
           "umaban": "14",
-          "odds": 14.4,
-          "popularity": 9
+          "odds": 14.8,
+          "popularity": 8
         },
         {
           "umaban": "15",
-          "odds": 7.9,
+          "odds": 7.4,
           "popularity": 3
         },
         {
           "umaban": "16",
-          "odds": 118.9,
+          "odds": 125.1,
           "popularity": 16
         }
       ]
@@ -635,14 +635,14 @@
       "date": "20261227",
       "place": "中山",
       "race_no": 8,
-      "fetched_at": "2026-12-27 10:47:40 JST",
+      "fetched_at": "2026-12-27 11:39:09 JST",
       "odds_type": "実オッズ",
       "status": "middle",
-      "official_datetime": "2026-12-27 10:37:18",
+      "official_datetime": "2026-12-27 11:36:32",
       "horses": [
         {
           "umaban": "1",
-          "odds": 6.9,
+          "odds": 7.6,
           "popularity": 5
         },
         {
@@ -652,27 +652,27 @@
         },
         {
           "umaban": "3",
-          "odds": 6.0,
+          "odds": 5.9,
           "popularity": 2
         },
         {
           "umaban": "4",
-          "odds": 51.0,
+          "odds": 53.1,
           "popularity": 14
         },
         {
           "umaban": "5",
-          "odds": 95.8,
+          "odds": 98.4,
           "popularity": 16
         },
         {
           "umaban": "6",
-          "odds": 12.5,
+          "odds": 12.7,
           "popularity": 7
         },
         {
           "umaban": "7",
-          "odds": 6.3,
+          "odds": 6.2,
           "popularity": 3
         },
         {
@@ -682,42 +682,42 @@
         },
         {
           "umaban": "9",
-          "odds": 34.3,
-          "popularity": 12
+          "odds": 32.4,
+          "popularity": 11
         },
         {
           "umaban": "10",
-          "odds": 27.9,
+          "odds": 27.8,
           "popularity": 10
         },
         {
           "umaban": "11",
-          "odds": 86.3,
+          "odds": 85.1,
           "popularity": 15
         },
         {
           "umaban": "12",
-          "odds": 32.8,
-          "popularity": 11
-        },
-        {
-          "umaban": "13",
-          "odds": 36.7,
+          "odds": 33.7,
           "popularity": 13
         },
         {
+          "umaban": "13",
+          "odds": 32.9,
+          "popularity": 12
+        },
+        {
           "umaban": "14",
-          "odds": 25.1,
+          "odds": 25.0,
           "popularity": 9
         },
         {
           "umaban": "15",
-          "odds": 6.5,
+          "odds": 6.8,
           "popularity": 4
         },
         {
           "umaban": "16",
-          "odds": 9.0,
+          "odds": 8.3,
           "popularity": 6
         }
       ]
@@ -727,14 +727,14 @@
       "date": "20261227",
       "place": "中山",
       "race_no": 9,
-      "fetched_at": "2026-12-27 10:47:40 JST",
+      "fetched_at": "2026-12-27 11:39:09 JST",
       "odds_type": "実オッズ",
       "status": "middle",
-      "official_datetime": "2026-12-27 10:11:38",
+      "official_datetime": "2026-12-27 11:11:03",
       "horses": [
         {
           "umaban": "1",
-          "odds": 13.0,
+          "odds": 13.3,
           "popularity": 6
         },
         {
@@ -744,62 +744,62 @@
         },
         {
           "umaban": "3",
-          "odds": 5.7,
+          "odds": 5.2,
           "popularity": 3
         },
         {
           "umaban": "4",
-          "odds": 66.0,
+          "odds": 58.2,
           "popularity": 13
         },
         {
           "umaban": "5",
-          "odds": 4.2,
+          "odds": 4.1,
           "popularity": 1
         },
         {
           "umaban": "6",
-          "odds": 6.4,
+          "odds": 6.7,
           "popularity": 5
         },
         {
           "umaban": "7",
-          "odds": 38.9,
+          "odds": 39.5,
           "popularity": 10
         },
         {
           "umaban": "8",
-          "odds": 4.8,
+          "odds": 4.9,
           "popularity": 2
         },
         {
           "umaban": "9",
-          "odds": 18.4,
+          "odds": 18.3,
           "popularity": 8
         },
         {
           "umaban": "10",
-          "odds": 49.0,
-          "popularity": 12
+          "odds": 48.0,
+          "popularity": 11
         },
         {
           "umaban": "11",
-          "odds": 15.4,
+          "odds": 15.3,
           "popularity": 7
         },
         {
           "umaban": "12",
-          "odds": 24.5,
+          "odds": 26.0,
           "popularity": 9
         },
         {
           "umaban": "13",
-          "odds": 48.6,
-          "popularity": 11
+          "odds": 52.0,
+          "popularity": 12
         },
         {
           "umaban": "14",
-          "odds": 6.2,
+          "odds": 6.5,
           "popularity": 4
         }
       ]
@@ -809,7 +809,7 @@
       "date": "20261227",
       "place": "中山",
       "race_no": 10,
-      "fetched_at": "2026-12-27 10:47:40 JST",
+      "fetched_at": "2026-12-27 11:39:09 JST",
       "odds_type": "実オッズ",
       "status": "middle",
       "official_datetime": "2026-12-27 10:46:48",
@@ -886,10 +886,10 @@
       "date": "20261227",
       "place": "中山",
       "race_no": 11,
-      "fetched_at": "2026-12-27 10:47:40 JST",
+      "fetched_at": "2026-12-27 11:39:09 JST",
       "odds_type": "実オッズ",
       "status": "middle",
-      "official_datetime": "2026-12-27 10:35:48",
+      "official_datetime": "2026-12-27 11:35:32",
       "horses": [
         {
           "umaban": "1",
@@ -903,27 +903,27 @@
         },
         {
           "umaban": "3",
-          "odds": 76.9,
+          "odds": 78.1,
           "popularity": 13
         },
         {
           "umaban": "4",
-          "odds": 70.1,
+          "odds": 71.4,
           "popularity": 12
         },
         {
           "umaban": "5",
-          "odds": 32.2,
+          "odds": 33.0,
           "popularity": 10
         },
         {
           "umaban": "6",
-          "odds": 85.3,
+          "odds": 86.9,
           "popularity": 16
         },
         {
           "umaban": "7",
-          "odds": 49.2,
+          "odds": 50.6,
           "popularity": 11
         },
         {
@@ -933,12 +933,12 @@
         },
         {
           "umaban": "9",
-          "odds": 79.6,
-          "popularity": 15
+          "odds": 80.9,
+          "popularity": 14
         },
         {
           "umaban": "10",
-          "odds": 6.9,
+          "odds": 6.8,
           "popularity": 4
         },
         {
@@ -948,8 +948,8 @@
         },
         {
           "umaban": "12",
-          "odds": 79.5,
-          "popularity": 14
+          "odds": 81.2,
+          "popularity": 15
         },
         {
           "umaban": "13",
@@ -958,7 +958,7 @@
         },
         {
           "umaban": "14",
-          "odds": 16.9,
+          "odds": 17.5,
           "popularity": 8
         },
         {
@@ -968,7 +968,7 @@
         },
         {
           "umaban": "16",
-          "odds": 12.6,
+          "odds": 12.7,
           "popularity": 7
         }
       ]
@@ -978,90 +978,90 @@
       "date": "20261227",
       "place": "中山",
       "race_no": 12,
-      "fetched_at": "2026-12-27 10:47:40 JST",
+      "fetched_at": "2026-12-27 11:39:09 JST",
       "odds_type": "実オッズ",
       "status": "middle",
-      "official_datetime": "2026-12-27 10:20:13",
+      "official_datetime": "2026-12-27 11:21:43",
       "horses": [
         {
           "umaban": "1",
-          "odds": 11.2,
-          "popularity": 5
-        },
-        {
-          "umaban": "2",
           "odds": 11.4,
           "popularity": 6
         },
         {
-          "umaban": "3",
-          "odds": 11.0,
+          "umaban": "2",
+          "odds": 9.9,
           "popularity": 4
         },
         {
+          "umaban": "3",
+          "odds": 11.0,
+          "popularity": 5
+        },
+        {
           "umaban": "4",
-          "odds": 12.4,
+          "odds": 12.1,
           "popularity": 7
         },
         {
           "umaban": "5",
-          "odds": 18.4,
+          "odds": 19.4,
           "popularity": 10
         },
         {
           "umaban": "6",
-          "odds": 32.5,
+          "odds": 31.5,
           "popularity": 12
         },
         {
           "umaban": "7",
-          "odds": 59.1,
+          "odds": 60.0,
           "popularity": 15
         },
         {
           "umaban": "8",
-          "odds": 5.9,
+          "odds": 6.1,
           "popularity": 3
         },
         {
           "umaban": "9",
-          "odds": 100.2,
+          "odds": 95.6,
           "popularity": 16
         },
         {
           "umaban": "10",
-          "odds": 53.0,
-          "popularity": 13
+          "odds": 54.0,
+          "popularity": 14
         },
         {
           "umaban": "11",
-          "odds": 14.0,
+          "odds": 14.6,
           "popularity": 8
         },
         {
           "umaban": "12",
-          "odds": 5.2,
+          "odds": 5.1,
           "popularity": 2
         },
         {
           "umaban": "13",
-          "odds": 4.5,
+          "odds": 4.7,
           "popularity": 1
         },
         {
           "umaban": "14",
-          "odds": 24.6,
+          "odds": 23.1,
           "popularity": 11
         },
         {
           "umaban": "15",
-          "odds": 15.4,
+          "odds": 15.3,
           "popularity": 9
         },
         {
           "umaban": "16",
-          "odds": 55.1,
-          "popularity": 14
+          "odds": 48.9,
+          "popularity": 13
         }
       ]
     },
@@ -1316,64 +1316,64 @@
       "date": "20261227",
       "place": "阪神",
       "race_no": 4,
-      "fetched_at": "2026-12-27 10:47:40 JST",
+      "fetched_at": "2026-12-27 11:39:09 JST",
       "odds_type": "実オッズ",
-      "status": "middle",
-      "official_datetime": "2026-12-27 10:01:48",
+      "status": "result",
+      "official_datetime": "2026-12-27 11:14:05",
       "horses": [
         {
           "umaban": "1",
-          "odds": 18.4,
-          "popularity": 6
+          "odds": 33.7,
+          "popularity": 7
         },
         {
           "umaban": "2",
-          "odds": 34.0,
+          "odds": 99.6,
           "popularity": 10
         },
         {
           "umaban": "3",
-          "odds": 3.1,
+          "odds": 3.0,
           "popularity": 2
         },
         {
           "umaban": "4",
-          "odds": 26.5,
+          "odds": 55.4,
           "popularity": 9
         },
         {
           "umaban": "5",
-          "odds": 11.3,
+          "odds": 13.9,
           "popularity": 3
         },
         {
           "umaban": "6",
-          "odds": 11.5,
+          "odds": 13.9,
           "popularity": 4
         },
         {
           "umaban": "7",
-          "odds": 21.7,
-          "popularity": 8
+          "odds": 28.6,
+          "popularity": 6
         },
         {
           "umaban": "8",
-          "odds": 49.0,
+          "odds": 166.1,
           "popularity": 11
         },
         {
           "umaban": "9",
-          "odds": 2.1,
+          "odds": 1.6,
           "popularity": 1
         },
         {
           "umaban": "10",
-          "odds": 19.2,
-          "popularity": 7
+          "odds": 47.4,
+          "popularity": 8
         },
         {
           "umaban": "11",
-          "odds": 15.5,
+          "odds": 16.2,
           "popularity": 5
         }
       ]
@@ -1383,39 +1383,39 @@
       "date": "20261227",
       "place": "阪神",
       "race_no": 5,
-      "fetched_at": "2026-12-27 10:47:40 JST",
+      "fetched_at": "2026-12-27 11:39:09 JST",
       "odds_type": "実オッズ",
       "status": "middle",
-      "official_datetime": "2026-12-27 10:31:33",
+      "official_datetime": "2026-12-27 11:30:27",
       "horses": [
         {
           "umaban": "1",
-          "odds": 38.8,
+          "odds": 93.4,
           "popularity": 10
         },
         {
           "umaban": "2",
-          "odds": 24.1,
+          "odds": 54.9,
           "popularity": 8
         },
         {
           "umaban": "3",
-          "odds": 29.1,
+          "odds": 63.5,
           "popularity": 9
         },
         {
           "umaban": "4",
-          "odds": 6.1,
+          "odds": 3.6,
           "popularity": 2
         },
         {
           "umaban": "5",
-          "odds": 6.7,
+          "odds": 6.2,
           "popularity": 3
         },
         {
           "umaban": "6",
-          "odds": 19.8,
+          "odds": 34.6,
           "popularity": 7
         },
         {
@@ -1430,17 +1430,17 @@
         },
         {
           "umaban": "9",
-          "odds": 7.4,
-          "popularity": 4
-        },
-        {
-          "umaban": "10",
-          "odds": 7.8,
+          "odds": 10.0,
           "popularity": 5
         },
         {
+          "umaban": "10",
+          "odds": 7.6,
+          "popularity": 4
+        },
+        {
           "umaban": "11",
-          "odds": 51.7,
+          "odds": 99.9,
           "popularity": 11
         }
       ]
@@ -1450,60 +1450,60 @@
       "date": "20261227",
       "place": "阪神",
       "race_no": 6,
-      "fetched_at": "2026-12-27 10:47:40 JST",
+      "fetched_at": "2026-12-27 11:39:09 JST",
       "odds_type": "実オッズ",
       "status": "middle",
-      "official_datetime": "2026-12-27 10:20:33",
+      "official_datetime": "2026-12-27 11:20:03",
       "horses": [
         {
           "umaban": "1",
-          "odds": 40.0,
+          "odds": 41.6,
           "popularity": 17
         },
         {
           "umaban": "2",
-          "odds": 11.3,
-          "popularity": 5
+          "odds": 12.0,
+          "popularity": 6
         },
         {
           "umaban": "3",
-          "odds": 89.4,
+          "odds": 96.9,
           "popularity": 18
         },
         {
           "umaban": "4",
-          "odds": 23.5,
+          "odds": 26.0,
           "popularity": 10
         },
         {
           "umaban": "5",
-          "odds": 11.2,
+          "odds": 10.5,
           "popularity": 4
         },
         {
           "umaban": "6",
-          "odds": 7.7,
+          "odds": 7.3,
           "popularity": 3
         },
         {
           "umaban": "7",
-          "odds": 6.0,
+          "odds": 6.1,
           "popularity": 2
         },
         {
           "umaban": "8",
-          "odds": 34.8,
+          "odds": 39.0,
           "popularity": 15
         },
         {
           "umaban": "9",
-          "odds": 27.6,
-          "popularity": 13
+          "odds": 28.2,
+          "popularity": 12
         },
         {
           "umaban": "10",
-          "odds": 14.6,
-          "popularity": 6
+          "odds": 11.4,
+          "popularity": 5
         },
         {
           "umaban": "11",
@@ -1512,37 +1512,37 @@
         },
         {
           "umaban": "12",
-          "odds": 21.5,
-          "popularity": 9
+          "odds": 19.5,
+          "popularity": 8
         },
         {
           "umaban": "13",
-          "odds": 36.6,
+          "odds": 40.4,
           "popularity": 16
         },
         {
           "umaban": "14",
-          "odds": 19.6,
-          "popularity": 8
+          "odds": 20.9,
+          "popularity": 9
         },
         {
           "umaban": "15",
-          "odds": 26.3,
-          "popularity": 12
+          "odds": 28.8,
+          "popularity": 13
         },
         {
           "umaban": "16",
-          "odds": 24.5,
+          "odds": 26.3,
           "popularity": 11
         },
         {
           "umaban": "17",
-          "odds": 32.6,
+          "odds": 38.1,
           "popularity": 14
         },
         {
           "umaban": "18",
-          "odds": 16.7,
+          "odds": 17.4,
           "popularity": 7
         }
       ]
@@ -1552,90 +1552,90 @@
       "date": "20261227",
       "place": "阪神",
       "race_no": 7,
-      "fetched_at": "2026-12-27 10:47:40 JST",
+      "fetched_at": "2026-12-27 11:39:09 JST",
       "odds_type": "実オッズ",
       "status": "middle",
-      "official_datetime": "2026-12-27 09:50:13",
+      "official_datetime": "2026-12-27 10:50:38",
       "horses": [
         {
           "umaban": "1",
-          "odds": 55.4,
+          "odds": 60.1,
           "popularity": 16
         },
         {
           "umaban": "2",
-          "odds": 20.7,
-          "popularity": 8
+          "odds": 22.6,
+          "popularity": 9
         },
         {
           "umaban": "3",
-          "odds": 16.9,
-          "popularity": 7
+          "odds": 16.1,
+          "popularity": 8
         },
         {
           "umaban": "4",
-          "odds": 23.3,
-          "popularity": 11
+          "odds": 22.6,
+          "popularity": 10
         },
         {
           "umaban": "5",
-          "odds": 9.9,
-          "popularity": 5
-        },
-        {
-          "umaban": "6",
-          "odds": 9.4,
+          "odds": 8.7,
           "popularity": 4
         },
         {
+          "umaban": "6",
+          "odds": 9.6,
+          "popularity": 5
+        },
+        {
           "umaban": "7",
-          "odds": 13.6,
+          "odds": 14.4,
           "popularity": 6
         },
         {
           "umaban": "8",
-          "odds": 21.8,
-          "popularity": 10
+          "odds": 15.5,
+          "popularity": 7
         },
         {
           "umaban": "9",
-          "odds": 42.5,
+          "odds": 48.2,
           "popularity": 15
         },
         {
           "umaban": "10",
-          "odds": 6.4,
+          "odds": 6.5,
           "popularity": 3
         },
         {
           "umaban": "11",
-          "odds": 25.6,
+          "odds": 27.8,
           "popularity": 12
         },
         {
           "umaban": "12",
-          "odds": 6.3,
+          "odds": 6.0,
           "popularity": 2
         },
         {
           "umaban": "13",
-          "odds": 3.5,
+          "odds": 3.8,
           "popularity": 1
         },
         {
           "umaban": "14",
-          "odds": 21.4,
-          "popularity": 9
+          "odds": 24.4,
+          "popularity": 11
         },
         {
           "umaban": "15",
-          "odds": 37.1,
-          "popularity": 13
+          "odds": 34.9,
+          "popularity": 14
         },
         {
           "umaban": "16",
-          "odds": 37.2,
-          "popularity": 14
+          "odds": 34.8,
+          "popularity": 13
         }
       ]
     },
@@ -1644,59 +1644,59 @@
       "date": "20261227",
       "place": "阪神",
       "race_no": 8,
-      "fetched_at": "2026-12-27 10:47:40 JST",
+      "fetched_at": "2026-12-27 11:39:09 JST",
       "odds_type": "実オッズ",
       "status": "middle",
-      "official_datetime": "2026-12-27 10:21:03",
+      "official_datetime": "2026-12-27 11:20:33",
       "horses": [
         {
           "umaban": "1",
-          "odds": 7.0,
-          "popularity": 4
-        },
-        {
-          "umaban": "2",
-          "odds": 6.9,
+          "odds": 7.1,
           "popularity": 3
         },
         {
+          "umaban": "2",
+          "odds": 7.4,
+          "popularity": 4
+        },
+        {
           "umaban": "3",
-          "odds": 7.9,
+          "odds": 8.4,
           "popularity": 5
         },
         {
           "umaban": "4",
-          "odds": 17.3,
-          "popularity": 9
-        },
-        {
-          "umaban": "5",
-          "odds": 17.7,
+          "odds": 18.0,
           "popularity": 10
         },
         {
+          "umaban": "5",
+          "odds": 17.9,
+          "popularity": 9
+        },
+        {
           "umaban": "6",
-          "odds": 3.8,
+          "odds": 3.7,
           "popularity": 1
         },
         {
           "umaban": "7",
-          "odds": 15.7,
+          "odds": 14.3,
           "popularity": 8
         },
         {
           "umaban": "8",
-          "odds": 8.5,
+          "odds": 8.9,
           "popularity": 6
         },
         {
           "umaban": "9",
-          "odds": 11.4,
+          "odds": 12.1,
           "popularity": 7
         },
         {
           "umaban": "10",
-          "odds": 5.0,
+          "odds": 4.7,
           "popularity": 2
         }
       ]
@@ -1706,79 +1706,79 @@
       "date": "20261227",
       "place": "阪神",
       "race_no": 9,
-      "fetched_at": "2026-12-27 10:47:40 JST",
+      "fetched_at": "2026-12-27 11:39:09 JST",
       "odds_type": "実オッズ",
       "status": "middle",
-      "official_datetime": "2026-12-27 09:55:43",
+      "official_datetime": "2026-12-27 10:55:08",
       "horses": [
         {
           "umaban": "1",
-          "odds": 9.4,
+          "odds": 9.5,
           "popularity": 5
         },
         {
           "umaban": "2",
-          "odds": 4.7,
+          "odds": 5.1,
           "popularity": 2
         },
         {
           "umaban": "3",
-          "odds": 40.8,
+          "odds": 38.9,
           "popularity": 14
         },
         {
           "umaban": "4",
-          "odds": 11.7,
+          "odds": 11.4,
           "popularity": 6
         },
         {
           "umaban": "5",
-          "odds": 8.0,
+          "odds": 8.2,
           "popularity": 3
         },
         {
           "umaban": "6",
-          "odds": 12.5,
+          "odds": 12.6,
           "popularity": 7
         },
         {
           "umaban": "7",
-          "odds": 14.9,
+          "odds": 14.5,
           "popularity": 8
         },
         {
           "umaban": "8",
-          "odds": 14.9,
+          "odds": 14.5,
           "popularity": 9
         },
         {
           "umaban": "9",
-          "odds": 8.6,
+          "odds": 8.8,
           "popularity": 4
         },
         {
           "umaban": "10",
-          "odds": 4.3,
+          "odds": 4.5,
           "popularity": 1
         },
         {
           "umaban": "11",
-          "odds": 20.4,
+          "odds": 16.7,
           "popularity": 10
         },
         {
           "umaban": "12",
-          "odds": 32.3,
+          "odds": 28.9,
           "popularity": 12
         },
         {
           "umaban": "13",
-          "odds": 27.6,
+          "odds": 21.6,
           "popularity": 11
         },
         {
           "umaban": "14",
-          "odds": 36.9,
+          "odds": 37.4,
           "popularity": 13
         }
       ]
@@ -1788,44 +1788,44 @@
       "date": "20261227",
       "place": "阪神",
       "race_no": 10,
-      "fetched_at": "2026-12-27 10:47:40 JST",
+      "fetched_at": "2026-12-27 11:39:09 JST",
       "odds_type": "実オッズ",
       "status": "middle",
-      "official_datetime": "2026-12-27 10:30:33",
+      "official_datetime": "2026-12-27 11:30:02",
       "horses": [
         {
           "umaban": "1",
-          "odds": 7.6,
+          "odds": 7.0,
           "popularity": 5
         },
         {
           "umaban": "2",
-          "odds": 41.0,
+          "odds": 43.6,
           "popularity": 11
         },
         {
           "umaban": "3",
-          "odds": 6.3,
+          "odds": 6.4,
           "popularity": 4
         },
         {
           "umaban": "4",
-          "odds": 57.0,
+          "odds": 62.6,
           "popularity": 12
         },
         {
           "umaban": "5",
-          "odds": 35.7,
+          "odds": 37.7,
           "popularity": 9
         },
         {
           "umaban": "6",
-          "odds": 7.8,
+          "odds": 7.7,
           "popularity": 6
         },
         {
           "umaban": "7",
-          "odds": 5.9,
+          "odds": 6.3,
           "popularity": 3
         },
         {
@@ -1835,17 +1835,17 @@
         },
         {
           "umaban": "9",
-          "odds": 12.7,
+          "odds": 12.6,
           "popularity": 7
         },
         {
           "umaban": "10",
-          "odds": 30.9,
+          "odds": 31.1,
           "popularity": 8
         },
         {
           "umaban": "11",
-          "odds": 39.6,
+          "odds": 40.8,
           "popularity": 10
         },
         {
@@ -1860,84 +1860,84 @@
       "date": "20261227",
       "place": "阪神",
       "race_no": 11,
-      "fetched_at": "2026-12-27 10:47:40 JST",
+      "fetched_at": "2026-12-27 11:39:09 JST",
       "odds_type": "実オッズ",
       "status": "middle",
-      "official_datetime": "2026-12-27 10:10:23",
+      "official_datetime": "2026-12-27 11:10:48",
       "horses": [
         {
           "umaban": "1",
-          "odds": 6.2,
+          "odds": 6.6,
           "popularity": 4
         },
         {
           "umaban": "2",
-          "odds": 18.5,
+          "odds": 18.0,
           "popularity": 8
         },
         {
           "umaban": "3",
-          "odds": 28.7,
+          "odds": 30.6,
           "popularity": 11
         },
         {
           "umaban": "4",
-          "odds": 9.2,
+          "odds": 9.9,
           "popularity": 5
         },
         {
           "umaban": "5",
-          "odds": 5.2,
-          "popularity": 1
-        },
-        {
-          "umaban": "6",
           "odds": 5.3,
           "popularity": 2
         },
         {
-          "umaban": "7",
-          "odds": 51.4,
-          "popularity": 13
-        },
-        {
-          "umaban": "8",
-          "odds": 11.4,
-          "popularity": 6
-        },
-        {
-          "umaban": "9",
-          "odds": 36.6,
-          "popularity": 12
-        },
-        {
-          "umaban": "10",
+          "umaban": "6",
           "odds": 5.3,
           "popularity": 3
         },
         {
+          "umaban": "7",
+          "odds": 54.9,
+          "popularity": 14
+        },
+        {
+          "umaban": "8",
+          "odds": 11.6,
+          "popularity": 6
+        },
+        {
+          "umaban": "9",
+          "odds": 38.2,
+          "popularity": 12
+        },
+        {
+          "umaban": "10",
+          "odds": 4.6,
+          "popularity": 1
+        },
+        {
           "umaban": "11",
-          "odds": 13.4,
+          "odds": 14.2,
           "popularity": 7
         },
         {
           "umaban": "12",
-          "odds": 85.9,
+          "odds": 87.5,
           "popularity": 15
         },
         {
           "umaban": "13",
-          "odds": 57.0,
-          "popularity": 14
+          "odds": 54.2,
+          "popularity": 13
         },
         {
           "umaban": "14",
-          "odds": 19.3,
+          "odds": 18.9,
           "popularity": 9
         },
         {
           "umaban": "15",
-          "odds": 24.2,
+          "odds": 25.2,
           "popularity": 10
         }
       ]
@@ -1947,24 +1947,24 @@
       "date": "20261227",
       "place": "阪神",
       "race_no": 12,
-      "fetched_at": "2026-12-27 10:47:40 JST",
+      "fetched_at": "2026-12-27 11:39:09 JST",
       "odds_type": "実オッズ",
       "status": "middle",
-      "official_datetime": "2026-12-27 10:01:18",
+      "official_datetime": "2026-12-27 11:01:43",
       "horses": [
         {
           "umaban": "1",
-          "odds": 9.4,
+          "odds": 9.9,
           "popularity": 6
         },
         {
           "umaban": "2",
-          "odds": 14.0,
-          "popularity": 7
+          "odds": 14.3,
+          "popularity": 8
         },
         {
           "umaban": "3",
-          "odds": 27.1,
+          "odds": 26.3,
           "popularity": 10
         },
         {
@@ -1974,37 +1974,37 @@
         },
         {
           "umaban": "5",
-          "odds": 14.6,
-          "popularity": 8
+          "odds": 13.7,
+          "popularity": 7
         },
         {
           "umaban": "6",
-          "odds": 4.7,
+          "odds": 4.6,
           "popularity": 1
         },
         {
           "umaban": "7",
-          "odds": 7.3,
+          "odds": 7.5,
           "popularity": 5
         },
         {
           "umaban": "8",
-          "odds": 30.6,
+          "odds": 29.8,
           "popularity": 11
         },
         {
           "umaban": "9",
-          "odds": 4.9,
+          "odds": 5.0,
           "popularity": 2
         },
         {
           "umaban": "10",
-          "odds": 6.9,
+          "odds": 6.8,
           "popularity": 4
         },
         {
           "umaban": "11",
-          "odds": 31.6,
+          "odds": 34.0,
           "popularity": 12
         },
         {
