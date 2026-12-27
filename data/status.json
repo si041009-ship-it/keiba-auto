@@ -1,25 +1,23 @@
 {
-  "updated_at": "2026-12-26 20:38:13 JST",
-  "mode": "results",
+  "updated_at": "2026-12-27 09:25:23 JST",
+  "mode": "baba",
   "ok": true,
   "counts": {
-    "race_ids_found": 24,
-    "results_fetched": 24
+    "cushion_missing_fresh": 0,
+    "baba_courses": 2,
+    "cushion_carried_over": 0,
+    "cushion_missing": 0
   },
   "baba_measured": {
     "中山": [
-      "2026年12月26日（土曜）",
-      "2026/12/26 07:00"
+      "2026年12月27日（日曜）",
+      "2026/12/27 09:00"
     ],
     "阪神": [
-      "2026年12月26日（土曜）",
-      "2026/12/26 07:30"
+      "2026年12月27日（日曜）",
+      "2026/12/27 07:30"
     ]
   },
   "problems": [],
-  "notes": [
-    "名簿: trainer 01106 の取得に失敗: 403 Client Error: Forbidden for url: https://db.netkeiba.com/trainer/01106/",
-    "名簿: trainer 01067 の取得に失敗: 403 Client Error: Forbidden for url: https://db.netkeiba.com/trainer/01067/",
-    "名簿: trainer 01089 の取得に失敗: 403 Client Error: Forbidden for url: https://db.netkeiba.com/trainer/01089/"
-  ]
+  "notes": []
 }
