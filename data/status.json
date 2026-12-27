@@ -1,14 +1,9 @@
 {
-  "updated_at": "2026-12-27 17:49:40 JST",
-  "mode": "evening",
+  "updated_at": "2026-12-27 20:45:12 JST",
+  "mode": "results",
   "ok": true,
   "counts": {
-    "cushion_missing_fresh": 0,
-    "baba_courses": 2,
-    "cushion_carried_over": 0,
-    "cushion_missing": 0,
     "race_ids_found": 48,
-    "shutuba_fetched": 48,
     "results_fetched": 48
   },
   "baba_measured": {
@@ -23,8 +18,8 @@
   },
   "problems": [],
   "notes": [
-    "名簿: trainer 01223 の取得に失敗: 403 Client Error: Forbidden for url: https://db.netkeiba.com/trainer/01223/",
-    "名簿: trainer 01125 の取得に失敗: 403 Client Error: Forbidden for url: https://db.netkeiba.com/trainer/01125/",
-    "名簿: trainer 01094 の取得に失敗: 403 Client Error: Forbidden for url: https://db.netkeiba.com/trainer/01094/"
+    "名簿: trainer 01199 の取得に失敗: 403 Client Error: Forbidden for url: https://db.netkeiba.com/trainer/01199/",
+    "名簿: trainer 01174 の取得に失敗: 403 Client Error: Forbidden for url: https://db.netkeiba.com/trainer/01174/",
+    "名簿: trainer 01086 の取得に失敗: 403 Client Error: Forbidden for url: https://db.netkeiba.com/trainer/01086/"
   ]
 }
