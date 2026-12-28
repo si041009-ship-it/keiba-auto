@@ -1,11 +1,9 @@
 {
-  "updated_at": "2026-12-28 18:06:35 JST",
-  "mode": "evening",
+  "updated_at": "2026-12-28 20:53:15 JST",
+  "mode": "results",
   "ok": true,
   "counts": {
-    "cushion_missing_fresh": 0,
-    "race_ids_found": 58,
-    "shutuba_fetched": 54,
+    "race_ids_found": 48,
     "results_fetched": 48
   },
   "baba_measured": {
@@ -20,13 +18,8 @@
   },
   "problems": [],
   "notes": [
-    "baba: 直近の開催日が 20270104 のため、馬場の取得をスキップしました",
-    "出馬表が空: 202706010103",
-    "出馬表が空: 202706010106",
-    "出馬表が空: 202708010104",
-    "出馬表が空: 202708010105",
-    "名簿: trainer 01054 の取得に失敗: 403 Client Error: Forbidden for url: https://db.netkeiba.com/trainer/01054/",
     "名簿: trainer 01114 の取得に失敗: 403 Client Error: Forbidden for url: https://db.netkeiba.com/trainer/01114/",
-    "名簿: trainer 01093 の取得に失敗: 403 Client Error: Forbidden for url: https://db.netkeiba.com/trainer/01093/"
+    "名簿: trainer 01054 の取得に失敗: 403 Client Error: Forbidden for url: https://db.netkeiba.com/trainer/01054/",
+    "名簿: trainer 01220 の取得に失敗: 403 Client Error: Forbidden for url: https://db.netkeiba.com/trainer/01220/"
   ]
 }
