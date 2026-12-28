@@ -1,10 +1,12 @@
 {
-  "updated_at": "2026-12-27 20:45:12 JST",
-  "mode": "results",
+  "updated_at": "2026-12-28 10:28:24 JST",
+  "mode": "baba",
   "ok": true,
   "counts": {
-    "race_ids_found": 48,
-    "results_fetched": 48
+    "cushion_missing_fresh": 0,
+    "baba_courses": 2,
+    "cushion_carried_over": 0,
+    "cushion_missing": 0
   },
   "baba_measured": {
     "中山": [
@@ -17,9 +19,5 @@
     ]
   },
   "problems": [],
-  "notes": [
-    "名簿: trainer 01199 の取得に失敗: 403 Client Error: Forbidden for url: https://db.netkeiba.com/trainer/01199/",
-    "名簿: trainer 01174 の取得に失敗: 403 Client Error: Forbidden for url: https://db.netkeiba.com/trainer/01174/",
-    "名簿: trainer 01086 の取得に失敗: 403 Client Error: Forbidden for url: https://db.netkeiba.com/trainer/01086/"
-  ]
+  "notes": []
 }

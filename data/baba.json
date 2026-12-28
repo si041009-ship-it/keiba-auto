@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-27 17:46:41 JST",
+  "updated_at": "2026-12-28 10:28:24 JST",
   "courses": [
     {
       "place": "中山",
-      "kaisai_num": 5,
+      "kaisai_num": null,
       "kaisai_day": 8,
-      "kaisai": "5回8日目",
+      "kaisai": "",
       "measured_at": "2026年12月27日（日曜）",
       "cushion_value": 8.9,
       "cushion_measured_at": "2026/12/27 09:00",
@@ -23,13 +23,14 @@
         "turf": "2026/12/27 05:30",
         "dirt": "2026/12/27 05:30"
       },
-      "source_url": "https://race.netkeiba.com/race/track.html?kaisai_date=20261227"
+      "source_url": "https://race.sp.netkeiba.com/race/track.html",
+      "kaisai_day_source": "shutuba（測定日以降で最初の開催日）"
     },
     {
       "place": "阪神",
-      "kaisai_num": 5,
+      "kaisai_num": null,
       "kaisai_day": 8,
-      "kaisai": "5回8日目",
+      "kaisai": "",
       "measured_at": "2026年12月27日（日曜）",
       "cushion_value": 8.8,
       "cushion_measured_at": "2026/12/27 07:30",
@@ -47,7 +48,8 @@
         "turf": "2026/12/27 05:30",
         "dirt": "2026/12/27 05:30"
       },
-      "source_url": "https://race.netkeiba.com/race/track.html?kaisai_date=20261227"
+      "source_url": "https://race.sp.netkeiba.com/race/track.html",
+      "kaisai_day_source": "shutuba（測定日以降で最初の開催日）"
     }
   ]
 }
