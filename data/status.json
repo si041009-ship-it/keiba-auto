@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28 12:40:20 JST",
+  "updated_at": "2026-12-28 15:43:54 JST",
   "mode": "shutuba",
   "ok": true,
   "counts": {
@@ -22,8 +22,8 @@
     "出馬表が空: 202706010106",
     "出馬表が空: 202708010104",
     "出馬表が空: 202708010105",
-    "名簿: jockey 05578 の取得に失敗: 403 Client Error: Forbidden for url: https://db.netkeiba.com/jockey/05578/",
-    "名簿: jockey 05495 の取得に失敗: 403 Client Error: Forbidden for url: https://db.netkeiba.com/jockey/05495/",
-    "名簿: trainer 01094 の取得に失敗: 403 Client Error: Forbidden for url: https://db.netkeiba.com/trainer/01094/"
+    "名簿: trainer 01174 の取得に失敗: 403 Client Error: Forbidden for url: https://db.netkeiba.com/trainer/01174/",
+    "名簿: trainer 01199 の取得に失敗: 403 Client Error: Forbidden for url: https://db.netkeiba.com/trainer/01199/",
+    "名簿: trainer 01086 の取得に失敗: 403 Client Error: Forbidden for url: https://db.netkeiba.com/trainer/01086/"
   ]
 }
