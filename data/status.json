@@ -1,10 +1,9 @@
 {
-  "updated_at": "2027-01-02 10:45:09 JST",
-  "mode": "shutuba",
+  "updated_at": "2027-01-02 10:55:53 JST",
+  "mode": "baba",
   "ok": true,
   "counts": {
-    "race_ids_found": 48,
-    "shutuba_fetched": 48
+    "cushion_missing_fresh": 0
   },
   "baba_measured": {
     "中山": [
@@ -18,8 +17,6 @@
   },
   "problems": [],
   "notes": [
-    "名簿: trainer 01141 の取得に失敗: 403 Client Error: Forbidden for url: https://db.netkeiba.com/trainer/01141/",
-    "名簿: trainer 01056 の取得に失敗: 403 Client Error: Forbidden for url: https://db.netkeiba.com/trainer/01056/",
-    "名簿: trainer 01195 の取得に失敗: 403 Client Error: Forbidden for url: https://db.netkeiba.com/trainer/01195/"
+    "baba: 直近の開催日が 20270104 のため、馬場の取得をスキップしました"
   ]
 }
